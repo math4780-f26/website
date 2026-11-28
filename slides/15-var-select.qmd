@@ -1,0 +1,2141 @@
+---
+title: "Model Selection"
+title-slide-attributes:
+  data-background-image: ../images/bg.png
+  # data-background-size: stretch
+  # data-slide-number: none
+format: 
+  live-revealjs: 
+    output-file: 15-var-select-slides.html
+    code-line-numbers: true
+    mermaid-format: svg
+webr:
+  cell-options:
+    autorun: false
+  # packages:
+  #   - tidyverse
+---
+
+
+#  {visibility="hidden"}
+
+\def\bx{\mathbf{x}}
+\def\bg{\mathbf{g}}
+\def\bw{\mathbf{w}}
+\def\balpha{\boldsymbol \alpha}
+\def\bbeta{\boldsymbol \beta}
+\def\beps{\boldsymbol \epsilon}
+\def\bLambda{\boldsymbol \Lambda}
+\def\bX{\mathbf{X}}
+\def\by{\mathbf{y}}
+\def\bH{\mathbf{H}}
+\def\bI{\mathbf{I}}
+\def\bS{\mathbf{S}}
+\def\bW{\mathbf{W}}
+\def\T{\text{T}}
+\def\cov{\mathrm{Cov}}
+\def\cor{\mathrm{Corr}}
+\def\var{\mathrm{Var}}
+\def\E{\mathrm{E}}
+\def\bmu{\boldsymbol \mu}
+\DeclareMathOperator*{\argmin}{arg\,min}
+\def\Trace{\text{Trace}}
+
+```{r}
+#| label: setup
+#| include: false
+#| eval: true
+library(countdown)
+library(emo)
+library(knitr)
+library(gt)
+library(gtExtras)
+library(ggplot2)
+library(tidyverse)
+library(tidymodels)
+library(ISLR)
+library(car)
+library(olsrr)
+library(leaps)
+library(MASS)
+library(kableExtra)
+knitr::opts_chunk$set(
+    fig.asp = 0.618,
+    fig.align = "center",
+    out.width = "100%",
+    fig.retina = 10,
+    fig.path = "./images/15-var-select/",
+    message = FALSE,
+    global.par = TRUE
+)
+options(
+  htmltools.dir.version = FALSE,
+  dplyr.print_min = 6, 
+  dplyr.print_max = 6,
+  tibble.width = 80,
+  width = 80,
+  digits = 3
+  )
+hook_output <- knitr::knit_hooks$get("output")
+knitr::knit_hooks$set(output = function(x, options) {
+  lines <- options$output.lines
+  if (is.null(lines)) {
+    return(hook_output(x, options))  # pass to default hook
+  }
+  x <- unlist(strsplit(x, "\n"))
+  more <- "..."
+  if (length(lines)==1) {        # first n lines
+    if (length(x) > lines) {
+      # truncate the output, but add ....
+      x <- c(head(x, lines), more)
+    }
+  } else {
+    x <- c(more, x[lines], more)
+  }
+  # paste these lines together
+  x <- paste(c(x, ""), collapse = "\n")
+  hook_output(x, options)
+})
+```
+
+
+
+# Model Building, Selection and Validation
+<h2> Model Building Process </h2>
+<h2> Model Selection Criteria </h2>
+<h2> Selection Methods </h2>
+
+## Model Building is an Iterative Process
+
+So far, we assume that we
+
+- have a very good idea of the basic form of the model (linear form after transformation)
+- know (nearly) all of the regressors that are important and should be used.
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+**Model Adequacy** Is the model reasonable? 
+
+```{r}
+#| out-width: 75%
+knitr::include_graphics("./images/15-var-select/model_building.png")
+```
+:::
+
+
+
+::: {.column width="50%"}
+
+**Model Selection**  Which model is preferable?
+
+```{r}
+#| out-width: 26%
+knitr::include_graphics("./images/15-var-select/model_selection.png")
+```
+:::
+::::
+
+<!-- **Model building.** -->
+
+::: notes
+Our strategy is 
+- Fit the full model
+- Perform a thorough analysis (residual analysis, outliers, collinearity, etc)
+- Transformation of response/regressors
+- Test regressor significance
+- Perform a thorough analysis
+:::
+
+
+
+## Variable Selection
+
+- We have a *large pool of __candidate regressors__*, of which only a few are likely to be important. 
+- Finding an appropriate subset of regressors for the model is called **model/variable selection**.
+
+. . .
+
+<!-- Two "conflicting" goals in model building: -->
+
+<!-- - as many regressors as possible for better *fitting of observations* and *prediction of new data* (**smaller bias**). -->
+<!-- ($E(y_i\mid x_i) \approx \hat{y}_i$) -->
+
+<!-- - as few regressors as possible because as the number of regressors increases,  -->
+<!--   + $\var(\hat{y})$ will increase (**larger variance**) -->
+<!--   + cost more in data collecting and maintaining -->
+<!--   + more model complexity -->
+
+**Two competing goals in model building:**
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+Include **more** regressors:
+
+- Better fit to the observed data.
+
+- Potentially smaller model bias.
+
+- Potentially better prediction if the added regressors provide useful information.
+
+:::
+
+::: {.column width="50%"}
+
+Include **fewer** regressors:
+
+- Smaller estimation variance.
+
+- Lower data collection and maintenance costs.
+
+- Simpler and more interpretable models.
+
+:::
+
+::::
+
+. . .
+
+
+The *"best"* regression model balances model fit, predictive performance, and model complexity.
+
+<!-- A compromise between the two hopefully leads to the *"best" regression equation*. -->
+
+::: question
+What does **best** mean?
+:::
+
+::: notes
+- In most practical problems, we have a *large pool of possible __candidate regressors__*, of which only a few are likely to be important. 
+- Finding an appropriate subset of regressors for the model is called **variable selection**.
+- Two "conflicting" goals in model building:
+  + as many regressors as possible for more information for prediction
+  + as few regressors as possible (1) the variance of $\hat{y}$ will increase as the number of regressors increases (2) cost more in data collection (3) more model complexity
+
+A compromise between the two hopefully leads to the *"best" regression equation*.
+:::
+
+. . .
+
+<!-- There is **no unique definition of "best"**, and different methods specify **different subsets of the candidate regressors as best**. -->
+
+There is **no universal definition of "best." ** Different objectives and model selection criteria may lead to different subsets of regressors.
+
+
+<!-- --- -->
+<!-- ## Model Misspecification -->
+<!-- - *Exclusion of relevant variables (underspecified)* -->
+<!--   + **True model**: ${\bf y = X_1\bsbeta_1 + X_2\bsbeta_2 + \bsep}$ -->
+<!--   + **Underspecified model**: ${\bf y = X_1\bsbeta_1 + \bsdel}$ -->
+<!-- - *Inclusion of irrelevant variables (overspecified)* -->
+<!--   + **True model**: ${\bf y = X\bsbeta + \bsep}$ -->
+<!--   + **Overspecified model**: ${\bf y = X\bsbeta + Z\bsgamma + \bsdel}$ -->
+
+
+<!-- |Property         | Underfit | Overfit | -->
+<!-- |:-------------------|:-------|:-------| -->
+<!-- | Bias of $\small {\bf b}$        | $E[\small {\bf b_1}_{under}] \ne \bsbeta_1$ unless $\small {\bf X_1'X_2=0}$| $E[{\bf b}_{over}] = \bsbeta$ -->
+<!-- | MSE                | $\small MSE({\bf b_1}_{under}) > MSE({\bf b_1})$ unless $\small {\bf X_1'X_2=0}$| $\small MSE({\bf b}_{over}) > MSE({\bf b})$ unless $\small {\bf X'Z=0}$ -->
+<!-- | Bias of $\small \hat{\sigma}^2$ | $\small E[\hat{\sigma}^2_{under}] > \sigma^2$ even if $\small {\bf X_1'X_2=0}$| $\small E[\hat{\sigma}^2_{over}] = \sigma^2$ -->
+
+
+##
+
+```{r}
+#| out-width: 100%
+#| fig-asp: 0.3
+#| echo: false
+
+set.seed(123)
+
+## ---------------------------
+## 1. Generate one observed dataset
+## ---------------------------
+n <- 40
+x <- seq(-2, 2, length.out = n)
+
+f <- function(x) 2 + 1.5*x + 1.2*x^2   # true conditional mean
+mu <- f(x)
+y  <- mu + rnorm(n, sd = 1)
+
+xg  <- seq(-2, 2, length.out = 300)
+mug <- f(xg)
+
+## Fit two models to the same observed data
+fit_lin  <- lm(y ~ x)
+fit_quad <- lm(y ~ x + I(x^2))
+
+pred_lin  <- predict(fit_lin,  newdata = data.frame(x = xg))
+pred_quad <- predict(fit_quad, newdata = data.frame(x = xg))
+
+## Expected fitted models (for bias illustration)
+efit_lin  <- lm(mu ~ x)
+efit_quad <- lm(mu ~ x + I(x^2))
+
+epred_lin  <- predict(efit_lin,  newdata = data.frame(x = xg))
+epred_quad <- predict(efit_quad, newdata = data.frame(x = xg))
+
+## ---------------------------
+## 2. Repeated samples for estimation variance
+## ---------------------------
+B <- 60
+pred_deg2 <- pred_deg8 <- matrix(NA, nrow = length(xg), ncol = B)
+
+for (b in 1:B) {
+  yb <- f(x) + rnorm(n, sd = 1)
+  
+  fit2 <- lm(yb ~ poly(x, 2, raw = TRUE))
+  fit8 <- lm(yb ~ poly(x, 8, raw = TRUE))
+  
+  pred_deg2[, b] <- predict(fit2, newdata = data.frame(x = xg))
+  pred_deg8[, b] <- predict(fit8, newdata = data.frame(x = xg))
+}
+
+## ---------------------------
+## 3. Plot: 1 by 4
+## ---------------------------
+yl <- range(y, mug, pred_lin, pred_quad, pred_deg2, pred_deg8)
+
+par(mfrow = c(1, 4),
+    mar = c(4, 4, 3, 1),
+    mgp = c(2.1, 0.7, 0),
+    las = 1)
+
+## ---- Panel 1: poorer fit ----
+plot(x, y, type = "n",
+     ylim = yl, xlab = "X", ylab = "Y",
+     main = "(1) Simpler Model",
+     cex.main = 1.15, cex.lab = 1.1)
+
+segments(x, y, x, fitted(fit_lin), col = "gray80", lwd = 1.1)
+points(x, y, pch = 16, col = "gray35")
+lines(xg, mug, col = "black", lwd = 2.5, lty = 2)
+lines(xg, pred_lin, col = "blue3", lwd = 3)
+lines(xg, epred_lin, col = "red3", lwd = 2.3, lty = 3)
+
+mtext(paste("SS_res =", round(sum(resid(fit_lin)^2), 1)),
+      side = 3, line = 0.1, cex = 0.9)
+
+legend("topleft",
+       legend = c("True mean", "Fitted model", "Expected fitted model"),
+       col = c("black", "blue3", "red3"),
+       lty = c(2, 1, 3), lwd = c(2.5, 3, 2.3),
+       bty = "n", cex = 0.72)
+
+## ---- Panel 2: better fit ----
+plot(x, y, type = "n",
+     ylim = yl, xlab = "X", ylab = "Y",
+     main = "(2) Better Fit",
+     cex.main = 1.15, cex.lab = 1.1)
+
+segments(x, y, x, fitted(fit_quad), col = "gray80", lwd = 1.1)
+points(x, y, pch = 16, col = "gray35")
+lines(xg, mug, col = "black", lwd = 2.5, lty = 2)
+lines(xg, pred_quad, col = "blue3", lwd = 3)
+lines(xg, epred_quad, col = "red3", lwd = 2.3, lty = 3)
+
+mtext(paste("SS_res =", round(sum(resid(fit_quad)^2), 1)),
+      side = 3, line = 0.1, cex = 0.9)
+
+legend("topleft",
+       legend = c("True mean", "Fitted model", "Expected fitted model"),
+       col = c("black", "blue3", "red3"),
+       lty = c(2, 1, 3), lwd = c(2.5, 3, 2.3),
+       bty = "n", cex = 0.72)
+
+## ---- Panel 3: fewer regressors -> smaller estimation variance ----
+plot(xg, mug, type = "n",
+     ylim = yl, xlab = "X", ylab = "Y",
+     main = "(3) 2 Regressors",
+     cex.main = 1.15, cex.lab = 1.1)
+
+matlines(xg, pred_deg2,
+         col = adjustcolor("blue", alpha.f = 0.18),
+         lty = 1, lwd = 1.2)
+
+lines(xg, mug, col = "black", lwd = 3, lty = 2)
+
+legend("topleft",
+       legend = c("True mean", "Fitted curves"),
+       col = c("black", "blue"),
+       lty = c(2, 1), lwd = c(3, 1.5),
+       bty = "n", cex = 0.75)
+
+mtext("Smaller estimation variance",
+      side = 3, line = 0.1, cex = 0.9, col = "blue4")
+
+## ---- Panel 4: more regressors -> larger estimation variance ----
+plot(xg, mug, type = "n",
+     ylim = yl, xlab = "X", ylab = "Y",
+     main = "(4) 8 Regressors",
+     cex.main = 1.15, cex.lab = 1.1)
+
+matlines(xg, pred_deg8,
+         col = adjustcolor("red", alpha.f = 0.12),
+         lty = 1, lwd = 1.2)
+
+lines(xg, mug, col = "black", lwd = 3, lty = 2)
+
+legend("topleft",
+       legend = c("True mean", "Fitted curves"),
+       col = c("black", "red"),
+       lty = c(2, 1), lwd = c(3, 1.5),
+       bty = "n", cex = 0.75)
+
+mtext("Larger estimation variance",
+      side = 3, line = 0.1, cex = 0.9, col = "red4")
+```
+
+
+- **Better fit:** More regressors $\Rightarrow$ smaller $SS_{res}$.
+
+- **Smaller bias:** Relevant regressors help capture the true underlying relationship.
+
+- **Smaller variance:** Fewer regressors lead to more stable estimates across repeated samples in nested OLS models.
+
+- **Better prediction:** Balance bias and variance, rather than simply minimizing $SS_{res}$.
+
+
+<!-- ## Predictive Performance -->
+
+<!-- - A selected model that fits the sample data well may not predict well on new observations. -->
+<!-- - Build a good regression model in terms of **prediction accuracy**. (Model validation/assessment) -->
+<!-- - Want: The selected model minimizes the mean square prediction error (MSPE) on the *new data*: -->
+<!-- $$\small MSPE(\hat{y}) = E\left[ (\hat{y} - y)^2\right] = \var(\hat{y}) + \text{Bias}^2(\hat{y}) + \sigma^2$$ -->
+<!-- <!-- $$\small MSPE(\hat{y}) = E\left[ (\hat{y} - y)^2\right] = E\left[ (\hat{y} - E(\hat{y}))^2\right] + [E(\hat{y}) - y]^2 = \var(\hat{y}) + \text{Bias}^2(\hat{y}) + \sigma^2$$ --> 
+
+
+<!-- . . . -->
+
+<!-- - The mechanics of prediction is **easy**: -->
+<!--   - Plug in values of predictors to the model equation. -->
+<!--   - Calculate the predicted value of the response $\hat{y}$ -->
+
+<!-- ::: notes -->
+<!-- - So, the mechanics of prediction is **easy**: -->
+<!--   - Once you have your model, you can Plug in values of predictors to the model equation -->
+<!--   - Calculate the predicted value of the response variable, $\hat{y}$, either numerical or categorical. -->
+
+<!-- ::: -->
+
+
+
+<!-- . . . -->
+
+<!-- - Getting it right is **hard**! **No guarantee that** -->
+<!--   - the model estimates are close to the truth -->
+<!--   - your model performs as well with new data as it did with your sample data -->
+
+
+<!-- ::: notes -->
+<!-- - But Getting it right is **hard**! -->
+<!--   - There is no guarantee the model estimates you have are correct -->
+<!--   - Or that your model will perform as well with new data as it did with your sample data -->
+<!-- - Test data are the new data that are not used for training or fitting our model, but the data we are interested in predicting its value. -->
+<!-- - So we care about the prediction performance on the test data much more than the performance on the training data. -->
+
+<!-- ::: -->
+  
+
+## Predictive Performance
+
+- A model that fits the observed data well may not predict well on new observations.
+
+- Our goal is to build a regression model with good  **out-of-sample predictive performance**.
+
+- We want to minimize the mean squared prediction error (MSPE) for a new observation:
+
+$$
+\small
+MSPE(\hat{Y}_0)
+= E[(\hat{Y}_0-Y_0)^2]
+= \underbrace{\var(\hat{Y}_0) + \text{Bias}^2(\hat{Y}_0)}
+_{\text{Reducible error}}
++ \underbrace{\sigma^2}_{\text{Irreducible error}}
+$$
+
+. . .
+
+- Computing a prediction is **easy**:
+  + Plug new predictor values into the fitted model.
+  + Calculate the predicted response.
+
+. . .
+
+- Achieving accurate predictions is **hard**:
+  + The fitted model may not capture the true relationship.
+  + The fitted model may be too sensitive to sampling variation.
+  + Good fit does not guarantee good predictive performance.
+
+<!-- . . . -->
+
+<!-- ::: question -->
+<!-- How can we assess a model's predictive performance  -->
+<!-- on unseen observations? -->
+<!-- ::: -->
+
+
+::: notes
+The goal is not to fit the observed data as closely as possible, but to learn the underlying relationship well enough to predict unseen data accurately.
+:::
+
+
+
+##
+
+:::: {.columns}
+
+
+::: {.column width="60%"}
+
+
+```{r}
+#| out-width: 100%
+#| echo: false
+
+set.seed(123)
+
+n <- 40
+B <- 2000
+
+x <- seq(-2, 2, length.out = n)
+x0 <- 0
+
+# True regression function
+f <- function(x) 2 + 1.5*x + 1.2*x^2
+mu0 <- f(x0)
+
+# Store predictions at x0
+pred1 <- pred2 <- pred8 <- numeric(B)
+
+for (b in 1:B) {
+
+    # Generate a new training sample
+    y <- f(x) + rnorm(n, sd = 1)
+
+    # Fit three nested models
+    fit1 <- lm(y ~ x)
+    fit2 <- lm(y ~ poly(x, 2))
+    fit8 <- lm(y ~ poly(x, 8))
+
+    # Predict at the same x0
+    pred1[b] <- predict(fit1, data.frame(x = x0))
+    pred2[b] <- predict(fit2, data.frame(x = x0))
+    pred8[b] <- predict(fit8, data.frame(x = x0))
+}
+
+# Kernel density estimates of sampling distributions
+d1 <- density(pred1)
+d2 <- density(pred2)
+d8 <- density(pred8)
+
+par(mfrow = c(1, 2),
+    mar = c(4, 3.5, 2.5, 1),
+    mgp = c(2.1, 0.6, 0),
+    las = 1)
+
+# Panel 1: Bias
+plot(d1, type = "n",
+     xlim = range(d1$x, d2$x),
+     ylim = c(0, max(d1$y, d2$y)*1.25),
+     main = "Bias",
+     xlab = expression(hat(Y)[0]),
+     ylab = "Density",
+     cex.main = 1.5)
+
+lines(d1, col = "red3", lwd = 3)
+lines(d2, col = "blue3", lwd = 3)
+
+abline(v = mu0, lty = 2, lwd = 2)
+abline(v = mean(pred1), col = "red3", lty = 3, lwd = 2)
+
+# Indicate bias with a double-headed arrow
+h <- max(d1$y, d2$y)*1.1
+
+arrows(mu0, h, mean(pred1), h,
+       code = 3, angle = 20,
+       length = 0.1, lwd = 2,
+       col = "red3")
+
+text((mu0 + mean(pred1))/2, h,
+     "Bias", pos = 3, col = "red3")
+
+legend("topright",
+       legend = c("True mean", "Degree 1", "Degree 2"),
+       col = c("black", "red3", "blue3"),
+       lty = c(2, 1, 1),
+       lwd = 2.5, bty = "n")
+
+# Panel 2: Estimation variance
+plot(d2, type = "n",
+     xlim = range(d2$x, d8$x),
+     ylim = c(0, max(d2$y, d8$y)*1.25),
+     main = "Estimation Variance",
+     xlab = expression(hat(Y)[0]),
+     ylab = "Density",
+     cex.main = 1.5)
+
+lines(d2, col = "blue3", lwd = 3)
+lines(d8, col = "red3", lwd = 3)
+
+abline(v = mu0, lty = 2, lwd = 2)
+
+legend("topright",
+       legend = c("True mean",
+                  "Fewer regressors (Degree 2)",
+                  "More regressors (Degree 8)"),
+       col = c("black", "blue3", "red3"),
+       lty = c(2, 1, 1),
+       lwd = 2.5, bty = "n")
+```
+
+:::
+
+::: {.column width="40%"}
+
+::: small
+$$
+\begin{aligned}
+M_1:\quad Y_i &= \beta_0 + \beta_1 x_i + \epsilon_i \\[6pt]
+M_2 (True) :\quad Y_i &= \beta_0 + \beta_1 x_i + \beta_2 x_i^2 + \epsilon_i \\[6pt]
+M_3:\quad Y_i &= \beta_0 + \beta_1 x_i + \beta_2 x_i^2
+                 + \cdots + \beta_8 x_i^8 + \epsilon_i
+\end{aligned}
+$$
+:::
+
+
+```{r}
+data.frame(
+    Model = c("M1", "M2", "M3"),
+    Mean = c(mean(pred1), mean(pred2), mean(pred8)),
+    Bias = c(mean(pred1), mean(pred2), mean(pred8)) - mu0,
+    Variance = c(var(pred1), var(pred2), var(pred8))
+)
+```
+:::
+
+
+::::
+
+- Each distribution represents predictions at the same $x_0$ from repeated training samples.
+
+- **Bias:** How far the average prediction is from the true conditional mean.
+
+- **Variance:** How much predictions vary across different training samples.
+  
+::: notes
+Bias is about where the predictions are centered. Variance is about how much the predictions vary.
+:::
+
+## Spending Our Data
+
+- Several steps are involved in creating a useful model:
+    + Parameter estimation
+    + Model building and selection
+    + Performance assessment
+
+. . .
+
+- Using the same data for all these tasks may lead to
+  **overfitting** and overly optimistic assessments of
+  predictive performance.
+
+<br>
+
+> *An overfitted model performs well on the observed data
+> but poorly on new observations.*
+
+<br>
+
+
+<!-- - Several steps to create a useful model:  -->
+<!--     + Parameter estimation -->
+<!--     + Model building and selection -->
+<!--     + Performance assessment, etc. -->
+
+
+<!-- . . . -->
+
+<!-- - Doing all of this on the entire data may lead to **overfitting**:  -->
+
+<!-- <br> -->
+
+<!-- > *The model performs well on the current sample data, but awfully predicts the response on the new data we are interested.* -->
+
+<!-- <br> -->
+
+
+<!-- - **Allocate specific subsets of data for different tasks**, as opposed to allocating the largest possible amount to the model parameter estimation only (what we've done so far). -->
+
+
+::: notes
+Data used to build a model may not provide an objective assessment of its predictive performance.
+- When we are doing modeling, we are doing several steps to create a useful model, 
+    + parameter estimation
+    + model selection
+    + performance assessment, etc.
+- Doing all of this on the entire data we have available may lead to **overfitting**. In classification, it means that our model labels the training response variable almost perfectly with very high classification accuracy, but the model performs very bad when fitted to the test data or incoming future emails for example.
+
+<!-- - What we wanna do is to  **Allocate specific subsets of data for different tasks**, as opposed to allocating the largest possible amount of the data to the model parameter estimation only which is exactly what we've done so far. Remember in linear regression, we also use the entire data set to train our linear regression model, and estimate the regression coefficients. -->
+<!-- - But now, if we wanna make sure that our model is good at predicting things, we probably want to avoid overfitting. And how? -->
+:::
+
+
+## Overfitting
+
+
+> *An overfitted model fits the observed data well but 
+> predicts poorly on new observations.*
+
+- **Low fitting error, but high prediction error on 
+  new, unseen data!**
+
+
+```{r}
+#| out-width: 100%
+#| echo: false
+#| fig-asp: 0.35
+set.seed(123)
+
+# Generate data
+n <- 30
+x <- seq(-2, 2, length.out = n)
+
+f <- function(x) 2 + 1.5*x + 1.2*x^2
+
+y <- f(x) + rnorm(n, sd = 1)
+
+# Fit three candidate models
+degrees <- c(1, 2, 12)
+
+fits <- lapply(degrees, function(d) {
+    lm(y ~ poly(x, d))
+})
+
+# Predictions
+xg <- seq(-2, 2, length.out = 500)
+
+pred <- lapply(fits, function(fit) {
+    predict(fit, newdata = data.frame(x = xg))
+})
+
+# Common axis limits
+yl <- range(y, f(xg), unlist(pred))
+
+# Panel titles
+titles <- c("Underfitting",
+            "Appropriate Fitting",
+            "Overfitting")
+
+par(mfrow = c(1, 3),
+    mar = c(3, 3, 4, 0.8),
+    mgp = c(1.8, 0.5, 0),
+    las = 1)
+
+for (j in 1:3) {
+
+    plot(x, y,
+         pch = 16,
+         col = "#168AAD",
+         cex = 1.3,
+         ylim = yl,
+         xlab = "X",
+         ylab = "Y",
+         main = titles[j],
+         cex.main = 1.5,
+         cex.lab = 1.2)
+
+    # True conditional mean
+    lines(xg, f(xg),
+          col = "gray50", lwd = 2, lty = 2)
+
+    # Fitted regression function
+    lines(xg, pred[[j]],
+          col = "black", lwd = 3)
+
+    # Model degree and training SSE
+    mtext(
+        sprintf("Degree %d | SSres = %.1f",
+                degrees[j], sum(resid(fits[[j]])^2)),
+        side = 3, line = 0.3, cex = 0.95
+    )
+
+    legend("topleft",
+           legend = c("True mean", "Fitted model"),
+           col = c("gray50", "black"),
+           lty = c(2, 1),
+           lwd = c(2, 3),
+           bty = "n", cex = 0.9)
+}
+```
+
+
+<!-- > *The model performs well on the current sample data, but awfully predicts the response on the new data we are interested.* -->
+
+<!-- - **Low error rate on observed data, but high prediction error rate on future unobserved data!** -->
+
+<!-- ```{r} -->
+<!-- #| fig-cap: "Source: https://i.pinimg.com/originals/72/e2/22/72e222c1542539754df1d914cb671bd7.png" -->
+<!-- knitr::include_graphics("./images/15-var-select/overfit_reg.png") -->
+<!-- ``` -->
+
+
+
+::: notes
+https://i.pinimg.com/originals/72/e2/22/72e222c1542539754df1d914cb671bd7.png
+- Look at this illustration, and let's focus on the overfitting and classification case.
+- the blue and red points are our training data representing two categories, and the green points are the new data to be classified.
+- the black curve is the classification boundary that separates the two categories.
+- Based on the boundary, you can see that the classification performance on the training data set is perfect, because all blue points and red points are perfectly separated.
+- However, such classification rule generated by the training data may not be good for the new data.
+- With this boundary, ...
+- OK so, if we wanna make sure that our model is good at predicting things, we probably want to avoid overfitting. 
+- But how?
+:::
+
+## Splitting Data
+
+- Often, we do not have an independent dataset to assess the predictive performance of our model.
+
+- Solution: Simulate having new data by splitting the available data into a **training set** and a **test set**.
+
+. . .
+
+- **Training set:**
+    <!-- - Sandbox for model building and selection. -->
+    - Used to develop the model.
+    - Majority of the original data (typically 80%).
+
+- **Test set:**
+    - Held in reserve to assess the predictive performance
+      of the selected model.
+    - Critical to use it only for final assessment;
+      otherwise, it becomes part of the model-building process.
+    - Remainder of the original data (typically 20%).
+    
+<!-- ## Splitting Data -->
+
+<!-- - Often, we don't have another unused data to assess the performance of our model. -->
+
+<!-- - Solution: Pretend we have new data by splitting our data into **training set** and **test set (validation set)**! -->
+
+<!-- . . . -->
+
+<!-- - **Training set:** -->
+<!--     - Sandbox for model building/selection -->
+<!--     - Spend most of your time using the training set to develop the model -->
+<!--     - Majority of the original sample data (usually ~ 80%) -->
+<!-- - **Test set:** -->
+<!--     - Held in reserve to determine efficacy of one or two chosen models -->
+<!--     - Critical to look at it *once only*, otherwise it becomes part of the modeling process -->
+<!--     - Remainder of the data (usually ~ 20%) -->
+  
+  
+::: notes
+Use the training set to build the model and the test set to assess how well it predicts unseen data.
+
+- **Allocate specific subsets of data for different tasks**, as opposed to allocating the largest possible amount to the model parameter estimation only (what we've done so far).
+- Well we do this by splitting our data. So we split our data into to sets, training set and testing set, or sometimes called validation set.
+- You can think about your training set as your sandbox for model building. You can do whatever you want, like data wrangling, data transformation, data tidying, and data visualization, all of which help you build an appropriate model.
+- So you Spend most of your time using the training set to develop the model
+- And this is the Majority of the original sample data, which is usually about 75% - 80% of your data. So you basically take a random sample from the data that is about 80% of it. 
+- And you don't touch the remaining 20% of the data until you are ready to test your model performance.
+- So the test set is held in reserve to determine efficacy of one or two chosen models
+- Critical to look at it once, otherwise it becomes part of the modeling process
+- and that is the Remainder of the data, usually 20% - 25%
+- So ideally, we hope to use our entire data as training data to train our model, right? And to test the model performance, we just collect another data set as test data to be used for testing performance. But in reality, it is not the usual case. In reality, we only have one single data set, and it is hard to collect another sample data as test data.
+- So under this situation, this type of splitting data becomes a must if we want to have both training and test data. 
+:::
+
+## Model Selection Criteria
+
+- The full (largest) model has $M$ candidate regressors.
+- Let $p$ denote the number of regression coefficients,
+  including the intercept.
+- There are ${M \choose p-1}$ possible subset models of size $p$.
+- There are $2^M$ possible subset models in total.
+
+- An evaluation criterion should balance **Goodness of Fit**
+  and **Model Complexity**:
+
+> **Goodness of Fit**: More regressors provide a better
+> or equally good fit to the observed data.
+
+> **Model Complexity**: Fewer regressors are preferable,
+> other things being equal.
+
+. . .
+
+- Evaluate subset models:
+    + Adjusted $R^2$ $\uparrow$
+    + Mallows' $C_p$ $\downarrow$
+    + Information Criteria (AIC, BIC) $\downarrow$
+    + **PRE**diction **S**um of **S**quares (PRESS) $\downarrow$
+      
+::: notes
+Model selection is not about finding the model that fits the data best, but finding a model that achieves a good balance between goodness of fit and model complexity.
+(Allen, D. M., 1974)
+:::
+<!-- ## Model Selection Criteria -->
+<!-- - The full (largest) model has $M$ candidate regressors. -->
+<!-- - There are $M \choose p-1$ possible subset models of size $p$. -->
+<!-- - There are totally $2^M$ possible subset models. -->
+
+<!-- - An evaluation metric should consider **Goodness of Fit** and **Model Complexity**: -->
+
+<!-- > **Goodness of Fit**: The more regressors, the better -->
+
+<!-- > **Complexity Penalty**: The less regressors, the better -->
+
+<!-- . . . -->
+
+<!-- - Evaluate subset models: -->
+<!--   + $R_{adj}^2$ $\uparrow$ -->
+<!--   + Mallow's $C_p$  $\downarrow$ -->
+<!--   + Information Criterion (AIC, BIC)  $\downarrow$ -->
+<!--   + **PRE**diction **S**um of **S**quares (PRESS) $\downarrow$ (Allen, D.M. (1974)) -->
+
+
+<!-- ::: notes -->
+<!-- - $R^2$ $\uparrow$ -->
+<!-- - $MS_{res}$ $\downarrow$ -->
+<!-- - The idea of model selection is to apply some penalty on the number of parameters used in the model. On one hand, we want to model fitting to be as good as possible, i.e., the mean squared error is small. On the other hand, we also want to restrict on the number of variables. We know that as we keep adding variables into a linear regression, the R2 would usually increase. Hence, there is a trade-off between the two. In general, we consider a criterion in the form of -->
+<!-- ::: -->
+
+## Selection Criteria: Mallows' $C_p$ Statistic $\downarrow$
+
+For a model with $p$ coefficients,
+
+$$
+\begin{align}
+C_p&=\underbrace{\frac{SS_{\mathrm{res}}(p)}{\hat{\sigma}^2}}_{\text{Lack of fit}} -n+\underbrace{2p}_{\text{Complexity penalty}} \\
+&= \underbrace{p}_{\text{Var measure}} + \underbrace{\frac{(s^2-\hat{\sigma}^2)(n-p)}
+{\hat{\sigma}^2}}_{\text{Bias measure}}
+\end{align}
+$$
+
+- $\hat{\sigma}^2$ is the variance estimate from the *full* model, i.e., $\hat{\sigma}^2 = MS_{res}(\text{full})$.
+
+- $s^2$ is the variance estimate from the model with $p$ coefficients, i.e., $s^2 = MS_{res}(p)$.
+
+- Favors models with **small $C_p$ values**, preferably close to $p$.
+
+- For unbiased models, where $E[\hat{Y}_i]=E[Y_i]$, we expect $C_p \approx p$.
+    + Estimation error comes from variance rather than bias.
+
+::: notes
+Mallows' \(C_p\) favors models that are small enough to control estimation variance but large enough to avoid substantial model bias.
+- $C_p = M+1$ for the full model.
+ ($k=p-1$ predictors)
+:::
+
+<!-- ## Selection Criteria: Mallow's $C_p$ Statistic $\downarrow$ -->
+<!-- For a model with $p$ coefficients ( $k$ predictors ), -->
+
+<!-- $$\begin{align} C_p &= \frac{SS_{res}(p)}{\hat{\sigma}^2} - n + 2p \\ &= p + \frac{(s^2 - \hat{\sigma}^2)(n-p)}{\hat{\sigma}^2} \end{align}$$ -->
+
+<!-- - $\hat{\sigma}^2$ is the variance estimate from the *full* model, i.e., $\hat{\sigma}^2 = MS_{res}(M)$. -->
+
+<!-- - $s^2$ is the variance estimate from the model with $p$ coefficients, i.e., $s^2 = MS_{res}(p)$. -->
+
+<!-- - Favors the candidate model with the **smallest $C_p$**. -->
+
+<!-- - For unbiased models that $E[\hat{y}_i] = E[y_i]$, $C_p = p$. -->
+<!--   + All of the errors in $\hat{y}_i$ is variance, and the model is not underfitted.  -->
+
+<!-- ::: notes -->
+<!-- - $C_p = M + 1$ for the full model.  -->
+<!-- ::: -->
+
+
+## Mallow's $C_p$ Plot
+:::: {.columns}
+
+::: {.column width="50%"}
+```{r}
+#| out-width: 100%
+#| fig-asp: 1
+par(mar = c(4, 4, 0, 0), mgp = c(2, 1, 0), las = 1)
+x <- 1:4
+y <- c(2.5, 2.2, 2.2, 4.3)
+plot(x, y, col = 4, axes = F, xlab = "p", ylab = "Cp", pch = 19, cex = 2,
+     xlim = c(0, 5), ylim = c(0, 5), cex.lab = 2)
+axis(1, 0:5, cex.axis = 2)
+axis(2, 0:5, cex.axis = 2)
+text(x[1], y[1]+0.4, "A", cex = 2)
+text(x[2], y[2]+0.4, "B", cex = 2)
+text(x[3], y[3]+0.4, "C", cex = 2)
+text(x[4], y[4]+0.4, "D", cex = 2)
+abline(a = 0, b = 1, lwd = 2, col = "#003366")
+text(c(0.1), c(0.4), "Cp = p", srt = 45, font = 3, cex = 2)
+```
+:::
+
+::: {.column width="50%"}
+- Model A may be underfitted because $C_p > p$.
+
+- Model D has the largest estimated overall estimation error.
+
+- Models B and C are reasonable candidates.
+
+- Model C has $C_p < p$, implying that
+  $MS_{res}(3) < MS_{res}(\text{full})$.
+
+- Model B is preferable because it achieves the same
+  $C_p$ as Model C with fewer regressors.
+:::
+::::
+
+
+## Selection Criteria: Information Criteria $\downarrow$
+
+<!-- For a Gaussian linear regression model with $p$ coefficients -->
+<!-- ($k=p-1$ predictors), up to an additive constant: -->
+
+- Akaike information criterion (AIC):
+
+$$\text{AIC} = n \ln \left(\frac{SS_{res}(p)}{n}\right) + 2p$$
+
+- Bayesian information criterion (BIC):
+
+$$\text{BIC} =
+n \ln \left(\frac{SS_{res}(p)}{n}\right) + p\ln(n)$$
+
+- BIC imposes a larger penalty per additional regressor as the sample size increases.
+
+- BIC tends to select models with fewer regressors than AIC.
+
+<!-- ## Selection Criteria: Information Criterion $\downarrow$ -->
+<!-- For a model with $p$ coefficients ( $k$ predictors ), -->
+
+<!-- - Akaike information criterion (AIC) is $$\text{AIC} = n \ln \left( \frac{SS_{res}(p)}{n} \right) + 2p$$ -->
+
+<!-- - Bayesian information criterion (BIC) is $$\text{BIC} = n \ln \left( \frac{SS_{res}(p)}{n} \right) + p \ln (n)$$ -->
+
+<!-- - BIC penalizes more when adding more variables as the sample size increases. -->
+
+<!-- - BIC tends to choose models with less regressors. -->
+
+::: notes
+AIC and BIC reward goodness of fit but penalize model complexity. BIC imposes a stronger complexity penalty than AIC when \(n\geq8\).
+:::
+
+
+## Selection Criteria: PRESS $\downarrow$
+
+- Predicted Residual Error Sum of Squares (PRESS) (Leave-One-Out Cross-Validation)
+
+- $\hat{y}_{(i)}$ is the predicted value of $y_i$ from the model fitted without the $i$th observation.
+
+$$\text{PRESS}_p =
+  \sum_{i=1}^n [y_i-\hat{y}_{(i)}]^2
+  = \sum_{i=1}^n \left(\frac{e_i}{1-h_{ii}}\right)^2$$
+
+  where $e_i=y_i-\hat{y}_i$.
+
+- $$R_{pred,p}^2=1-\frac{\text{PRESS}_p}{SS_T}$$
+
+- $\text{Absolute PRESS}_p =
+  \sum_{i=1}^n|y_i-\hat{y}_{(i)}|$
+  can also be considered to reduce the influence of
+  large prediction errors.
+  
+<!-- - $\text{PRESS}_p = \sum_{i=1}^n[y_i - \hat{y}_{(i)}]^2 = \sum_{i=1}^n\left( \frac{e_i}{1-h_{ii}}\right)^2$ where $e_i = y_i - \hat{y}_i$. -->
+
+<!-- - $R_{pred, p}^2 = 1 - \frac{PRESS_p}{SS_T}$ -->
+
+<!-- - $\text{Absolute PRESS}_p = \sum_{i=1}^n|y_i - \hat{y}_{(i)}|$ can also be considered when some large prediction errors are too influential. -->
+
+::: notes
+SSE measures how well a model fits the observed data, whereas PRESS measures how well a model predicts observations left out of model fitting.
+:::
+
+
+
+## Criteria Computation
+
+:::: {.columns}
+
+::: {.column width="60%"}
+```{r}
+#| echo: true
+#| code-line-numbers: false
+manpower <- read.csv(file = "./data/manpower.csv", 
+                     header = TRUE)
+lm_full <- lm(y ~ ., data = manpower)
+summ_full <- summary(lm_full)
+
+## Adjusted R sq.
+summ_full$adj.r.squared  
+# PRESS
+sum((lm_full$residual / 
+       (1 - hatvalues(lm_full))) ^ 2) 
+```
+
+<!-- - `AIC()` calculating AIC using -2 log-likelihood. -->
+- `ols_mallows_cp()` for Mallow's $C_p$ in [`olsrr`](https://olsrr.rsquaredacademy.com/) package
+:::
+
+
+::: {.column width="40%"}
+```{r}
+#| echo: true
+#| code-line-numbers: false
+## AIC
+# AIC() function need one more parameter variance so need one more
+# Note that this requires one additional parameter, which is the variance.
+extractAIC(lm_full, k = 2)  
+## BIC
+n <- length(manpower$y)
+extractAIC(lm_full, k = log(n)) 
+```
+
+<!-- # ```{r} -->
+<!-- # #| out-width: 50% -->
+<!-- # knitr::include_graphics("./images/15-var-select/hex_olsrr.png") -->
+<!-- # ``` -->
+[![](./images/15-var-select/hex_olsrr.png){width=50% height=50%}](https://olsrr.rsquaredacademy.com/)
+:::
+::::
+
+
+
+
+::: notes
+```{r}
+logLik(lm_full)
+p <- 6
+n * log(sum(lm_full$residual^2)/n) + 2 * p
+n * log(sum(lm_full$residual^2)/n) + log(n) * p
+library(olsrr)
+full_model <- lm(mpg ~ ., data = mtcars)
+mod <- lm(mpg ~ disp + hp + wt + qsec, data = mtcars)
+ols_mallows_cp(model = mod, fullmodel = full_model)
+```
+:::
+
+
+## {visibility="hidden"}
+
+| | Mallows' $C_p$ | AIC | BIC | PRESS |
+|:---|:---|:---|:---|:---|
+| Theoretical foundation | Bias–variance decomposition | KL divergence | Bayesian marginal likelihood | LOOCV |
+| Primary objective | Conditional mean estimation | Predictive density accuracy | Model evidence | Point prediction accuracy |
+| Complexity adjustment | $2p$ | $2K$ | $K\log(n)$ | Implicit penalty |
+| Requires full-model variance estimate | Yes | No | No | No |
+| Directly uses held-out predictions | No | No | No | Yes |
+| Sensitivity to high leverage | Indirect | Indirect | Indirect | Direct |
+| True-model selection consistency | Generally no | Generally no | Yes, under appropriate conditions | Generally not guaranteed |
+
+
+::: notes
+- $p$: Number of regression coefficients, including the intercept.
+- $K$: Total number of estimated model parameters ($K=p+1$ for Gaussian linear regression with unknown error variance).
+:::
+
+
+## Selection Methods: All Possible Selection
+
+- Assume that the intercept is included in all models.
+
+- If there are $M$ candidate regressors, we investigate 
+  all $2^M-1$ possible regression models, excluding the 
+  intercept-only model.
+
+- Use selection criteria to identify promising candidate 
+  models and perform a complete regression analysis 
+  on them.
+
+- If the estimate of a particular coefficient changes 
+  substantially across subset models, this could be 
+  an indication of collinearity.
+  
+<!-- - Assume the intercept is in all models. -->
+<!-- - If there are $M$ possible regressors, we investigate all $2^M - 1$ possible regression equations. -->
+<!-- - Use the selection criteria to determine some candidate models and complete regression analysis on them. -->
+<!-- - If the estimates of a particular coefficient tends to "jump around", this could be an indication of collinearity. -->
+
+
+## All Possible Selection  `ols_step_all_possible()`
+
+<!-- - The `ols_step_all_possible()` function in [`olsrr`](https://olsrr.rsquaredacademy.com/) package. -->
+
+
+```{r}
+#| echo: true
+#| code-line-numbers: false
+olsrr_all <- olsrr::ols_step_all_possible(lm_full)
+names(olsrr_all$result)
+```
+
+:::: {.columns}
+
+::: {.column width="50%"}
+- `n`: number of predictors
+- `predictors`: predictors in the model
+- `rsquare`: R-square of the model
+- `adjr`: adjusted R-square of the model
+- `predrsq`: predicted R-square of the model
+:::
+
+
+
+::: {.column width="50%"}
+- `cp`: Mallow’s Cp
+- `aic`: AIC
+- `sbic`: Sawa BIC
+- `sbc`: Schwarz BIC (the one we defined)
+:::
+::::
+
+
+
+::: notes
+
+- `olsrr::ols_step_all_possible()` fits all possible subset models.
+  + Models are grouped by the number of regressors.
+  + Within each group, models are ranked by decreasing $R^2$.
+  + Multiple selection criteria are computed.
+  + No single best model is automatically selected.
+
+:::
+
+
+##
+
+
+::: small
+
+Model (x2 x3 x5)
+```{r}
+#| class-output: my_classfull
+# rownames(olsrr_all) <- NULL
+print(olsrr_all, row.names = FALSE)
+```
+
+:::
+
+
+
+::: notes
+```{r}
+ols_aic(lm_full, method = "R") ## -2 logL + 2(p + 1)
+ols_aic(lm_full, method = "STATA") ## -2 logL + 2p
+ols_aic(lm_full, method = "SAS") ## n log(SS_res / n) + 2p
+## Schwartz
+ols_sbc(lm_full, method = "R") ## -2 logL + log(n) * (p + 1)
+ols_sbc(lm_full, method = "STATA") ## -2 logL + log(n) * p
+ols_sbc(lm_full, method = "SAS") ## n log(SS_res / n) + p log(n)
+ols_sbc(lm_full, method = "SAS") + n + n * log(2*pi)
+ols_sbc(lm_full, method = "STATA") + log(n)
+## Sawa
+ols_sbic(model = lm_full, full_model = lm_full)
+# plot(olsrr_all)
+```
+:::
+
+## `ols_step_best_subset()`
+
+::: small
+```{r}
+#| echo: true
+#| class-output: my_classfull
+#| code-line-numbers: false
+# metric = c("rsquare", "adjr", "predrsq", "cp", "aic", "sbic", "sbc", "msep", "fpe", "apc", "hsp")
+olsrr::ols_step_best_subset(lm_full, metric = "predrsq")
+```
+:::
+
+
+::: notes
+- `ols_step_best_subset()` identifies the best model of each size using $R^2$ by default.
+:::
+
+
+
+## Selection Methods: Best Subset Selection {visibility="hidden"}
+
+- For each model size $k=1,\ldots,M$, identify the best 
+  subset of $k$ regressors according to a selection criterion.
+
+- `olsrr::ols_step_best_subset()`
+  + The default criterion is $R^2$.
+  + Other selection criteria can be specified.
+  + Returns the best model for each subset size.
+
+. . .
+
+- For models with the same number of coefficients, 
+  maximizing $R^2$ is equivalent to
+  + maximizing adjusted $R^2$;
+  + minimizing Mallows' $C_p$, AIC, and BIC.
+
+. . .
+
+- Compare the best models across different subset sizes
+  using appropriate selection criteria.
+
+- Perform a complete regression analysis on the promising
+  candidate models.
+  
+  
+
+## Best Subset Selection
+
+
+```{r}
+X <- manpower[, -1]; y <- manpower$y
+## method = Cp, r2, adjr2
+leaps_all <- leaps::leaps(x = X, y = y,
+                          method = "adjr2") 
+# leaps_all$which[1:15, ]*1
+```
+
+
+```{r}
+get_ic <- function(ssres, n, p, k = 2) {
+    n * log(ssres/n) + k * p
+}
+adjr2_to_msres <- function(adjr2, sst, n) {
+    sst / (n - 1) * (1 - adjr2)
+}
+msres_to_adjr2 <- function(msres, sst, n) {
+    1 - (msres / (sst / (n - 1)))
+}
+
+K <- 2 ^ 5-1
+press <- rep(0, K)
+abs_press <- rep(0, K)
+r2_pred <- rep(0, K)
+sst <- sum((y - mean(y))^2)
+all_adjr2 <- leaps(x = X, y = y, method = "adjr2")
+n <- length(y)
+for (i in 1:K) {
+    ## MS_res
+    msres <- adjr2_to_msres(all_adjr2$adjr2, sst = sst, n = length(y))
+
+    ## AIC and BIC
+    p_vec <- apply(all_adjr2$which, 1, sum) + 1
+    ssres <- msres * (n - p_vec)
+    aic <- get_ic(ssres = ssres, n = n, p = p_vec, k = 2)
+    bic <- get_ic(ssres = ssres, n = n, p = p_vec, k = log(n))
+    
+    ## PRESS
+    X_sub <- as.matrix(cbind(1, X[, all_adjr2$which[i, ]]))
+    H <- X_sub %*% solve(t(X_sub) %*% X_sub) %*% t(X_sub)
+    y_pred <- H %*% y
+    h <- diag(H)
+    press_res <- (y - y_pred) / (1 - h)
+    press[i] <- sum(press_res ^ 2)
+    abs_press[i] <- sum(abs(press_res))
+    r2_pred[i] <- 1 - press[i]/sst
+}
+
+r2 <- leaps(x = X, y = y, method = "r2")$r2
+adj_r2 <- leaps(x = X, y = y, method = "adjr2")$adjr2
+cp <- leaps(x = X, y = y, method = "Cp")$Cp
+all_model_sel <- cbind(all_adjr2$which, r2, adj_r2, cp, 
+                       press, abs_press, r2_pred, aic, bic)
+df <- cbind("k" = as.numeric(rownames(all_model_sel)), all_model_sel)
+rownames(df) <- NULL
+```
+
+
+```{r}
+# Identify the largest predictive R-squared for each k
+highlight <- df[, "r2_pred"] == 
+    ave(df[, "r2_pred"], df[, "k"], FUN = max)
+```
+
+<!-- :::: {.columns} -->
+
+<!-- ::: {.column width="50%"} -->
+<!-- ```{r} -->
+<!-- kable(df[1:15, ]) |> kable_styling(bootstrap_options = "striped", font_size = 21) -->
+<!-- ``` -->
+<!-- ::: -->
+
+<!-- ::: {.column width="50%"} -->
+<!-- ```{r} -->
+<!-- kable(df[16:31, ]) |> kable_styling(bootstrap_options = "striped", font_size = 21) -->
+<!-- ``` -->
+<!-- ::: -->
+
+:::: {.columns}
+
+::: {.column width="50%"}
+```{r}
+kable(df[1:15, ]) |> 
+    kable_styling(bootstrap_options = "striped", font_size = 21) |>
+    row_spec(which(highlight[1:15]),
+             background = "#DCEEFF",
+             bold = TRUE)
+```
+:::
+
+::: {.column width="50%"}
+```{r}
+kable(df[16:31, ]) |> 
+    kable_styling(bootstrap_options = "striped", font_size = 21) |>
+    row_spec(which(highlight[16:31]),
+             background = "#DCEEFF",
+             bold = TRUE)
+```
+:::
+
+::::
+
+
+## Best Subset Selection
+
+Scale Cp, AIC, BIC to $[0, 1]$.
+
+```{r}
+#| out-width: 72%
+# Rescale Cp, AIC, BIC to (0,1).
+reg_all <- leaps::regsubsets(X, y)
+summ_reg_all <- summary(reg_all)
+inrange <- function(x) { (x - min(x)) / (max(x) - min(x)) }
+Cp <- summ_reg_all$cp; Cp <- inrange(Cp);
+BIC <- summ_reg_all$bic; BIC <- inrange(BIC);
+msize <- apply(summ_reg_all$which,1,sum)
+AIC <- n * log(summ_reg_all$rss / n) + 2 * msize; AIC <- inrange(AIC)
+par(mar = c(4, 4, 0, 0))
+plot(range(msize), c(0, 1.05), type="n", xlab="Model Size p (with Intercept)", 
+     ylab  = "Model Selection Criteria", cex.lab = 1.5)
+points(msize, Cp, col="red", type="b", lwd = 2)
+points(msize, AIC, col="blue", type="b", lwd = 2)
+points(msize, BIC, col="black", type="b", lwd = 2)
+legend("topright", lty = rep(1, 3), lwd = rep(2, 3), 
+       col = c("red", "blue", "black"), legend = c("Cp", "AIC", "BIC"), bty = "n")
+```
+
+
+## Selection Methods: Forward Selection
+
+- Begins with **no regressors** other than the intercept. Insert regressors **one at a time**.
+
+. . .
+
+- The first regressor considered for entry, $x_1$, is the one producing the **largest $R^2$** of any single regressor. It is the one with
+  + the **largest absolute correlation** with the response.
+  + the **largest $F_{test}$**.
+
+- Add $x_1$ if $F_{test} > F_{IN}(\alpha, 1, n-2)$, where $F_{IN}$ is the pre-specified entry threshold.
+
+. . .
+
+- The second regressor considered for entry, $x_2$, produces the **largest increase in $R^2$ in the presence of $x_1$**. It is the one with
+  + the **largest absolute partial correlation** with the response.
+  + the **largest partial $F_{test}$**: $SS_R(x_2|x_1)/MS_{res}(x_1,x_2)$
+
+- Add $x_2$ if $F_{test} > F_{IN}(\alpha, 1, n-3)$.
+
+. . .
+
+- The process terminates when the largest partial $F_{test} \leq F_{IN}(\alpha, 1, n-p)$, or all candidate regressors have been added to the model.
+
+::: notes
+- The entry threshold $F_{IN}$ is typically determined 
+  by a pre-specified significance level, such as 
+  $\alpha = 0.05$.
+
+- A smaller $\alpha$ makes it harder for a regressor 
+  to enter the model.
+F threshold 應被理解為控制 model complexity 的 tuning parameter，而不只是傳統 hypothesis testing 的 critical value。
+Forward selection adds the regressor that provides the most additional explanatory power, given the regressors already in the model.
+- Once a regressor has been added, it cannot be removed
+  at a later step.
+:::
+
+<!-- - Begins with **no regressors**. -->
+<!-- - Insert regressors into the model **one at a time**. -->
+
+<!-- . . . -->
+
+<!-- - The first regressor selected, $x_1$, is the one producing the **largest $R^2$** of any single regressor. It is the one with -->
+<!--   + the **highest correlation** with the response.  -->
+<!--   + the **largest $F_{test}$** and $F_{test} > F_{IN}(\alpha, 1, n-2)$, where $F_{IN}$ is the pre-specified $F$ threshold. -->
+
+<!-- . . . -->
+
+<!-- - The second regressor $x_2$ produces the **largest increase in $R^2$ in the presence of $x_1$**. It is the one with -->
+<!--   + the **largest partial correlation** with the response.  -->
+<!--   + the **largest partial $F_{test}  = \frac{SS_R(x_2|x_1)}{MS_{res}(x_1, x_2)}$** and $F_{test} > F_{IN}(\alpha, 1, n-3)$ -->
+
+<!-- . . . -->
+
+<!-- - The process terminates when  -->
+<!--   + partial $F_{test} <F_{IN}(\alpha, 1, n-p)$, or -->
+<!--   + the last candidate regressor is added to the model. -->
+
+::: notes
+$F_{test} > F_{\alpha, 1, n-2}$
+$F_{test}  = \frac{SS_R(x_2|x_1)}{MS_{res}(x_1, x_2)}> F_{\alpha, 1, n-2}$
+Once a regressor has been added, it cannot be removed at a later step.
+- Begins with **no regressors** in the model other than the intercept.
+- Insert regressors into the model **one at a time**.
+- The first regressor selected to be entered into the model, say $x_1$, is the one that produces the **largest $R^2$** of any single regressor.
+  + the one with the **highest correlation** with the response. 
+  + the one with the **largest $F_{test}$** and $F_{test} > F_{IN}$
+- The second regressor examined is the one, say $x_2$, that produces the **largest increase in $R^2$ in the presence of $x_1$**.
+  + the one with the **largest partial correlation** with the response. 
+  + the one with the **largest $F_{test}  = \frac{SS_R(x_2|x_1)}{MS_{res}(x_1, x_2)}$** and $F_{test} > F_{IN}$
+- The process terminates either when the partial $F$ statistic at a particular step does not exceed $F_{IN}$ or when the last candidate regressor is added to the model.
+
+:::
+
+
+
+
+## Forward Selection `ols_step_forward_p()`
+
+- The default threshold compared with the $p$-value $=P(F_{1, n-p} > F_{test})$ is 0.3.
+- If $p$-value < 0.3, the regressor is entered.
+
+```{r}
+#| echo: true
+#| code-line-numbers: false
+olsrr_for <- olsrr::ols_step_forward_p(lm_full, penter = 0.3)
+olsrr_for$metrics
+```
+
+
+## Forward Selection `ols_step_forward_p()`
+
+```{r}
+#| echo: true
+#| code-line-numbers: false
+olsrr_for$model
+```
+
+<!-- - `progress = TRUE`, `details = TRUE` for detailed selection progress. -->
+
+<!-- ```{r} -->
+<!-- #| echo: true -->
+<!-- #| eval: false -->
+<!-- #| code-line-numbers: false -->
+<!-- olsrr::ols_step_forward_p(lm_full, penter = 0.3, progress = TRUE, details = TRUE) -->
+<!-- ``` -->
+
+## .pink[R Lab:] Forward Selection `ols_step_forward_aic()` {visibility="hidden"}
+
+```{r}
+#| echo: true
+#| code-line-numbers: false
+(olsrr_for_aic <- olsrr::ols_step_forward_aic(lm_full))
+names(olsrr_for_aic)
+```
+
+
+## Selection Methods: Stepwise Regression
+
+- This procedure is a *modification of forward selection.*
+
+- At each step, all regressors currently in the model are reassessed using their partial $F$ statistics.
+
+- A regressor added at an earlier step may become redundant after other regressors are added to the model.
+
+- If the partial $F_{test} < F_{OUT}$, the regressor is removed from the model.
+
+- The method requires both an entry threshold $F_{IN}$ and a removal threshold $F_{OUT}$.
+
+
+| | Forward Selection | Stepwise Regression |
+|:---|:---:|:---:|
+| Initial model | Intercept only | Intercept only |
+| Add regressors | Yes | Yes |
+| Remove regressors | No | Yes |
+| Reassess included regressors | No | Yes |
+| Thresholds | $F_{\mathrm{IN}}$ | $F_{\mathrm{IN}}, F_{\mathrm{OUT}}$ |
+
+::: notes
+Forward selection adds variables, whereas stepwise regression adds variables and reconsiders previous selection decisions.
+- A previously selected regressor may no longer provide
+  significant additional explanatory power after other 
+  regressors are included in the model.
+:::
+
+
+<!-- ## Selection Methods: Stepwise Regression -->
+
+<!-- - This procedure is a *modification of forward selection.* -->
+<!-- - At each step, all regressors put into the model are reassessed via their partial $F$ statistic. -->
+<!-- - A regressor added at an earlier step may now be redundant because of the relationships between it and regressors now in the equation.  -->
+<!-- - If the partial $F_{test} < F_{OUT}$, the variable will be removed. -->
+<!-- - The method requires both an $F_{IN}$ and $F_{OUT}$. -->
+
+
+<!-- ::: notes -->
+<!-- it becomes insignificant with the addition of other variables to the model. -->
+<!-- ::: -->
+
+
+## Stepwise Regression: Housing Price Example
+
+- Suppose we want to predict house prices ($Y$) using three candidate regressors:
+  + $x_1$: Number of bedrooms
+  + $x_2$: House size
+  + $x_3$: House age
+
+. . .
+
+- $x_1$ enters the model first because it has the strongest marginal correlation with house price.
+
+- $x_3$ and $x_2$ are subsequently added to the model.
+
+. . .
+
+- Once house size is included, the number of bedrooms may become redundant because these two regressors are highly correlated.
+
+- The number of bedrooms may no longer provide significant additional explanatory power.
+
+- If its partial $F_{test} < F_{OUT}$, the number of bedrooms is removed from the model.
+
+. . .
+
+- The final selected model may be
+
+$$E(Y\mid x_2,x_3)=\beta_0+\beta_2x_2+\beta_3x_3.$$
+
+::: notes
+- The number of bedrooms is the first regressor to enter the model but may not appear in the final model.
+- This is possible in stepwise regression but not in forward selection.
+- A regressor that is important individually may not be important in the presence of other regressors.
+:::
+
+
+## Stepwise Regression: Housing Price Example
+
+Suppose $F_{IN}=4$ and $F_{OUT}=3$.
+
+```{=html}
+<style>
+.housing-flow {
+  width: 99%;
+  margin: auto;
+  font-size: 0.69em;
+}
+.housing-flow .flow-row {
+  display: grid;
+  grid-template-columns: 0.65fr repeat(3, 1fr) 1.65fr;
+  gap: 10px;
+  align-items: center;
+}
+.housing-flow .variable {
+  padding: 8px 4px;
+  border-radius: 6px;
+  text-align: center;
+  line-height: 1.2;
+}
+.housing-flow .included {
+  background-color: #2563eb;
+  color: white;
+}
+.housing-flow .excluded {
+  background-color: #e5e7eb;
+  color: #64748b;
+}
+.housing-flow .removed {
+  background-color: #fee2e2;
+  color: #dc2626;
+  text-decoration: line-through;
+}
+.housing-flow .arrow {
+  text-align: center;
+  font-size: 1.2em;
+  line-height: 1;
+  padding: 3px;
+  color: #64748b;
+}
+.housing-flow .action {
+  text-align: left;
+  font-size: 0.9em;
+}
+</style>
+
+<div class="housing-flow">
+
+  <div class="flow-row">
+    <strong>Start</strong>
+    <div class="variable excluded">x<sub>1</sub><br>Bedrooms</div>
+    <div class="variable excluded">x<sub>2</sub><br>House size</div>
+    <div class="variable excluded">x<sub>3</sub><br>House age</div>
+    <div class="action">Intercept only</div>
+  </div>
+
+  <div class="arrow">↓</div>
+
+  <div class="flow-row">
+    <strong>Step 1</strong>
+    <div class="variable included">x<sub>1</sub><br>Bedrooms</div>
+    <div class="variable excluded">x<sub>2</sub><br>House size</div>
+    <div class="variable excluded">x<sub>3</sub><br>House age</div>
+    <div class="action">Add x<sub>1</sub><br>F = 32.5 &gt; 4</div>
+  </div>
+
+  <div class="arrow">↓</div>
+
+  <div class="flow-row">
+    <strong>Step 2</strong>
+    <div class="variable included">x<sub>1</sub><br>Bedrooms</div>
+    <div class="variable excluded">x<sub>2</sub><br>House size</div>
+    <div class="variable included">x<sub>3</sub><br>House age</div>
+    <div class="action">Add x<sub>3</sub><br>F = 15.2 &gt; 4</div>
+  </div>
+
+  <div class="arrow">↓</div>
+
+  <div class="flow-row">
+    <strong>Step 3</strong>
+    <div class="variable included">x<sub>1</sub><br>Bedrooms</div>
+    <div class="variable included">x<sub>2</sub><br>House size</div>
+    <div class="variable included">x<sub>3</sub><br>House age</div>
+    <div class="action">Add x<sub>2</sub><br>F = 8.6 &gt; 4</div>
+  </div>
+
+  <div class="arrow">↓</div>
+
+  <div class="flow-row">
+    <strong>Step 4</strong>
+    <div class="variable removed">x<sub>1</sub><br>Bedrooms</div>
+    <div class="variable included">x<sub>2</sub><br>House size</div>
+    <div class="variable included">x<sub>3</sub><br>House age</div>
+    <div class="action" style="color:#dc2626;">
+      Remove x<sub>1</sub><br>F = 1.5 &lt; 3
+    </div>
+  </div>
+
+  <div class="arrow">↓</div>
+
+  <div class="flow-row">
+    <strong>Stop</strong>
+    <div class="variable excluded">x<sub>1</sub><br>Bedrooms</div>
+    <div class="variable included">x<sub>2</sub><br>House size</div>
+    <div class="variable included">x<sub>3</sub><br>House age</div>
+    <div class="action">Final model</div>
+  </div>
+
+</div>
+```
+
+$$E(Y\mid x_2,x_3)=\beta_0+\beta_2x_2+\beta_3x_3$$
+
+
+
+## Stepwise Regression `ols_step_both_p()`
+
+- If $p$-value < pent = 0.1, the regressor is entered.
+- After refitting, the regressor is removed if $p$-value > prem = 0.3.
+
+```{r}
+#| echo: true
+#| code-line-numbers: false
+olsrr_both <- olsrr::ols_step_both_p(lm_full, pent = 0.1, prem = 0.3)
+olsrr_both$metrics
+```
+
+
+
+## Stepwise Regression `step()` {visibility="hidden"}
+```{r}
+stats::step(lm_full, direction = "both", trace = 0) 
+```
+
+::: notes
+- Choose a model by AIC in a Stepwise Algorithm
+:::
+
+
+## Comments on Stepwise-Type Procedures
+
+- There is also a **backward elimination** procedure.
+  + Begin with the model containing all $M$ candidate regressors.
+  + Remove regressors from the model **one at a time**.
+  + `olsrr::ols_step_backward_p()`
+  + Check [Variable Selection Methods](https://olsrr.rsquaredacademy.com/articles/variable_selection.html)
+
+. . .
+
+- Other selection criteria, such as AIC, can also be used.
+  + `olsrr::ols_step_forward_aic()`
+  + `olsrr::ols_step_both_aic()`
+  + `olsrr::ols_step_backward_aic()`
+
+. . .
+
+- The order in which regressors enter or leave the model does
+  *not* imply their relative importance.
+
+- *There may be no single "best" model.*
+
+- Different stepwise procedures may result in different models.
+
+::: notes
+
+- Forward selection tends to agree with all possible subsets selection for small subset sizes.
+
+- Backward elimination tends to agree with all possible subsets selection for large subset sizes.
+
+- None of these stepwise procedures generally guarantees identification of the globally optimal subset model.
+
+- Several models may perform approximately equally well.
+
+- The entry and removal thresholds are tuning parameters that affect model complexity.
+
+- PRESS may favor smaller models than Mallows' $C_p$, which may favor smaller models than adjusted $R^2$. However, this ordering is not guaranteed.
+
+:::
+
+<!-- ## Comments on Stepwise-Type Procedures -->
+
+<!-- - There is a **backward elimination** stepwise-type procedure -->
+<!--   + Begin with the model with all $M$ candidate regressors. -->
+<!--   + Remove regressors from the model **one at a time**. -->
+<!--   + `olsrr::ols_step_backward_p()` -->
+<!--   + Check [Variable Selection Methods](https://olsrr.rsquaredacademy.com/articles/variable_selection.html#best-subset-regression) -->
+
+<!-- . . . -->
+
+<!-- - One can select models/variables based on other metrics such as AIC -->
+<!--   + `olsrr::ols_step_forward_aic()` -->
+<!--   + `olsrr::ols_step_both_aic()` -->
+<!--   + `olsrr::ols_step_backward_aic()` -->
+
+<!-- . . . -->
+
+<!-- - The order in which the regressors enter or leave the model does *not* imply an order of importance to the regressors. -->
+
+<!-- - *No one model may be the "best".* -->
+
+<!-- - Different stepwise techniques could result in different models. -->
+<!-- <!-- - Inexperienced analysts may use the final model simply because the procedure spit it out. --> -->
+
+
+<!-- ::: notes -->
+<!-- - The order in which the regressors enter or leave the model does not imply an order of importance to the regressors. -->
+<!-- - This is in fact a general problem with the forward selection procedure. Once a regressor has been added, it cannot be  removed at a later step. -->
+<!-- - forward selection tends to agree with all possible regressions for small subset sizes but not for large ones -->
+<!-- - backward elimination tends to agree with all possible regressions for large subset sizes but not for small ones. -->
+<!-- - the most common being that none of the procedures generally guarantees that the best subset regression model of any size will be identified. -->
+<!-- - there is one best subset model, but that there are several equally good ones. -->
+
+
+<!-- set F IN = F OUT = 4, as this corresponds roughly to the upper 5% point of the F distribution -->
+<!-- Bendel and Afi fi [ 1974 ] recommend α = 0.25 for -->
+<!-- forward selection. F IN of between 1.3 and 2. -->
+
+<!-- Kennedy and Bancroft [ 1971] suggest α = 0.25 for forward selection and recommend α = 0.10 for backward elimi -->
+
+<!-- - STRATEGY FOR VARIABLE SELECTION AND MODEL BUILDING -->
+<!-- the PRESS statistic tends to recommend smaller models than Mallow's Cp, which in turn tends to recommend smaller models than the adjusted R2 . -->
+<!-- ::: -->
+
+
+
+
+## Comparison of Selection Methods
+
+```{=html}
+<style>
+.selection-comparison {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  width: 100%;
+  margin: 0 auto;
+  font-size: 0.65em;
+}
+
+.selection-comparison .method-title {
+  text-align: center;
+  font-size: 1.15em;
+  font-weight: bold;
+  margin-bottom: 12px;
+  white-space: nowrap;
+}
+
+.selection-comparison .step {
+  border: 1.5px solid #999999;
+  border-radius: 10px;
+  padding: 10px;
+}
+
+.selection-comparison .step-title {
+  text-align: center;
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.selection-comparison .variables {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.selection-comparison .variable {
+  text-align: center;
+  padding: 6px 2px;
+  border-radius: 7px;
+}
+
+.selection-comparison .included,
+.selection-legend .included {
+  background-color: #2563eb;
+  color: white;
+}
+
+.selection-comparison .excluded,
+.selection-legend .excluded {
+  background-color: #e5e7eb;
+  color: #64748b;
+}
+
+.selection-comparison .removed,
+.selection-legend .removed {
+  background-color: #fee2e2;
+  color: #dc2626;
+  text-decoration: line-through;
+}
+
+.selection-comparison .arrow {
+  text-align: center;
+  font-size: 1.3em;
+  line-height: 1;
+  padding: 5px 0;
+}
+
+.selection-legend {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  margin-top: 15px;
+  font-size: 0.6em;
+}
+
+.selection-legend .legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.selection-legend .swatch {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border-radius: 3px;
+}
+</style>
+
+<div class="selection-comparison">
+
+  <!-- Forward Selection -->
+  <div>
+    <div class="method-title">Forward Selection</div>
+
+    <div class="step">
+      <div class="step-title">Start</div>
+      <div class="variables">
+        <div class="variable excluded">X₁</div>
+        <div class="variable excluded">X₂</div>
+        <div class="variable excluded">X₃</div>
+        <div class="variable excluded">X₄</div>
+      </div>
+    </div>
+
+    <div class="arrow">↓</div>
+
+    <div class="step">
+      <div class="step-title">Add X₁</div>
+      <div class="variables">
+        <div class="variable included">X₁</div>
+        <div class="variable excluded">X₂</div>
+        <div class="variable excluded">X₃</div>
+        <div class="variable excluded">X₄</div>
+      </div>
+    </div>
+
+    <div class="arrow">↓</div>
+
+    <div class="step">
+      <div class="step-title">Add X₃</div>
+      <div class="variables">
+        <div class="variable included">X₁</div>
+        <div class="variable excluded">X₂</div>
+        <div class="variable included">X₃</div>
+        <div class="variable excluded">X₄</div>
+      </div>
+    </div>
+
+    <div class="arrow">↓</div>
+
+    <div class="step">
+      <div class="step-title">Add X₂</div>
+      <div class="variables">
+        <div class="variable included">X₁</div>
+        <div class="variable included">X₂</div>
+        <div class="variable included">X₃</div>
+        <div class="variable excluded">X₄</div>
+      </div>
+    </div>
+
+    <div class="arrow">↓</div>
+
+    <div class="step">
+      <div class="step-title">Stop</div>
+      <div class="variables">
+        <div class="variable included">X₁</div>
+        <div class="variable included">X₂</div>
+        <div class="variable included">X₃</div>
+        <div class="variable excluded">X₄</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Backward Elimination -->
+  <div>
+    <div class="method-title">Backward Elimination</div>
+
+    <div class="step">
+      <div class="step-title">Start</div>
+      <div class="variables">
+        <div class="variable included">X₁</div>
+        <div class="variable included">X₂</div>
+        <div class="variable included">X₃</div>
+        <div class="variable included">X₄</div>
+      </div>
+    </div>
+
+    <div class="arrow">↓</div>
+
+    <div class="step">
+      <div class="step-title">Remove X₄</div>
+      <div class="variables">
+        <div class="variable included">X₁</div>
+        <div class="variable included">X₂</div>
+        <div class="variable included">X₃</div>
+        <div class="variable removed">X₄</div>
+      </div>
+    </div>
+
+    <div class="arrow">↓</div>
+
+    <div class="step">
+      <div class="step-title">Remove X₁</div>
+      <div class="variables">
+        <div class="variable removed">X₁</div>
+        <div class="variable included">X₂</div>
+        <div class="variable included">X₃</div>
+        <div class="variable excluded">X₄</div>
+      </div>
+    </div>
+
+    <div class="arrow">↓</div>
+
+    <div class="step">
+      <div class="step-title">Stop</div>
+      <div class="variables">
+        <div class="variable excluded">X₁</div>
+        <div class="variable included">X₂</div>
+        <div class="variable included">X₃</div>
+        <div class="variable excluded">X₄</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stepwise Regression -->
+  <div>
+    <div class="method-title">Stepwise Regression</div>
+
+    <div class="step">
+      <div class="step-title">Start</div>
+      <div class="variables">
+        <div class="variable excluded">X₁</div>
+        <div class="variable excluded">X₂</div>
+        <div class="variable excluded">X₃</div>
+        <div class="variable excluded">X₄</div>
+      </div>
+    </div>
+
+    <div class="arrow">↓</div>
+
+    <div class="step">
+      <div class="step-title">Add X₁</div>
+      <div class="variables">
+        <div class="variable included">X₁</div>
+        <div class="variable excluded">X₂</div>
+        <div class="variable excluded">X₃</div>
+        <div class="variable excluded">X₄</div>
+      </div>
+    </div>
+
+    <div class="arrow">↓</div>
+
+    <div class="step">
+      <div class="step-title">Add X₃</div>
+      <div class="variables">
+        <div class="variable included">X₁</div>
+        <div class="variable excluded">X₂</div>
+        <div class="variable included">X₃</div>
+        <div class="variable excluded">X₄</div>
+      </div>
+    </div>
+
+    <div class="arrow">↓</div>
+
+    <div class="step">
+      <div class="step-title">Add X₂</div>
+      <div class="variables">
+        <div class="variable included">X₁</div>
+        <div class="variable included">X₂</div>
+        <div class="variable included">X₃</div>
+        <div class="variable excluded">X₄</div>
+      </div>
+    </div>
+
+    <div class="arrow">↓</div>
+
+    <div class="step">
+      <div class="step-title">Remove X₁</div>
+      <div class="variables">
+        <div class="variable removed">X₁</div>
+        <div class="variable included">X₂</div>
+        <div class="variable included">X₃</div>
+        <div class="variable excluded">X₄</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Legend -->
+<div class="selection-legend">
+  <div class="legend-item">
+    <span class="swatch included"></span> Included
+  </div>
+  <div class="legend-item">
+    <span class="swatch excluded"></span> Excluded
+  </div>
+  <div class="legend-item">
+    <span class="swatch removed"></span> Removed
+  </div>
+</div>
+```
+
+::: notes
+- Forward selection only adds regressors.
+- Backward elimination only removes regressors.
+- Stepwise regression allows both additions and removals.
+- Different search procedures may lead to different models.
+- The selection paths are illustrative.
+:::
+
+
+
+
+
+

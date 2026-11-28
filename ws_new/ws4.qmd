@@ -93,6 +93,6 @@ Do you agree? Why or why not?
 
 \vspace{0.55in}
 
-**(MSSC)** Suppose practice hours are centered at 5 hours instead of 0. How would that change the interpretation of the Program indicator coefficient? Would the fitted values change?
+Suppose practice hours are centered at 5 hours instead of 0. How would that change the interpretation of the Program indicator coefficient? Would the fitted values change?
 
 <!-- \vspace{0.6in} -->
