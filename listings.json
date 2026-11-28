@@ -1,16 +1,5 @@
 [
   {
-    "listing": "/ws.html",
-    "items": [
-      "/ws/ws1.html",
-      "/ws/ws1-sol.html",
-      "/ws/ws2.html",
-      "/ws/ws2-sol.html",
-      "/ws/ws3.html",
-      "/ws/ws3-sol.html"
-    ]
-  },
-  {
     "listing": "/hw.html",
     "items": [
       "/hw/hw01.html",
@@ -18,6 +7,18 @@
       "/hw/hw03.html",
       "/hw/hw04.html",
       "/hw/hw05.html"
+    ]
+  },
+  {
+    "listing": "/ws.html",
+    "items": [
+      "/ws/ws1.html",
+      "/ws/ws1-sol.html",
+      "/ws/ws2.html",
+      "/ws/ws2-sol.html",
+      "/ws/ws3.html",
+      "/ws/ws3-sol.html",
+      "/ws/ws4.html"
     ]
   }
 ]

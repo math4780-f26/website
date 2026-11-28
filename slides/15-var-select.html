@@ -1,0 +1,2875 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<meta name="author" content="Dr.&nbsp;Cheng-Han Yu   Department of Mathematical and Statistical Sciences   Marquette University">
+<title>Model Selection – MATH 4780 (MSSC 5780) - Fall 2026</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-4e2696270196a660e2818279c815d08b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/live-runtime/live-runtime.js" type="module"></script>
+<link href="../site_libs/quarto-contrib/live-runtime/live-runtime.css" rel="stylesheet"><script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script><script type="module" src="../site_libs/quarto-ojs/quarto-ojs-runtime.js"></script><link href="../site_libs/quarto-ojs/quarto-ojs.css" rel="stylesheet">
+<script src="../site_libs/kePrint/kePrint.js"></script><link href="../site_libs/lightable/lightable.css" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+<meta property="og:title" content="Model Selection – MATH 4780 (MSSC 5780) - Fall 2026">
+<meta property="og:description" content="MATH 4780/MSSC 5780 Regression Analysis">
+<meta property="og:image" content="https://math4780-f26.github.io/website/slides/images/15-var-select/model_building.png">
+<meta property="og:site_name" content="MATH 4780 (MSSC 5780) - Fall 2026">
+<meta property="og:image:height" content="461">
+<meta property="og:image:width" content="491">
+</head>
+<body class="nav-sidebar docked quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top"><nav class="quarto-secondary-nav"><div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item">Model Selection</li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto"><div class="pt-lg-2 mt-2 text-center sidebar-header">
+      <a href="../index.html" class="sidebar-logo-link">
+      <img src="../images/logo.png" alt="" class="sidebar-logo light-content py-0 d-lg-inline d-none"><img src="../images/logo.png" alt="" class="sidebar-logo dark-content py-0 d-lg-inline d-none"></a>
+      <div class="sidebar-tools-main">
+    <a href="https://github.com/math4780-f26/website" title="GitHub organization" class="quarto-navigation-tool px-1" aria-label="GitHub organization"><i class="bi bi-github"></i></a>
+    <a href="https://d2l.mu.edu/d2l/home/630388" title="D2L" class="quarto-navigation-tool px-1" aria-label="D2L"><i class="bi bi-person-fill"></i></a>
+</div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+<li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false">
+ <span class="menu-text">Course Information</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../course-overview.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Schedule</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../course-syllabus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Syllabus</span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../hw.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Homework</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ws.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Class Activity/Worksheet</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false">
+ <span class="menu-text">Final Project</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../project-description_new.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Final Project Guidelines</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../project-work.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Project Group and Proposal</span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false">
+ <span class="menu-text">Supplementary material for MSSC 5780</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../supplemental/model-diagnostics-matrix.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Model diagnostics</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../supplemental/mlr-matrix.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">MLR matrix notation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../supplemental/log-transformations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Log transformations</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../supplemental/model-selection-criteria.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Model selection criteria</span></a>
+  </div>
+</li>
+      </ul>
+</li>
+    </ul>
+</div>
+</nav><div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        
+    <div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="15-var-select-slides.html"><i class="bi bi-file-slides"></i>RevealJS (live)</a></li></ul></div></div>
+<!-- main -->
+<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block default"><div class="quarto-title">
+<h1 class="title">Model Selection</h1>
+<p class="subtitle lead">MATH 4780/MSSC 5780 Regression Analysis</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Dr.&nbsp;Cheng-Han Yu <br> Department of Mathematical and Statistical Sciences <br> Marquette University </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+
+</header><section id="section" class="level1" data-visibility="hidden"><h1 data-visibility="hidden"></h1>
+
+</section><section id="model-building-selection-and-validation" class="level1"><h1>Model Building, Selection and Validation</h1>
+<h2 class="anchored" data-anchor-id="model-building-selection-and-validation">
+Model Building Process
+</h2>
+<h2 class="anchored">
+Model Selection Criteria
+</h2>
+<h2 class="anchored">
+Selection Methods
+</h2>
+<section id="model-building-is-an-iterative-process" class="level2"><h2 class="anchored" data-anchor-id="model-building-is-an-iterative-process">Model Building is an Iterative Process</h2>
+<p>So far, we assume that we</p>
+<ul>
+<li>have a very good idea of the basic form of the model (linear form after transformation)</li>
+<li>know (nearly) all of the regressors that are important and should be used.</li>
+</ul>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p><strong>Model Adequacy</strong> Is the model reasonable?</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure"><p><img src="./images/15-var-select/model_building.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:75.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+</div><div class="column" style="width:50%;">
+<p><strong>Model Selection</strong> Which model is preferable?</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure"><p><img src="./images/15-var-select/model_selection.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:26.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- **Model building.** -->
+<div class="notes">
+<p>Our strategy is - Fit the full model - Perform a thorough analysis (residual analysis, outliers, collinearity, etc) - Transformation of response/regressors - Test regressor significance - Perform a thorough analysis</p>
+</div>
+</section><section id="variable-selection" class="level2"><h2 class="anchored" data-anchor-id="variable-selection">Variable Selection</h2>
+<ul>
+<li>We have a <em>large pool of <strong>candidate regressors</strong></em>, of which only a few are likely to be important.</li>
+<li>Finding an appropriate subset of regressors for the model is called <strong>model/variable selection</strong>.</li>
+</ul>
+<p>. . .</p>
+<!-- Two "conflicting" goals in model building: -->
+<!-- - as many regressors as possible for better *fitting of observations* and *prediction of new data* (**smaller bias**). -->
+<!-- ($E(y_i\mid x_i) \approx \hat{y}_i$) -->
+<!-- - as few regressors as possible because as the number of regressors increases,  -->
+<!--   + $\var(\hat{y})$ will increase (**larger variance**) -->
+<!--   + cost more in data collecting and maintaining -->
+<!--   + more model complexity -->
+<p><strong>Two competing goals in model building:</strong></p>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p>Include <strong>more</strong> regressors:</p>
+<ul>
+<li><p>Better fit to the observed data.</p></li>
+<li><p>Potentially smaller model bias.</p></li>
+<li><p>Potentially better prediction if the added regressors provide useful information.</p></li>
+</ul>
+</div><div class="column" style="width:50%;">
+<p>Include <strong>fewer</strong> regressors:</p>
+<ul>
+<li><p>Smaller estimation variance.</p></li>
+<li><p>Lower data collection and maintenance costs.</p></li>
+<li><p>Simpler and more interpretable models.</p></li>
+</ul>
+</div>
+</div>
+<p>. . .</p>
+<p>The <em>“best”</em> regression model balances model fit, predictive performance, and model complexity.</p>
+<!-- A compromise between the two hopefully leads to the *"best" regression equation*. -->
+<div class="question">
+<p>What does <strong>best</strong> mean?</p>
+</div>
+<div class="notes">
+<ul>
+<li>In most practical problems, we have a <em>large pool of possible <strong>candidate regressors</strong></em>, of which only a few are likely to be important.</li>
+<li>Finding an appropriate subset of regressors for the model is called <strong>variable selection</strong>.</li>
+<li>Two “conflicting” goals in model building:
+<ul>
+<li>as many regressors as possible for more information for prediction</li>
+<li>as few regressors as possible (1) the variance of <span class="math inline">\(\hat{y}\)</span> will increase as the number of regressors increases (2) cost more in data collection (3) more model complexity</li>
+</ul>
+</li>
+</ul>
+<p>A compromise between the two hopefully leads to the <em>“best” regression equation</em>.</p>
+</div>
+<p>. . .</p>
+<!-- There is **no unique definition of "best"**, and different methods specify **different subsets of the candidate regressors as best**. -->
+<p>There is <strong>no universal definition of “best.” </strong> Different objectives and model selection criteria may lead to different subsets of regressors.</p>
+<!-- --- -->
+<!-- ## Model Misspecification -->
+<!-- - *Exclusion of relevant variables (underspecified)* -->
+<!--   + **True model**: ${\bf y = X_1\bsbeta_1 + X_2\bsbeta_2 + \bsep}$ -->
+<!--   + **Underspecified model**: ${\bf y = X_1\bsbeta_1 + \bsdel}$ -->
+<!-- - *Inclusion of irrelevant variables (overspecified)* -->
+<!--   + **True model**: ${\bf y = X\bsbeta + \bsep}$ -->
+<!--   + **Overspecified model**: ${\bf y = X\bsbeta + Z\bsgamma + \bsdel}$ -->
+<!-- |Property         | Underfit | Overfit | -->
+<!-- |:-------------------|:-------|:-------| -->
+<!-- | Bias of $\small {\bf b}$        | $E[\small {\bf b_1}_{under}] \ne \bsbeta_1$ unless $\small {\bf X_1'X_2=0}$| $E[{\bf b}_{over}] = \bsbeta$ -->
+<!-- | MSE                | $\small MSE({\bf b_1}_{under}) > MSE({\bf b_1})$ unless $\small {\bf X_1'X_2=0}$| $\small MSE({\bf b}_{over}) > MSE({\bf b})$ unless $\small {\bf X'Z=0}$ -->
+<!-- | Bias of $\small \hat{\sigma}^2$ | $\small E[\hat{\sigma}^2_{under}] > \sigma^2$ even if $\small {\bf X_1'X_2=0}$| $\small E[\hat{\sigma}^2_{over}] = \sigma^2$ -->
+</section><section id="section-1" class="level2"><h2 class="anchored" data-anchor-id="section-1"></h2>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure"><p><img src="./images/15-var-select/unnamed-chunk-3-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li><p><strong>Better fit:</strong> More regressors <span class="math inline">\(\Rightarrow\)</span> smaller <span class="math inline">\(SS_{res}\)</span>.</p></li>
+<li><p><strong>Smaller bias:</strong> Relevant regressors help capture the true underlying relationship.</p></li>
+<li><p><strong>Smaller variance:</strong> Fewer regressors lead to more stable estimates across repeated samples in nested OLS models.</p></li>
+<li><p><strong>Better prediction:</strong> Balance bias and variance, rather than simply minimizing <span class="math inline">\(SS_{res}\)</span>.</p></li>
+</ul>
+<!-- ## Predictive Performance --><!-- - A selected model that fits the sample data well may not predict well on new observations. --><!-- - Build a good regression model in terms of **prediction accuracy**. (Model validation/assessment) --><!-- - Want: The selected model minimizes the mean square prediction error (MSPE) on the *new data*: --><!-- $$\small MSPE(\hat{y}) = E\left[ (\hat{y} - y)^2\right] = \var(\hat{y}) + \text{Bias}^2(\hat{y}) + \sigma^2$$ --><!-- <!-- $$\small MSPE(\hat{y}) = E\left[ (\hat{y} - y)^2\right] = E\left[ (\hat{y} - E(\hat{y}))^2\right] + [E(\hat{y}) - y]^2 = \var(\hat{y}) + \text{Bias}^2(\hat{y}) + \sigma^2$$ --><!-- . . . --><!-- - The mechanics of prediction is **easy**: --><!--   - Plug in values of predictors to the model equation. --><!--   - Calculate the predicted value of the response $\hat{y}$ --><!-- ::: notes --><!-- - So, the mechanics of prediction is **easy**: --><!--   - Once you have your model, you can Plug in values of predictors to the model equation --><!--   - Calculate the predicted value of the response variable, $\hat{y}$, either numerical or categorical. --><!-- ::: --><!-- . . . --><!-- - Getting it right is **hard**! **No guarantee that** --><!--   - the model estimates are close to the truth --><!--   - your model performs as well with new data as it did with your sample data --><!-- ::: notes --><!-- - But Getting it right is **hard**! --><!--   - There is no guarantee the model estimates you have are correct --><!--   - Or that your model will perform as well with new data as it did with your sample data --><!-- - Test data are the new data that are not used for training or fitting our model, but the data we are interested in predicting its value. --><!-- - So we care about the prediction performance on the test data much more than the performance on the training data. --><!-- ::: --></section><section id="predictive-performance" class="level2"><h2 class="anchored" data-anchor-id="predictive-performance">Predictive Performance</h2>
+<ul>
+<li><p>A model that fits the observed data well may not predict well on new observations.</p></li>
+<li><p>Our goal is to build a regression model with good <strong>out-of-sample predictive performance</strong>.</p></li>
+<li><p>We want to minimize the mean squared prediction error (MSPE) for a new observation:</p></li>
+</ul>
+<p><span class="math display">\[
+\small
+MSPE(\hat{Y}_0)
+= E[(\hat{Y}_0-Y_0)^2]
+= \underbrace{\mathrm{Var}(\hat{Y}_0) + \text{Bias}^2(\hat{Y}_0)}
+_{\text{Reducible error}}
++ \underbrace{\sigma^2}_{\text{Irreducible error}}
+\]</span></p>
+<p>. . .</p>
+<ul>
+<li>Computing a prediction is <strong>easy</strong>:
+<ul>
+<li>Plug new predictor values into the fitted model.</li>
+<li>Calculate the predicted response.</li>
+</ul>
+</li>
+</ul>
+<p>. . .</p>
+<ul>
+<li>Achieving accurate predictions is <strong>hard</strong>:
+<ul>
+<li>The fitted model may not capture the true relationship.</li>
+<li>The fitted model may be too sensitive to sampling variation.</li>
+<li>Good fit does not guarantee good predictive performance.</li>
+</ul>
+</li>
+</ul>
+<!-- . . . --><!-- ::: question --><!-- How can we assess a model's predictive performance  --><!-- on unseen observations? --><!-- ::: --><div class="notes">
+<p>The goal is not to fit the observed data as closely as possible, but to learn the underlying relationship well enough to predict unseen data accurately.</p>
+</div>
+</section><section id="section-2" class="level2"><h2 class="anchored" data-anchor-id="section-2"></h2>
+<div class="columns">
+<div class="column" style="width:60%;">
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure"><p><img src="./images/15-var-select/unnamed-chunk-4-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+</div><div class="column" style="width:40%;">
+<div class="small">
+<p><span class="math display">\[
+\begin{aligned}
+M_1:\quad Y_i &amp;= \beta_0 + \beta_1 x_i + \epsilon_i \\[6pt]
+M_2 (True) :\quad Y_i &amp;= \beta_0 + \beta_1 x_i + \beta_2 x_i^2 + \epsilon_i \\[6pt]
+M_3:\quad Y_i &amp;= \beta_0 + \beta_1 x_i + \beta_2 x_i^2
+                 + \cdots + \beta_8 x_i^8 + \epsilon_i
+\end{aligned}
+\]</span></p>
+</div>
+<div class="cell" data-layout-align="center">
+<div class="cell-output cell-output-stdout">
+<pre><code>  Model Mean     Bias Variance
+1    M1 3.68  1.68336   0.0232
+2    M2 1.99 -0.00928   0.0558
+3    M3 1.99 -0.01224   0.1525</code></pre>
+</div>
+</div>
+</div>
+</div>
+<ul>
+<li><p>Each distribution represents predictions at the same <span class="math inline">\(x_0\)</span> from repeated training samples.</p></li>
+<li><p><strong>Bias:</strong> How far the average prediction is from the true conditional mean.</p></li>
+<li><p><strong>Variance:</strong> How much predictions vary across different training samples.</p></li>
+</ul>
+<div class="notes">
+<p>Bias is about where the predictions are centered. Variance is about how much the predictions vary.</p>
+</div>
+</section><section id="spending-our-data" class="level2"><h2 class="anchored" data-anchor-id="spending-our-data">Spending Our Data</h2>
+<ul>
+<li>Several steps are involved in creating a useful model:
+<ul>
+<li>Parameter estimation</li>
+<li>Model building and selection</li>
+<li>Performance assessment</li>
+</ul>
+</li>
+</ul>
+<p>. . .</p>
+<ul>
+<li>Using the same data for all these tasks may lead to <strong>overfitting</strong> and overly optimistic assessments of predictive performance.</li>
+</ul>
+<p><br></p>
+<blockquote class="blockquote">
+<p><em>An overfitted model performs well on the observed data but poorly on new observations.</em></p>
+</blockquote>
+<p><br></p>
+<!-- - Several steps to create a useful model:  -->
+<!--     + Parameter estimation -->
+<!--     + Model building and selection -->
+<!--     + Performance assessment, etc. -->
+<!-- . . . -->
+<!-- - Doing all of this on the entire data may lead to **overfitting**:  -->
+<!-- <br> -->
+<!-- > *The model performs well on the current sample data, but awfully predicts the response on the new data we are interested.* -->
+<!-- <br> -->
+<!-- - **Allocate specific subsets of data for different tasks**, as opposed to allocating the largest possible amount to the model parameter estimation only (what we've done so far). -->
+<div class="notes">
+<p>Data used to build a model may not provide an objective assessment of its predictive performance. - When we are doing modeling, we are doing several steps to create a useful model, + parameter estimation + model selection + performance assessment, etc. - Doing all of this on the entire data we have available may lead to <strong>overfitting</strong>. In classification, it means that our model labels the training response variable almost perfectly with very high classification accuracy, but the model performs very bad when fitted to the test data or incoming future emails for example.</p>
+<!-- - What we wanna do is to  **Allocate specific subsets of data for different tasks**, as opposed to allocating the largest possible amount of the data to the model parameter estimation only which is exactly what we've done so far. Remember in linear regression, we also use the entire data set to train our linear regression model, and estimate the regression coefficients. -->
+<!-- - But now, if we wanna make sure that our model is good at predicting things, we probably want to avoid overfitting. And how? -->
+</div>
+</section><section id="overfitting" class="level2"><h2 class="anchored" data-anchor-id="overfitting">Overfitting</h2>
+<blockquote class="blockquote">
+<p><em>An overfitted model fits the observed data well but predicts poorly on new observations.</em></p>
+</blockquote>
+<ul>
+<li><strong>Low fitting error, but high prediction error on new, unseen data!</strong></li>
+</ul>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure"><p><img src="./images/15-var-select/unnamed-chunk-6-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+<!-- > *The model performs well on the current sample data, but awfully predicts the response on the new data we are interested.* -->
+<!-- - **Low error rate on observed data, but high prediction error rate on future unobserved data!** -->
+<!-- ```{r} -->
+<!-- #| fig-cap: "Source: https://i.pinimg.com/originals/72/e2/22/72e222c1542539754df1d914cb671bd7.png" -->
+<!-- knitr::include_graphics("./images/15-var-select/overfit_reg.png") -->
+<!-- ``` -->
+<div class="notes">
+<p>https://i.pinimg.com/originals/72/e2/22/72e222c1542539754df1d914cb671bd7.png - Look at this illustration, and let’s focus on the overfitting and classification case. - the blue and red points are our training data representing two categories, and the green points are the new data to be classified. - the black curve is the classification boundary that separates the two categories. - Based on the boundary, you can see that the classification performance on the training data set is perfect, because all blue points and red points are perfectly separated. - However, such classification rule generated by the training data may not be good for the new data. - With this boundary, … - OK so, if we wanna make sure that our model is good at predicting things, we probably want to avoid overfitting. - But how?</p>
+</div>
+</section><section id="splitting-data" class="level2"><h2 class="anchored" data-anchor-id="splitting-data">Splitting Data</h2>
+<ul>
+<li><p>Often, we do not have an independent dataset to assess the predictive performance of our model.</p></li>
+<li><p>Solution: Simulate having new data by splitting the available data into a <strong>training set</strong> and a <strong>test set</strong>.</p></li>
+</ul>
+<p>. . .</p>
+<ul>
+<li>
+<strong>Training set:</strong> <!-- - Sandbox for model building and selection. -->
+<ul>
+<li>Used to develop the model.</li>
+<li>Majority of the original data (typically 80%).</li>
+</ul>
+</li>
+<li>
+<strong>Test set:</strong>
+<ul>
+<li>Held in reserve to assess the predictive performance of the selected model.</li>
+<li>Critical to use it only for final assessment; otherwise, it becomes part of the model-building process.</li>
+<li>Remainder of the original data (typically 20%).</li>
+</ul>
+</li>
+</ul>
+<!-- ## Splitting Data --><!-- - Often, we don't have another unused data to assess the performance of our model. --><!-- - Solution: Pretend we have new data by splitting our data into **training set** and **test set (validation set)**! --><!-- . . . --><!-- - **Training set:** --><!--     - Sandbox for model building/selection --><!--     - Spend most of your time using the training set to develop the model --><!--     - Majority of the original sample data (usually ~ 80%) --><!-- - **Test set:** --><!--     - Held in reserve to determine efficacy of one or two chosen models --><!--     - Critical to look at it *once only*, otherwise it becomes part of the modeling process --><!--     - Remainder of the data (usually ~ 20%) --><div class="notes">
+<p>Use the training set to build the model and the test set to assess how well it predicts unseen data.</p>
+<ul>
+<li>
+<strong>Allocate specific subsets of data for different tasks</strong>, as opposed to allocating the largest possible amount to the model parameter estimation only (what we’ve done so far).</li>
+<li>Well we do this by splitting our data. So we split our data into to sets, training set and testing set, or sometimes called validation set.</li>
+<li>You can think about your training set as your sandbox for model building. You can do whatever you want, like data wrangling, data transformation, data tidying, and data visualization, all of which help you build an appropriate model.</li>
+<li>So you Spend most of your time using the training set to develop the model</li>
+<li>And this is the Majority of the original sample data, which is usually about 75% - 80% of your data. So you basically take a random sample from the data that is about 80% of it.</li>
+<li>And you don’t touch the remaining 20% of the data until you are ready to test your model performance.</li>
+<li>So the test set is held in reserve to determine efficacy of one or two chosen models</li>
+<li>Critical to look at it once, otherwise it becomes part of the modeling process</li>
+<li>and that is the Remainder of the data, usually 20% - 25%</li>
+<li>So ideally, we hope to use our entire data as training data to train our model, right? And to test the model performance, we just collect another data set as test data to be used for testing performance. But in reality, it is not the usual case. In reality, we only have one single data set, and it is hard to collect another sample data as test data.</li>
+<li>So under this situation, this type of splitting data becomes a must if we want to have both training and test data.</li>
+</ul>
+</div>
+</section><section id="model-selection-criteria" class="level2"><h2 class="anchored" data-anchor-id="model-selection-criteria">Model Selection Criteria</h2>
+<ul>
+<li><p>The full (largest) model has <span class="math inline">\(M\)</span> candidate regressors.</p></li>
+<li><p>Let <span class="math inline">\(p\)</span> denote the number of regression coefficients, including the intercept.</p></li>
+<li><p>There are <span class="math inline">\({M \choose p-1}\)</span> possible subset models of size <span class="math inline">\(p\)</span>.</p></li>
+<li><p>There are <span class="math inline">\(2^M\)</span> possible subset models in total.</p></li>
+<li><p>An evaluation criterion should balance <strong>Goodness of Fit</strong> and <strong>Model Complexity</strong>:</p></li>
+</ul>
+<blockquote class="blockquote">
+<p><strong>Goodness of Fit</strong>: More regressors provide a better or equally good fit to the observed data.</p>
+</blockquote>
+<blockquote class="blockquote">
+<p><strong>Model Complexity</strong>: Fewer regressors are preferable, other things being equal.</p>
+</blockquote>
+<p>. . .</p>
+<ul>
+<li>Evaluate subset models:
+<ul>
+<li>Adjusted <span class="math inline">\(R^2\)</span> <span class="math inline">\(\uparrow\)</span>
+</li>
+<li>Mallows’ <span class="math inline">\(C_p\)</span> <span class="math inline">\(\downarrow\)</span>
+</li>
+<li>Information Criteria (AIC, BIC) <span class="math inline">\(\downarrow\)</span>
+</li>
+<li>
+<strong>PRE</strong>diction <strong>S</strong>um of <strong>S</strong>quares (PRESS) <span class="math inline">\(\downarrow\)</span>
+</li>
+</ul>
+</li>
+</ul>
+<div class="notes">
+<p>Model selection is not about finding the model that fits the data best, but finding a model that achieves a good balance between goodness of fit and model complexity. (Allen, D. M., 1974)</p>
+</div>
+<!-- ## Model Selection Criteria -->
+<!-- - The full (largest) model has $M$ candidate regressors. -->
+<!-- - There are $M \choose p-1$ possible subset models of size $p$. -->
+<!-- - There are totally $2^M$ possible subset models. -->
+<!-- - An evaluation metric should consider **Goodness of Fit** and **Model Complexity**: -->
+<!-- > **Goodness of Fit**: The more regressors, the better -->
+<!-- > **Complexity Penalty**: The less regressors, the better -->
+<!-- . . . -->
+<!-- - Evaluate subset models: -->
+<!--   + $R_{adj}^2$ $\uparrow$ -->
+<!--   + Mallow's $C_p$  $\downarrow$ -->
+<!--   + Information Criterion (AIC, BIC)  $\downarrow$ -->
+<!--   + **PRE**diction **S**um of **S**quares (PRESS) $\downarrow$ (Allen, D.M. (1974)) -->
+<!-- ::: notes -->
+<!-- - $R^2$ $\uparrow$ -->
+<!-- - $MS_{res}$ $\downarrow$ -->
+<!-- - The idea of model selection is to apply some penalty on the number of parameters used in the model. On one hand, we want to model fitting to be as good as possible, i.e., the mean squared error is small. On the other hand, we also want to restrict on the number of variables. We know that as we keep adding variables into a linear regression, the R2 would usually increase. Hence, there is a trade-off between the two. In general, we consider a criterion in the form of -->
+<!-- ::: -->
+</section><section id="selection-criteria-mallows-c_p-statistic-downarrow" class="level2"><h2 class="anchored" data-anchor-id="selection-criteria-mallows-c_p-statistic-downarrow">Selection Criteria: Mallows’ <span class="math inline">\(C_p\)</span> Statistic <span class="math inline">\(\downarrow\)</span>
+</h2>
+<p>For a model with <span class="math inline">\(p\)</span> coefficients,</p>
+<p><span class="math display">\[
+\begin{align}
+C_p&amp;=\underbrace{\frac{SS_{\mathrm{res}}(p)}{\hat{\sigma}^2}}_{\text{Lack of fit}} -n+\underbrace{2p}_{\text{Complexity penalty}} \\
+&amp;= \underbrace{p}_{\text{Var measure}} + \underbrace{\frac{(s^2-\hat{\sigma}^2)(n-p)}
+{\hat{\sigma}^2}}_{\text{Bias measure}}
+\end{align}
+\]</span></p>
+<ul>
+<li><p><span class="math inline">\(\hat{\sigma}^2\)</span> is the variance estimate from the <em>full</em> model, i.e., <span class="math inline">\(\hat{\sigma}^2 = MS_{res}(\text{full})\)</span>.</p></li>
+<li><p><span class="math inline">\(s^2\)</span> is the variance estimate from the model with <span class="math inline">\(p\)</span> coefficients, i.e., <span class="math inline">\(s^2 = MS_{res}(p)\)</span>.</p></li>
+<li><p>Favors models with <strong>small <span class="math inline">\(C_p\)</span> values</strong>, preferably close to <span class="math inline">\(p\)</span>.</p></li>
+<li>
+<p>For unbiased models, where <span class="math inline">\(E[\hat{Y}_i]=E[Y_i]\)</span>, we expect <span class="math inline">\(C_p \approx p\)</span>.</p>
+<ul>
+<li>Estimation error comes from variance rather than bias.</li>
+</ul>
+</li>
+</ul>
+<div class="notes">
+<p>Mallows’ (C_p) favors models that are small enough to control estimation variance but large enough to avoid substantial model bias. - <span class="math inline">\(C_p = M+1\)</span> for the full model. (<span class="math inline">\(k=p-1\)</span> predictors)</p>
+</div>
+<!-- ## Selection Criteria: Mallow's $C_p$ Statistic $\downarrow$ -->
+<!-- For a model with $p$ coefficients ( $k$ predictors ), -->
+<!-- $$\begin{align} C_p &= \frac{SS_{res}(p)}{\hat{\sigma}^2} - n + 2p \\ &= p + \frac{(s^2 - \hat{\sigma}^2)(n-p)}{\hat{\sigma}^2} \end{align}$$ -->
+<!-- - $\hat{\sigma}^2$ is the variance estimate from the *full* model, i.e., $\hat{\sigma}^2 = MS_{res}(M)$. -->
+<!-- - $s^2$ is the variance estimate from the model with $p$ coefficients, i.e., $s^2 = MS_{res}(p)$. -->
+<!-- - Favors the candidate model with the **smallest $C_p$**. -->
+<!-- - For unbiased models that $E[\hat{y}_i] = E[y_i]$, $C_p = p$. -->
+<!--   + All of the errors in $\hat{y}_i$ is variance, and the model is not underfitted.  -->
+<!-- ::: notes -->
+<!-- - $C_p = M + 1$ for the full model.  -->
+<!-- ::: -->
+</section><section id="mallows-c_p-plot" class="level2"><h2 class="anchored" data-anchor-id="mallows-c_p-plot">Mallow’s <span class="math inline">\(C_p\)</span> Plot</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure"><p><img src="./images/15-var-select/unnamed-chunk-7-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+</div><div class="column" style="width:50%;">
+<ul>
+<li><p>Model A may be underfitted because <span class="math inline">\(C_p &gt; p\)</span>.</p></li>
+<li><p>Model D has the largest estimated overall estimation error.</p></li>
+<li><p>Models B and C are reasonable candidates.</p></li>
+<li><p>Model C has <span class="math inline">\(C_p &lt; p\)</span>, implying that <span class="math inline">\(MS_{res}(3) &lt; MS_{res}(\text{full})\)</span>.</p></li>
+<li><p>Model B is preferable because it achieves the same <span class="math inline">\(C_p\)</span> as Model C with fewer regressors.</p></li>
+</ul>
+</div>
+</div>
+</section><section id="selection-criteria-information-criteria-downarrow" class="level2"><h2 class="anchored" data-anchor-id="selection-criteria-information-criteria-downarrow">Selection Criteria: Information Criteria <span class="math inline">\(\downarrow\)</span>
+</h2>
+<!-- For a Gaussian linear regression model with $p$ coefficients -->
+<!-- ($k=p-1$ predictors), up to an additive constant: -->
+<ul>
+<li>Akaike information criterion (AIC):</li>
+</ul>
+<p><span class="math display">\[\text{AIC} = n \ln \left(\frac{SS_{res}(p)}{n}\right) + 2p\]</span></p>
+<ul>
+<li>Bayesian information criterion (BIC):</li>
+</ul>
+<p><span class="math display">\[\text{BIC} =
+n \ln \left(\frac{SS_{res}(p)}{n}\right) + p\ln(n)\]</span></p>
+<ul>
+<li><p>BIC imposes a larger penalty per additional regressor as the sample size increases.</p></li>
+<li><p>BIC tends to select models with fewer regressors than AIC.</p></li>
+</ul>
+<!-- ## Selection Criteria: Information Criterion $\downarrow$ --><!-- For a model with $p$ coefficients ( $k$ predictors ), --><!-- - Akaike information criterion (AIC) is $$\text{AIC} = n \ln \left( \frac{SS_{res}(p)}{n} \right) + 2p$$ --><!-- - Bayesian information criterion (BIC) is $$\text{BIC} = n \ln \left( \frac{SS_{res}(p)}{n} \right) + p \ln (n)$$ --><!-- - BIC penalizes more when adding more variables as the sample size increases. --><!-- - BIC tends to choose models with less regressors. --><div class="notes">
+<p>AIC and BIC reward goodness of fit but penalize model complexity. BIC imposes a stronger complexity penalty than AIC when (n).</p>
+</div>
+</section><section id="selection-criteria-press-downarrow" class="level2"><h2 class="anchored" data-anchor-id="selection-criteria-press-downarrow">Selection Criteria: PRESS <span class="math inline">\(\downarrow\)</span>
+</h2>
+<ul>
+<li><p>Predicted Residual Error Sum of Squares (PRESS) (Leave-One-Out Cross-Validation)</p></li>
+<li><p><span class="math inline">\(\hat{y}_{(i)}\)</span> is the predicted value of <span class="math inline">\(y_i\)</span> from the model fitted without the <span class="math inline">\(i\)</span>th observation.</p></li>
+</ul>
+<p><span class="math display">\[\text{PRESS}_p =
+  \sum_{i=1}^n [y_i-\hat{y}_{(i)}]^2
+  = \sum_{i=1}^n \left(\frac{e_i}{1-h_{ii}}\right)^2\]</span></p>
+<p>where <span class="math inline">\(e_i=y_i-\hat{y}_i\)</span>.</p>
+<ul>
+<li><p><span class="math display">\[R_{pred,p}^2=1-\frac{\text{PRESS}_p}{SS_T}\]</span></p></li>
+<li><p><span class="math inline">\(\text{Absolute PRESS}_p =
+\sum_{i=1}^n|y_i-\hat{y}_{(i)}|\)</span> can also be considered to reduce the influence of large prediction errors.</p></li>
+</ul>
+<!-- - $\text{PRESS}_p = \sum_{i=1}^n[y_i - \hat{y}_{(i)}]^2 = \sum_{i=1}^n\left( \frac{e_i}{1-h_{ii}}\right)^2$ where $e_i = y_i - \hat{y}_i$. --><!-- - $R_{pred, p}^2 = 1 - \frac{PRESS_p}{SS_T}$ --><!-- - $\text{Absolute PRESS}_p = \sum_{i=1}^n|y_i - \hat{y}_{(i)}|$ can also be considered when some large prediction errors are too influential. --><div class="notes">
+<p>SSE measures how well a model fits the observed data, whereas PRESS measures how well a model predicts observations left out of model fitting.</p>
+</div>
+</section><section id="criteria-computation" class="level2"><h2 class="anchored" data-anchor-id="criteria-computation">Criteria Computation</h2>
+<div class="columns">
+<div class="column" style="width:60%;">
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">manpower</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html">read.csv</a></span><span class="op">(</span>file <span class="op">=</span> <span class="st">"./data/manpower.csv"</span>, </span>
+<span>                     header <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="va">lm_full</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html">lm</a></span><span class="op">(</span><span class="va">y</span> <span class="op">~</span> <span class="va">.</span>, data <span class="op">=</span> <span class="va">manpower</span><span class="op">)</span></span>
+<span><span class="va">summ_full</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">lm_full</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co">## Adjusted R sq.</span></span>
+<span><span class="va">summ_full</span><span class="op">$</span><span class="va">adj.r.squared</span>  </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.987</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># PRESS</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="op">(</span><span class="va">lm_full</span><span class="op">$</span><span class="va">residual</span> <span class="op">/</span> </span>
+<span>       <span class="op">(</span><span class="fl">1</span> <span class="op">-</span> <span class="fu"><a href="https://rdrr.io/r/stats/influence.measures.html">hatvalues</a></span><span class="op">(</span><span class="va">lm_full</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">^</span> <span class="fl">2</span><span class="op">)</span> </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 32195222</code></pre>
+</div>
+</div>
+<!-- - `AIC()` calculating AIC using -2 log-likelihood. -->
+<ul>
+<li>
+<code>ols_mallows_cp()</code> for Mallow’s <span class="math inline">\(C_p\)</span> in <a href="https://olsrr.rsquaredacademy.com/"><code>olsrr</code></a> package</li>
+</ul>
+</div><div class="column" style="width:40%;">
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co">## AIC</span></span>
+<span><span class="co"># AIC() function need one more parameter variance so need one more</span></span>
+<span><span class="co"># Note that this requires one additional parameter, which is the variance.</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/stats/extractAIC.html">extractAIC</a></span><span class="op">(</span><span class="va">lm_full</span>, k <span class="op">=</span> <span class="fl">2</span><span class="op">)</span>  </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1]   6 224</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co">## BIC</span></span>
+<span><span class="va">n</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/length.html">length</a></span><span class="op">(</span><span class="va">manpower</span><span class="op">$</span><span class="va">y</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/stats/extractAIC.html">extractAIC</a></span><span class="op">(</span><span class="va">lm_full</span>, k <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html">log</a></span><span class="op">(</span><span class="va">n</span><span class="op">)</span><span class="op">)</span> </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1]   6 229</code></pre>
+</div>
+</div>
+<!-- # ```{r} -->
+<!-- # #| out-width: 50% -->
+<!-- # knitr::include_graphics("./images/15-var-select/hex_olsrr.png") -->
+<!-- # ``` -->
+<p><a href="https://olsrr.rsquaredacademy.com/"><img src="./images/15-var-select/hex_olsrr.png" style="width:50.0%;height:50.0%"></a></p>
+</div>
+</div>
+<div class="notes">
+<div class="cell" data-layout-align="center">
+<div class="cell-output cell-output-stdout">
+<pre><code>'log Lik.' -130 (df=7)</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 224</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 229</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 4.43</code></pre>
+</div>
+</div>
+</div>
+</section><section id="section-3" class="level2" data-visibility="hidden"><h2 data-visibility="hidden" class="anchored" data-anchor-id="section-3"></h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead><tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: left;">Mallows’ <span class="math inline">\(C_p\)</span>
+</th>
+<th style="text-align: left;">AIC</th>
+<th style="text-align: left;">BIC</th>
+<th style="text-align: left;">PRESS</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Theoretical foundation</td>
+<td style="text-align: left;">Bias–variance decomposition</td>
+<td style="text-align: left;">KL divergence</td>
+<td style="text-align: left;">Bayesian marginal likelihood</td>
+<td style="text-align: left;">LOOCV</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Primary objective</td>
+<td style="text-align: left;">Conditional mean estimation</td>
+<td style="text-align: left;">Predictive density accuracy</td>
+<td style="text-align: left;">Model evidence</td>
+<td style="text-align: left;">Point prediction accuracy</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Complexity adjustment</td>
+<td style="text-align: left;"><span class="math inline">\(2p\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(2K\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(K\log(n)\)</span></td>
+<td style="text-align: left;">Implicit penalty</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Requires full-model variance estimate</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">No</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Directly uses held-out predictions</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Yes</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Sensitivity to high leverage</td>
+<td style="text-align: left;">Indirect</td>
+<td style="text-align: left;">Indirect</td>
+<td style="text-align: left;">Indirect</td>
+<td style="text-align: left;">Direct</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">True-model selection consistency</td>
+<td style="text-align: left;">Generally no</td>
+<td style="text-align: left;">Generally no</td>
+<td style="text-align: left;">Yes, under appropriate conditions</td>
+<td style="text-align: left;">Generally not guaranteed</td>
+</tr>
+</tbody>
+</table>
+<div class="notes">
+<ul>
+<li>
+<span class="math inline">\(p\)</span>: Number of regression coefficients, including the intercept.</li>
+<li>
+<span class="math inline">\(K\)</span>: Total number of estimated model parameters (<span class="math inline">\(K=p+1\)</span> for Gaussian linear regression with unknown error variance).</li>
+</ul>
+</div>
+</section><section id="selection-methods-all-possible-selection" class="level2"><h2 class="anchored" data-anchor-id="selection-methods-all-possible-selection">Selection Methods: All Possible Selection</h2>
+<ul>
+<li><p>Assume that the intercept is included in all models.</p></li>
+<li><p>If there are <span class="math inline">\(M\)</span> candidate regressors, we investigate all <span class="math inline">\(2^M-1\)</span> possible regression models, excluding the intercept-only model.</p></li>
+<li><p>Use selection criteria to identify promising candidate models and perform a complete regression analysis on them.</p></li>
+<li><p>If the estimate of a particular coefficient changes substantially across subset models, this could be an indication of collinearity.</p></li>
+</ul>
+<!-- - Assume the intercept is in all models. --><!-- - If there are $M$ possible regressors, we investigate all $2^M - 1$ possible regression equations. --><!-- - Use the selection criteria to determine some candidate models and complete regression analysis on them. --><!-- - If the estimates of a particular coefficient tends to "jump around", this could be an indication of collinearity. --></section><section id="all-possible-selection-ols_step_all_possible" class="level2"><h2 class="anchored" data-anchor-id="all-possible-selection-ols_step_all_possible">All Possible Selection <code>ols_step_all_possible()</code>
+</h2>
+<!-- - The `ols_step_all_possible()` function in [`olsrr`](https://olsrr.rsquaredacademy.com/) package. -->
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">olsrr_all</span> <span class="op">&lt;-</span> <span class="fu">olsrr</span><span class="fu">::</span><span class="fu"><a href="https://olsrr.rsquaredacademy.com/reference/ols_step_all_possible.html">ols_step_all_possible</a></span><span class="op">(</span><span class="va">lm_full</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/names.html">names</a></span><span class="op">(</span><span class="va">olsrr_all</span><span class="op">$</span><span class="va">result</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> [1] "mindex"     "n"          "predictors" "rsquare"    "adjr"      
+ [6] "rmse"       "predrsq"    "cp"         "aic"        "sbic"      
+[11] "sbc"        "msep"       "fpe"        "apc"        "hsp"       </code></pre>
+</div>
+</div>
+<div class="columns">
+<div class="column" style="width:50%;">
+<ul>
+<li>
+<code>n</code>: number of predictors</li>
+<li>
+<code>predictors</code>: predictors in the model</li>
+<li>
+<code>rsquare</code>: R-square of the model</li>
+<li>
+<code>adjr</code>: adjusted R-square of the model</li>
+<li>
+<code>predrsq</code>: predicted R-square of the model</li>
+</ul>
+</div><div class="column" style="width:50%;">
+<ul>
+<li>
+<code>cp</code>: Mallow’s Cp</li>
+<li>
+<code>aic</code>: AIC</li>
+<li>
+<code>sbic</code>: Sawa BIC</li>
+<li>
+<code>sbc</code>: Schwarz BIC (the one we defined)</li>
+</ul>
+</div>
+</div>
+<div class="notes">
+<ul>
+<li>
+<code><a href="https://olsrr.rsquaredacademy.com/reference/ols_step_all_possible.html">olsrr::ols_step_all_possible()</a></code> fits all possible subset models.
+<ul>
+<li>Models are grouped by the number of regressors.</li>
+<li>Within each group, models are ranked by decreasing <span class="math inline">\(R^2\)</span>.</li>
+<li>Multiple selection criteria are computed.</li>
+<li>No single best model is automatically selected.</li>
+</ul>
+</li>
+</ul>
+</div>
+</section><section id="section-4" class="level2"><h2 class="anchored" data-anchor-id="section-4"></h2>
+<div class="small">
+<p>Model (x2 x3 x5)</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output cell-output-stdout">
+<pre class="my_classfull"><code>   Index N     Predictors R-Square Adj. R-Square Mallow's Cp
+3      1 1             x3    0.972         0.970       20.38
+1      2 1             x1    0.971         0.970       21.20
+2      3 1             x2    0.893         0.886      114.97
+4      4 1             x4    0.884         0.877      125.87
+5      5 1             x5    0.335         0.290      785.26
+10     6 2          x2 x3    0.987         0.985        4.94
+6      7 2          x1 x2    0.986         0.984        5.66
+14     8 2          x3 x5    0.985         0.983        7.29
+9      9 2          x1 x5    0.984         0.982        8.16
+13    10 2          x3 x4    0.975         0.972       18.57
+8     11 2          x1 x4    0.974         0.970       20.04
+7     12 2          x1 x3    0.973         0.969       21.99
+11    13 2          x2 x4    0.931         0.921       72.29
+12    14 2          x2 x5    0.924         0.913       80.30
+15    15 2          x4 x5    0.910         0.898       96.50
+23    16 3       x2 x3 x5    0.990         0.988        2.92
+18    17 3       x1 x2 x5    0.989         0.987        3.71
+16    18 3       x1 x2 x3    0.987         0.984        6.21
+22    19 3       x2 x3 x4    0.987         0.984        6.90
+17    20 3       x1 x2 x4    0.986         0.983        7.66
+20    21 3       x1 x3 x5    0.985         0.982        8.97
+25    22 3       x3 x4 x5    0.985         0.982        9.00
+21    23 3       x1 x4 x5    0.985         0.981        9.41
+19    24 3       x1 x3 x4    0.978         0.974       16.80
+24    25 3       x2 x4 x5    0.952         0.941       48.28
+30    26 4    x2 x3 x4 x5    0.991         0.988        4.03
+28    27 4    x1 x2 x4 x5    0.991         0.987        4.26
+27    28 4    x1 x2 x3 x5    0.991         0.987        4.35
+26    29 4    x1 x2 x3 x4    0.988         0.984        7.54
+29    30 4    x1 x3 x4 x5    0.985         0.980       10.92
+31    31 5 x1 x2 x3 x4 x5    0.991         0.987        6.00</code></pre>
+</div>
+</div>
+</div>
+<div class="notes">
+<div class="cell" data-layout-align="center">
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 275</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 273</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 224</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 280</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 278</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 229</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 278</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 280</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 232</code></pre>
+</div>
+</div>
+</div>
+</section><section id="ols_step_best_subset" class="level2"><h2 class="anchored" data-anchor-id="ols_step_best_subset"><code>ols_step_best_subset()</code></h2>
+<div class="small">
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># metric = c("rsquare", "adjr", "predrsq", "cp", "aic", "sbic", "sbc", "msep", "fpe", "apc", "hsp")</span></span>
+<span><span class="fu">olsrr</span><span class="fu">::</span><span class="fu"><a href="https://olsrr.rsquaredacademy.com/reference/ols_step_best_subset.html">ols_step_best_subset</a></span><span class="op">(</span><span class="va">lm_full</span>, metric <span class="op">=</span> <span class="st">"predrsq"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre class="my_classfull"><code>   Best Subsets Regression   
+-----------------------------
+Model Index    Predictors
+-----------------------------
+     1         x3             
+     2         x3 x5          
+     3         x1 x3 x5       
+     4         x1 x3 x4 x5    
+     5         x1 x2 x3 x4 x5 
+-----------------------------
+
+                                                           Subsets Regression Summary                                                            
+-------------------------------------------------------------------------------------------------------------------------------------------------
+                       Adj.        Pred                                                                                                           
+Model    R-Square    R-Square    R-Square     C(p)        AIC         SBIC        SBC           MSEP             FPE            HSP         APC  
+-------------------------------------------------------------------------------------------------------------------------------------------------
+  1        0.9722      0.9703       0.956    20.3812    285.5158    234.8274    288.0155    15612703.3319    1025426.9349    65534.8041    0.0352 
+  2        0.9848      0.9826       0.975     7.2937    277.2914    228.6132    280.6243     9214313.3356     633788.7480    41440.0335    0.0218 
+  3        0.9850      0.9816       0.974     8.9680    278.9860    230.3053    283.1521     9804423.5618     703907.3326    47485.8121    0.0242 
+  4        0.9851      0.9801       0.962    10.9221    280.9426    232.1789    285.9419    10668446.0454     796840.7231    55976.4144    0.0274 
+  5        0.9908      0.9867       0.935     6.0000    274.6442    232.3507    280.4767     7202730.2305     557787.1896    41227.7488    0.0192 
+-------------------------------------------------------------------------------------------------------------------------------------------------
+AIC: Akaike Information Criteria 
+ SBIC: Sawa's Bayesian Information Criteria 
+ SBC: Schwarz Bayesian Criteria 
+ MSEP: Estimated error of prediction, assuming multivariate normality 
+ FPE: Final Prediction Error 
+ HSP: Hocking's Sp 
+ APC: Amemiya Prediction Criteria </code></pre>
+</div>
+</div>
+</div>
+<div class="notes">
+<ul>
+<li>
+<code>ols_step_best_subset()</code> identifies the best model of each size using <span class="math inline">\(R^2\)</span> by default.</li>
+</ul>
+</div>
+</section><section id="selection-methods-best-subset-selection" class="level2" data-visibility="hidden"><h2 data-visibility="hidden" class="anchored" data-anchor-id="selection-methods-best-subset-selection">Selection Methods: Best Subset Selection</h2>
+<ul>
+<li><p>For each model size <span class="math inline">\(k=1,\ldots,M\)</span>, identify the best subset of <span class="math inline">\(k\)</span> regressors according to a selection criterion.</p></li>
+<li>
+<p><code><a href="https://olsrr.rsquaredacademy.com/reference/ols_step_best_subset.html">olsrr::ols_step_best_subset()</a></code></p>
+<ul>
+<li>The default criterion is <span class="math inline">\(R^2\)</span>.</li>
+<li>Other selection criteria can be specified.</li>
+<li>Returns the best model for each subset size.</li>
+</ul>
+</li>
+</ul>
+<p>. . .</p>
+<ul>
+<li>For models with the same number of coefficients, maximizing <span class="math inline">\(R^2\)</span> is equivalent to
+<ul>
+<li>maximizing adjusted <span class="math inline">\(R^2\)</span>;</li>
+<li>minimizing Mallows’ <span class="math inline">\(C_p\)</span>, AIC, and BIC.</li>
+</ul>
+</li>
+</ul>
+<p>. . .</p>
+<ul>
+<li><p>Compare the best models across different subset sizes using appropriate selection criteria.</p></li>
+<li><p>Perform a complete regression analysis on the promising candidate models.</p></li>
+</ul></section><section id="best-subset-selection" class="level2"><h2 class="anchored" data-anchor-id="best-subset-selection">Best Subset Selection</h2>
+<!-- :::: {.columns} -->
+<!-- ::: {.column width="50%"} -->
+<!-- ```{r} -->
+<!-- kable(df[1:15, ]) |> kable_styling(bootstrap_options = "striped", font_size = 21) -->
+<!-- ``` -->
+<!-- ::: -->
+<!-- ::: {.column width="50%"} -->
+<!-- ```{r} -->
+<!-- kable(df[16:31, ]) |> kable_styling(bootstrap_options = "striped", font_size = 21) -->
+<!-- ``` -->
+<!-- ::: -->
+<div class="columns">
+<div class="column" style="width:50%;">
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<table class="table table-striped caption-top table-sm small">
+<thead><tr class="header">
+<th style="text-align: right;" data-quarto-table-cell-role="th">k</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">1</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">2</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">3</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">4</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">5</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">r2</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">adj_r2</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">cp</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">press</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">abs_press</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">r2_pred</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">aic</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">bic</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right; font-weight: bold; background-color: rgba(220, 238, 255, 255) !important;">1</td>
+<td style="text-align: right; font-weight: bold; background-color: rgba(220, 238, 255, 255) !important;">0</td>
+<td style="text-align: right; font-weight: bold; background-color: rgba(220, 238, 255, 255) !important;">0</td>
+<td style="text-align: right; font-weight: bold; background-color: rgba(220, 238, 255, 255) !important;">1</td>
+<td style="text-align: right; font-weight: bold; background-color: rgba(220, 238, 255, 255) !important;">0</td>
+<td style="text-align: right; font-weight: bold; background-color: rgba(220, 238, 255, 255) !important;">0</td>
+<td style="text-align: right; font-weight: bold; background-color: rgba(220, 238, 255, 255) !important;">0.972</td>
+<td style="text-align: right; font-weight: bold; background-color: rgba(220, 238, 255, 255) !important;">0.970</td>
+<td style="text-align: right; font-weight: bold; background-color: rgba(220, 238, 255, 255) !important;">20.38</td>
+<td style="text-align: right; font-weight: bold; background-color: rgba(220, 238, 255, 255) !important;">2.18e+07</td>
+<td style="text-align: right; font-weight: bold; background-color: rgba(220, 238, 255, 255) !important;">13431</td>
+<td style="text-align: right; font-weight: bold; background-color: rgba(220, 238, 255, 255) !important;">0.956</td>
+<td style="text-align: right; font-weight: bold; background-color: rgba(220, 238, 255, 255) !important;">235</td>
+<td style="text-align: right; font-weight: bold; background-color: rgba(220, 238, 255, 255) !important;">237</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.971</td>
+<td style="text-align: right;">0.970</td>
+<td style="text-align: right;">21.20</td>
+<td style="text-align: right;">2.22e+07</td>
+<td style="text-align: right;">13666</td>
+<td style="text-align: right;">0.955</td>
+<td style="text-align: right;">236</td>
+<td style="text-align: right;">237</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.893</td>
+<td style="text-align: right;">0.886</td>
+<td style="text-align: right;">114.97</td>
+<td style="text-align: right;">1.58e+08</td>
+<td style="text-align: right;">28031</td>
+<td style="text-align: right;">0.680</td>
+<td style="text-align: right;">258</td>
+<td style="text-align: right;">260</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.884</td>
+<td style="text-align: right;">0.877</td>
+<td style="text-align: right;">125.87</td>
+<td style="text-align: right;">7.01e+07</td>
+<td style="text-align: right;">22890</td>
+<td style="text-align: right;">0.858</td>
+<td style="text-align: right;">260</td>
+<td style="text-align: right;">261</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.335</td>
+<td style="text-align: right;">0.290</td>
+<td style="text-align: right;">785.26</td>
+<td style="text-align: right;">4.56e+08</td>
+<td style="text-align: right;">61324</td>
+<td style="text-align: right;">0.079</td>
+<td style="text-align: right;">289</td>
+<td style="text-align: right;">291</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.987</td>
+<td style="text-align: right;">0.985</td>
+<td style="text-align: right;">4.94</td>
+<td style="text-align: right;">1.79e+07</td>
+<td style="text-align: right;">12742</td>
+<td style="text-align: right;">0.964</td>
+<td style="text-align: right;">225</td>
+<td style="text-align: right;">227</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.986</td>
+<td style="text-align: right;">0.984</td>
+<td style="text-align: right;">5.66</td>
+<td style="text-align: right;">1.80e+07</td>
+<td style="text-align: right;">12873</td>
+<td style="text-align: right;">0.964</td>
+<td style="text-align: right;">225</td>
+<td style="text-align: right;">228</td>
+</tr>
+<tr class="even">
+<td style="text-align: right; font-weight: bold; background-color: rgba(220, 238, 255, 255) !important;">2</td>
+<td style="text-align: right; font-weight: bold; background-color: rgba(220, 238, 255, 255) !important;">0</td>
+<td style="text-align: right; font-weight: bold; background-color: rgba(220, 238, 255, 255) !important;">0</td>
+<td style="text-align: right; font-weight: bold; background-color: rgba(220, 238, 255, 255) !important;">1</td>
+<td style="text-align: right; font-weight: bold; background-color: rgba(220, 238, 255, 255) !important;">0</td>
+<td style="text-align: right; font-weight: bold; background-color: rgba(220, 238, 255, 255) !important;">1</td>
+<td style="text-align: right; font-weight: bold; background-color: rgba(220, 238, 255, 255) !important;">0.985</td>
+<td style="text-align: right; font-weight: bold; background-color: rgba(220, 238, 255, 255) !important;">0.983</td>
+<td style="text-align: right; font-weight: bold; background-color: rgba(220, 238, 255, 255) !important;">7.29</td>
+<td style="text-align: right; font-weight: bold; background-color: rgba(220, 238, 255, 255) !important;">1.26e+07</td>
+<td style="text-align: right; font-weight: bold; background-color: rgba(220, 238, 255, 255) !important;">10915</td>
+<td style="text-align: right; font-weight: bold; background-color: rgba(220, 238, 255, 255) !important;">0.974</td>
+<td style="text-align: right; font-weight: bold; background-color: rgba(220, 238, 255, 255) !important;">227</td>
+<td style="text-align: right; font-weight: bold; background-color: rgba(220, 238, 255, 255) !important;">230</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.984</td>
+<td style="text-align: right;">0.982</td>
+<td style="text-align: right;">8.16</td>
+<td style="text-align: right;">1.30e+07</td>
+<td style="text-align: right;">11074</td>
+<td style="text-align: right;">0.974</td>
+<td style="text-align: right;">228</td>
+<td style="text-align: right;">230</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.975</td>
+<td style="text-align: right;">0.972</td>
+<td style="text-align: right;">18.57</td>
+<td style="text-align: right;">3.25e+07</td>
+<td style="text-align: right;">16825</td>
+<td style="text-align: right;">0.934</td>
+<td style="text-align: right;">235</td>
+<td style="text-align: right;">238</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.974</td>
+<td style="text-align: right;">0.970</td>
+<td style="text-align: right;">20.04</td>
+<td style="text-align: right;">3.58e+07</td>
+<td style="text-align: right;">17328</td>
+<td style="text-align: right;">0.928</td>
+<td style="text-align: right;">236</td>
+<td style="text-align: right;">239</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.973</td>
+<td style="text-align: right;">0.969</td>
+<td style="text-align: right;">21.99</td>
+<td style="text-align: right;">2.26e+07</td>
+<td style="text-align: right;">13957</td>
+<td style="text-align: right;">0.954</td>
+<td style="text-align: right;">237</td>
+<td style="text-align: right;">240</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.931</td>
+<td style="text-align: right;">0.921</td>
+<td style="text-align: right;">72.29</td>
+<td style="text-align: right;">1.41e+08</td>
+<td style="text-align: right;">28166</td>
+<td style="text-align: right;">0.716</td>
+<td style="text-align: right;">253</td>
+<td style="text-align: right;">255</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.924</td>
+<td style="text-align: right;">0.913</td>
+<td style="text-align: right;">80.30</td>
+<td style="text-align: right;">1.29e+08</td>
+<td style="text-align: right;">25960</td>
+<td style="text-align: right;">0.740</td>
+<td style="text-align: right;">254</td>
+<td style="text-align: right;">257</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.910</td>
+<td style="text-align: right;">0.898</td>
+<td style="text-align: right;">96.50</td>
+<td style="text-align: right;">7.12e+07</td>
+<td style="text-align: right;">25251</td>
+<td style="text-align: right;">0.856</td>
+<td style="text-align: right;">257</td>
+<td style="text-align: right;">260</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div><div class="column" style="width:50%;">
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<table class="table table-striped caption-top table-sm small">
+<thead><tr class="header">
+<th style="text-align: right;" data-quarto-table-cell-role="th">k</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">1</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">2</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">3</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">4</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">5</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">r2</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">adj_r2</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">cp</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">press</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">abs_press</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">r2_pred</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">aic</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">bic</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.990</td>
+<td style="text-align: right;">0.988</td>
+<td style="text-align: right;">2.92</td>
+<td style="text-align: right;">1.78e+07</td>
+<td style="text-align: right;">12019</td>
+<td style="text-align: right;">0.964</td>
+<td style="text-align: right;">222</td>
+<td style="text-align: right;">225</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.989</td>
+<td style="text-align: right;">0.987</td>
+<td style="text-align: right;">3.71</td>
+<td style="text-align: right;">1.81e+07</td>
+<td style="text-align: right;">12163</td>
+<td style="text-align: right;">0.964</td>
+<td style="text-align: right;">223</td>
+<td style="text-align: right;">226</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.987</td>
+<td style="text-align: right;">0.984</td>
+<td style="text-align: right;">6.21</td>
+<td style="text-align: right;">2.28e+07</td>
+<td style="text-align: right;">14243</td>
+<td style="text-align: right;">0.954</td>
+<td style="text-align: right;">226</td>
+<td style="text-align: right;">229</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.987</td>
+<td style="text-align: right;">0.984</td>
+<td style="text-align: right;">6.90</td>
+<td style="text-align: right;">3.01e+07</td>
+<td style="text-align: right;">15780</td>
+<td style="text-align: right;">0.939</td>
+<td style="text-align: right;">227</td>
+<td style="text-align: right;">230</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.986</td>
+<td style="text-align: right;">0.983</td>
+<td style="text-align: right;">7.66</td>
+<td style="text-align: right;">3.28e+07</td>
+<td style="text-align: right;">16227</td>
+<td style="text-align: right;">0.934</td>
+<td style="text-align: right;">227</td>
+<td style="text-align: right;">231</td>
+</tr>
+<tr class="even">
+<td style="text-align: right; font-weight: bold; background-color: rgba(220, 238, 255, 255) !important;">3</td>
+<td style="text-align: right; font-weight: bold; background-color: rgba(220, 238, 255, 255) !important;">1</td>
+<td style="text-align: right; font-weight: bold; background-color: rgba(220, 238, 255, 255) !important;">0</td>
+<td style="text-align: right; font-weight: bold; background-color: rgba(220, 238, 255, 255) !important;">1</td>
+<td style="text-align: right; font-weight: bold; background-color: rgba(220, 238, 255, 255) !important;">0</td>
+<td style="text-align: right; font-weight: bold; background-color: rgba(220, 238, 255, 255) !important;">1</td>
+<td style="text-align: right; font-weight: bold; background-color: rgba(220, 238, 255, 255) !important;">0.985</td>
+<td style="text-align: right; font-weight: bold; background-color: rgba(220, 238, 255, 255) !important;">0.982</td>
+<td style="text-align: right; font-weight: bold; background-color: rgba(220, 238, 255, 255) !important;">8.97</td>
+<td style="text-align: right; font-weight: bold; background-color: rgba(220, 238, 255, 255) !important;">1.30e+07</td>
+<td style="text-align: right; font-weight: bold; background-color: rgba(220, 238, 255, 255) !important;">11104</td>
+<td style="text-align: right; font-weight: bold; background-color: rgba(220, 238, 255, 255) !important;">0.974</td>
+<td style="text-align: right; font-weight: bold; background-color: rgba(220, 238, 255, 255) !important;">229</td>
+<td style="text-align: right; font-weight: bold; background-color: rgba(220, 238, 255, 255) !important;">232</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.985</td>
+<td style="text-align: right;">0.982</td>
+<td style="text-align: right;">9.00</td>
+<td style="text-align: right;">1.63e+07</td>
+<td style="text-align: right;">11801</td>
+<td style="text-align: right;">0.967</td>
+<td style="text-align: right;">229</td>
+<td style="text-align: right;">232</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.985</td>
+<td style="text-align: right;">0.981</td>
+<td style="text-align: right;">9.41</td>
+<td style="text-align: right;">1.78e+07</td>
+<td style="text-align: right;">12296</td>
+<td style="text-align: right;">0.964</td>
+<td style="text-align: right;">229</td>
+<td style="text-align: right;">232</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.978</td>
+<td style="text-align: right;">0.974</td>
+<td style="text-align: right;">16.80</td>
+<td style="text-align: right;">3.44e+07</td>
+<td style="text-align: right;">18046</td>
+<td style="text-align: right;">0.930</td>
+<td style="text-align: right;">235</td>
+<td style="text-align: right;">238</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.952</td>
+<td style="text-align: right;">0.941</td>
+<td style="text-align: right;">48.28</td>
+<td style="text-align: right;">1.07e+08</td>
+<td style="text-align: right;">26242</td>
+<td style="text-align: right;">0.784</td>
+<td style="text-align: right;">248</td>
+<td style="text-align: right;">252</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.991</td>
+<td style="text-align: right;">0.988</td>
+<td style="text-align: right;">4.03</td>
+<td style="text-align: right;">2.86e+07</td>
+<td style="text-align: right;">14606</td>
+<td style="text-align: right;">0.942</td>
+<td style="text-align: right;">222</td>
+<td style="text-align: right;">227</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.991</td>
+<td style="text-align: right;">0.987</td>
+<td style="text-align: right;">4.26</td>
+<td style="text-align: right;">3.03e+07</td>
+<td style="text-align: right;">14992</td>
+<td style="text-align: right;">0.939</td>
+<td style="text-align: right;">223</td>
+<td style="text-align: right;">227</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.991</td>
+<td style="text-align: right;">0.987</td>
+<td style="text-align: right;">4.35</td>
+<td style="text-align: right;">2.25e+07</td>
+<td style="text-align: right;">13364</td>
+<td style="text-align: right;">0.955</td>
+<td style="text-align: right;">223</td>
+<td style="text-align: right;">227</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.988</td>
+<td style="text-align: right;">0.984</td>
+<td style="text-align: right;">7.54</td>
+<td style="text-align: right;">3.77e+07</td>
+<td style="text-align: right;">17952</td>
+<td style="text-align: right;">0.924</td>
+<td style="text-align: right;">227</td>
+<td style="text-align: right;">231</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right; font-weight: bold; background-color: rgba(220, 238, 255, 255) !important;">4</td>
+<td style="text-align: right; font-weight: bold; background-color: rgba(220, 238, 255, 255) !important;">1</td>
+<td style="text-align: right; font-weight: bold; background-color: rgba(220, 238, 255, 255) !important;">0</td>
+<td style="text-align: right; font-weight: bold; background-color: rgba(220, 238, 255, 255) !important;">1</td>
+<td style="text-align: right; font-weight: bold; background-color: rgba(220, 238, 255, 255) !important;">1</td>
+<td style="text-align: right; font-weight: bold; background-color: rgba(220, 238, 255, 255) !important;">1</td>
+<td style="text-align: right; font-weight: bold; background-color: rgba(220, 238, 255, 255) !important;">0.985</td>
+<td style="text-align: right; font-weight: bold; background-color: rgba(220, 238, 255, 255) !important;">0.980</td>
+<td style="text-align: right; font-weight: bold; background-color: rgba(220, 238, 255, 255) !important;">10.92</td>
+<td style="text-align: right; font-weight: bold; background-color: rgba(220, 238, 255, 255) !important;">1.86e+07</td>
+<td style="text-align: right; font-weight: bold; background-color: rgba(220, 238, 255, 255) !important;">12773</td>
+<td style="text-align: right; font-weight: bold; background-color: rgba(220, 238, 255, 255) !important;">0.962</td>
+<td style="text-align: right; font-weight: bold; background-color: rgba(220, 238, 255, 255) !important;">231</td>
+<td style="text-align: right; font-weight: bold; background-color: rgba(220, 238, 255, 255) !important;">235</td>
+</tr>
+<tr class="even">
+<td style="text-align: right; font-weight: bold; background-color: rgba(220, 238, 255, 255) !important;">5</td>
+<td style="text-align: right; font-weight: bold; background-color: rgba(220, 238, 255, 255) !important;">1</td>
+<td style="text-align: right; font-weight: bold; background-color: rgba(220, 238, 255, 255) !important;">1</td>
+<td style="text-align: right; font-weight: bold; background-color: rgba(220, 238, 255, 255) !important;">1</td>
+<td style="text-align: right; font-weight: bold; background-color: rgba(220, 238, 255, 255) !important;">1</td>
+<td style="text-align: right; font-weight: bold; background-color: rgba(220, 238, 255, 255) !important;">1</td>
+<td style="text-align: right; font-weight: bold; background-color: rgba(220, 238, 255, 255) !important;">0.991</td>
+<td style="text-align: right; font-weight: bold; background-color: rgba(220, 238, 255, 255) !important;">0.987</td>
+<td style="text-align: right; font-weight: bold; background-color: rgba(220, 238, 255, 255) !important;">6.00</td>
+<td style="text-align: right; font-weight: bold; background-color: rgba(220, 238, 255, 255) !important;">3.22e+07</td>
+<td style="text-align: right; font-weight: bold; background-color: rgba(220, 238, 255, 255) !important;">16025</td>
+<td style="text-align: right; font-weight: bold; background-color: rgba(220, 238, 255, 255) !important;">0.935</td>
+<td style="text-align: right; font-weight: bold; background-color: rgba(220, 238, 255, 255) !important;">224</td>
+<td style="text-align: right; font-weight: bold; background-color: rgba(220, 238, 255, 255) !important;">229</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</section><section id="best-subset-selection-1" class="level2"><h2 class="anchored" data-anchor-id="best-subset-selection-1">Best Subset Selection</h2>
+<p>Scale Cp, AIC, BIC to <span class="math inline">\([0, 1]\)</span>.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure"><p><img src="./images/15-var-select/unnamed-chunk-20-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:72.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+</section><section id="selection-methods-forward-selection" class="level2"><h2 class="anchored" data-anchor-id="selection-methods-forward-selection">Selection Methods: Forward Selection</h2>
+<ul>
+<li>Begins with <strong>no regressors</strong> other than the intercept. Insert regressors <strong>one at a time</strong>.</li>
+</ul>
+<p>. . .</p>
+<ul>
+<li>The first regressor considered for entry, <span class="math inline">\(x_1\)</span>, is the one producing the <strong>largest <span class="math inline">\(R^2\)</span></strong> of any single regressor. It is the one with
+<ul>
+<li>the <strong>largest absolute correlation</strong> with the response.</li>
+<li>the <strong>largest <span class="math inline">\(F_{test}\)</span></strong>.</li>
+</ul>
+</li>
+<li>Add <span class="math inline">\(x_1\)</span> if <span class="math inline">\(F_{test} &gt; F_{IN}(\alpha, 1, n-2)\)</span>, where <span class="math inline">\(F_{IN}\)</span> is the pre-specified entry threshold.</li>
+</ul>
+<p>. . .</p>
+<ul>
+<li>The second regressor considered for entry, <span class="math inline">\(x_2\)</span>, produces the <strong>largest increase in <span class="math inline">\(R^2\)</span> in the presence of <span class="math inline">\(x_1\)</span></strong>. It is the one with
+<ul>
+<li>the <strong>largest absolute partial correlation</strong> with the response.</li>
+<li>the <strong>largest partial <span class="math inline">\(F_{test}\)</span></strong>: <span class="math inline">\(SS_R(x_2|x_1)/MS_{res}(x_1,x_2)\)</span>
+</li>
+</ul>
+</li>
+<li>Add <span class="math inline">\(x_2\)</span> if <span class="math inline">\(F_{test} &gt; F_{IN}(\alpha, 1, n-3)\)</span>.</li>
+</ul>
+<p>. . .</p>
+<ul>
+<li>The process terminates when the largest partial <span class="math inline">\(F_{test} \leq F_{IN}(\alpha, 1, n-p)\)</span>, or all candidate regressors have been added to the model.</li>
+</ul>
+<div class="notes">
+<ul>
+<li><p>The entry threshold <span class="math inline">\(F_{IN}\)</span> is typically determined by a pre-specified significance level, such as <span class="math inline">\(\alpha = 0.05\)</span>.</p></li>
+<li><p>A smaller <span class="math inline">\(\alpha\)</span> makes it harder for a regressor to enter the model. F threshold 應被理解為控制 model complexity 的 tuning parameter，而不只是傳統 hypothesis testing 的 critical value。 Forward selection adds the regressor that provides the most additional explanatory power, given the regressors already in the model.</p></li>
+<li><p>Once a regressor has been added, it cannot be removed at a later step.</p></li>
+</ul>
+</div>
+<!-- - Begins with **no regressors**. -->
+<!-- - Insert regressors into the model **one at a time**. -->
+<!-- . . . -->
+<!-- - The first regressor selected, $x_1$, is the one producing the **largest $R^2$** of any single regressor. It is the one with -->
+<!--   + the **highest correlation** with the response.  -->
+<!--   + the **largest $F_{test}$** and $F_{test} > F_{IN}(\alpha, 1, n-2)$, where $F_{IN}$ is the pre-specified $F$ threshold. -->
+<!-- . . . -->
+<!-- - The second regressor $x_2$ produces the **largest increase in $R^2$ in the presence of $x_1$**. It is the one with -->
+<!--   + the **largest partial correlation** with the response.  -->
+<!--   + the **largest partial $F_{test}  = \frac{SS_R(x_2|x_1)}{MS_{res}(x_1, x_2)}$** and $F_{test} > F_{IN}(\alpha, 1, n-3)$ -->
+<!-- . . . -->
+<!-- - The process terminates when  -->
+<!--   + partial $F_{test} <F_{IN}(\alpha, 1, n-p)$, or -->
+<!--   + the last candidate regressor is added to the model. -->
+<div class="notes">
+<p><span class="math inline">\(F_{test} &gt; F_{\alpha, 1, n-2}\)</span> <span class="math inline">\(F_{test}  = \frac{SS_R(x_2|x_1)}{MS_{res}(x_1, x_2)}&gt; F_{\alpha, 1, n-2}\)</span> Once a regressor has been added, it cannot be removed at a later step. - Begins with <strong>no regressors</strong> in the model other than the intercept. - Insert regressors into the model <strong>one at a time</strong>. - The first regressor selected to be entered into the model, say <span class="math inline">\(x_1\)</span>, is the one that produces the <strong>largest <span class="math inline">\(R^2\)</span></strong> of any single regressor. + the one with the <strong>highest correlation</strong> with the response. + the one with the <strong>largest <span class="math inline">\(F_{test}\)</span></strong> and <span class="math inline">\(F_{test} &gt; F_{IN}\)</span> - The second regressor examined is the one, say <span class="math inline">\(x_2\)</span>, that produces the <strong>largest increase in <span class="math inline">\(R^2\)</span> in the presence of <span class="math inline">\(x_1\)</span></strong>. + the one with the <strong>largest partial correlation</strong> with the response. + the one with the <strong>largest <span class="math inline">\(F_{test}  = \frac{SS_R(x_2|x_1)}{MS_{res}(x_1, x_2)}\)</span></strong> and <span class="math inline">\(F_{test} &gt; F_{IN}\)</span> - The process terminates either when the partial <span class="math inline">\(F\)</span> statistic at a particular step does not exceed <span class="math inline">\(F_{IN}\)</span> or when the last candidate regressor is added to the model.</p>
+</div>
+</section><section id="forward-selection-ols_step_forward_p" class="level2"><h2 class="anchored" data-anchor-id="forward-selection-ols_step_forward_p">Forward Selection <code>ols_step_forward_p()</code>
+</h2>
+<ul>
+<li>The default threshold compared with the <span class="math inline">\(p\)</span>-value <span class="math inline">\(=P(F_{1, n-p} &gt; F_{test})\)</span> is 0.3.</li>
+<li>If <span class="math inline">\(p\)</span>-value &lt; 0.3, the regressor is entered.</li>
+</ul>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">olsrr_for</span> <span class="op">&lt;-</span> <span class="fu">olsrr</span><span class="fu">::</span><span class="fu"><a href="https://olsrr.rsquaredacademy.com/reference/ols_step_forward_p.html">ols_step_forward_p</a></span><span class="op">(</span><span class="va">lm_full</span>, penter <span class="op">=</span> <span class="fl">0.3</span><span class="op">)</span></span>
+<span><span class="va">olsrr_for</span><span class="op">$</span><span class="va">metrics</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  step variable    r2 adj_r2 aic sbc sbic mallows_cp rmse
+1    1       x3 0.972  0.970 286 288  235      20.38  900
+2    2       x2 0.987  0.985 275 278  227       4.94  622
+3    3       x5 0.990  0.988 272 276  227       2.92  538</code></pre>
+</div>
+</div>
+</section><section id="forward-selection-ols_step_forward_p-1" class="level2"><h2 class="anchored" data-anchor-id="forward-selection-ols_step_forward_p-1">Forward Selection <code>ols_step_forward_p()</code>
+</h2>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb30"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">olsrr_for</span><span class="op">$</span><span class="va">model</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Call:
+lm(formula = paste(response, "~", paste(preds, collapse = " + ")), 
+    data = l)
+
+Coefficients:
+(Intercept)           x3           x2           x5  
+   1523.389        0.978        0.053     -320.951  </code></pre>
+</div>
+</div>
+<!-- - `progress = TRUE`, `details = TRUE` for detailed selection progress. -->
+<!-- ```{r} -->
+<!-- #| echo: true -->
+<!-- #| eval: false -->
+<!-- #| code-line-numbers: false -->
+<!-- olsrr::ols_step_forward_p(lm_full, penter = 0.3, progress = TRUE, details = TRUE) -->
+<!-- ``` -->
+</section><section id="pinkr-lab-forward-selection-ols_step_forward_aic" class="level2" data-visibility="hidden"><h2 data-visibility="hidden" class="anchored" data-anchor-id="pinkr-lab-forward-selection-ols_step_forward_aic">.pink[R Lab:] Forward Selection <code>ols_step_forward_aic()</code>
+</h2>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb32"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="op">(</span><span class="va">olsrr_for_aic</span> <span class="op">&lt;-</span> <span class="fu">olsrr</span><span class="fu">::</span><span class="fu"><a href="https://olsrr.rsquaredacademy.com/reference/ols_step_forward_aic.html">ols_step_forward_aic</a></span><span class="op">(</span><span class="va">lm_full</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+                             Stepwise Summary                              
+-------------------------------------------------------------------------
+Step    Variable        AIC        SBC       SBIC        R2       Adj. R2 
+-------------------------------------------------------------------------
+ 0      Base Model    344.411    346.077    292.251    0.00000    0.00000 
+ 1      x3            285.516    288.015    234.827    0.97218    0.97033 
+ 2      x2            274.952    278.285    227.097    0.98671    0.98482 
+ 3      x5            272.006    276.172    226.810    0.99007    0.98778 
+-------------------------------------------------------------------------
+
+Final Model Output 
+------------------
+
+                           Model Summary                             
+--------------------------------------------------------------------
+R                         0.995       RMSE                  537.609 
+R-Squared                 0.990       MSE                289023.441 
+Adj. R-Squared            0.988       Coef. Var              12.349 
+Pred R-Squared            0.964       AIC                   272.006 
+MAE                     402.777       SBC                   276.172 
+--------------------------------------------------------------------
+ RMSE: Root Mean Square Error 
+ MSE: Mean Square Error 
+ MAE: Mean Absolute Error 
+ AIC: Akaike Information Criteria 
+ SBC: Schwarz Bayesian Criteria 
+
+                                 ANOVA                                   
+------------------------------------------------------------------------
+                   Sum of                                               
+                  Squares        DF    Mean Square       F         Sig. 
+------------------------------------------------------------------------
+Regression        4.9e+08         3       1.63e+08    431.975    0.0000 
+Residual      4913398.503        13     377953.731                      
+Total            4.95e+08        16                                     
+------------------------------------------------------------------------
+
+                                     Parameter Estimates                                       
+----------------------------------------------------------------------------------------------
+      model        Beta    Std. Error    Std. Beta      t        Sig        lower       upper 
+----------------------------------------------------------------------------------------------
+(Intercept)    1523.389       786.898                  1.936    0.075    -176.600    3223.378 
+         x3       0.978         0.105        0.863     9.305    0.000       0.751       1.206 
+         x2       0.053         0.020        0.203     2.637    0.021       0.010       0.096 
+         x5    -320.951       153.192       -0.091    -2.095    0.056    -651.902      10.001 
+----------------------------------------------------------------------------------------------</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb34"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/names.html">names</a></span><span class="op">(</span><span class="va">olsrr_for_aic</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "metrics" "model"   "others" </code></pre>
+</div>
+</div>
+</section><section id="selection-methods-stepwise-regression" class="level2"><h2 class="anchored" data-anchor-id="selection-methods-stepwise-regression">Selection Methods: Stepwise Regression</h2>
+<ul>
+<li><p>This procedure is a <em>modification of forward selection.</em></p></li>
+<li><p>At each step, all regressors currently in the model are reassessed using their partial <span class="math inline">\(F\)</span> statistics.</p></li>
+<li><p>A regressor added at an earlier step may become redundant after other regressors are added to the model.</p></li>
+<li><p>If the partial <span class="math inline">\(F_{test} &lt; F_{OUT}\)</span>, the regressor is removed from the model.</p></li>
+<li><p>The method requires both an entry threshold <span class="math inline">\(F_{IN}\)</span> and a removal threshold <span class="math inline">\(F_{OUT}\)</span>.</p></li>
+</ul>
+<table class="caption-top table">
+<thead><tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: center;">Forward Selection</th>
+<th style="text-align: center;">Stepwise Regression</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Initial model</td>
+<td style="text-align: center;">Intercept only</td>
+<td style="text-align: center;">Intercept only</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Add regressors</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Remove regressors</td>
+<td style="text-align: center;">No</td>
+<td style="text-align: center;">Yes</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Reassess included regressors</td>
+<td style="text-align: center;">No</td>
+<td style="text-align: center;">Yes</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Thresholds</td>
+<td style="text-align: center;"><span class="math inline">\(F_{\mathrm{IN}}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(F_{\mathrm{IN}}, F_{\mathrm{OUT}}\)</span></td>
+</tr>
+</tbody>
+</table>
+<div class="notes">
+<p>Forward selection adds variables, whereas stepwise regression adds variables and reconsiders previous selection decisions. - A previously selected regressor may no longer provide significant additional explanatory power after other regressors are included in the model.</p>
+</div>
+<!-- ## Selection Methods: Stepwise Regression -->
+<!-- - This procedure is a *modification of forward selection.* -->
+<!-- - At each step, all regressors put into the model are reassessed via their partial $F$ statistic. -->
+<!-- - A regressor added at an earlier step may now be redundant because of the relationships between it and regressors now in the equation.  -->
+<!-- - If the partial $F_{test} < F_{OUT}$, the variable will be removed. -->
+<!-- - The method requires both an $F_{IN}$ and $F_{OUT}$. -->
+<!-- ::: notes -->
+<!-- it becomes insignificant with the addition of other variables to the model. -->
+<!-- ::: -->
+</section><section id="stepwise-regression-housing-price-example" class="level2"><h2 class="anchored" data-anchor-id="stepwise-regression-housing-price-example">Stepwise Regression: Housing Price Example</h2>
+<ul>
+<li>Suppose we want to predict house prices (<span class="math inline">\(Y\)</span>) using three candidate regressors:
+<ul>
+<li>
+<span class="math inline">\(x_1\)</span>: Number of bedrooms</li>
+<li>
+<span class="math inline">\(x_2\)</span>: House size</li>
+<li>
+<span class="math inline">\(x_3\)</span>: House age</li>
+</ul>
+</li>
+</ul>
+<p>. . .</p>
+<ul>
+<li><p><span class="math inline">\(x_1\)</span> enters the model first because it has the strongest marginal correlation with house price.</p></li>
+<li><p><span class="math inline">\(x_3\)</span> and <span class="math inline">\(x_2\)</span> are subsequently added to the model.</p></li>
+</ul>
+<p>. . .</p>
+<ul>
+<li><p>Once house size is included, the number of bedrooms may become redundant because these two regressors are highly correlated.</p></li>
+<li><p>The number of bedrooms may no longer provide significant additional explanatory power.</p></li>
+<li><p>If its partial <span class="math inline">\(F_{test} &lt; F_{OUT}\)</span>, the number of bedrooms is removed from the model.</p></li>
+</ul>
+<p>. . .</p>
+<ul>
+<li>The final selected model may be</li>
+</ul>
+<p><span class="math display">\[E(Y\mid x_2,x_3)=\beta_0+\beta_2x_2+\beta_3x_3.\]</span></p>
+<div class="notes">
+<ul>
+<li>The number of bedrooms is the first regressor to enter the model but may not appear in the final model.</li>
+<li>This is possible in stepwise regression but not in forward selection.</li>
+<li>A regressor that is important individually may not be important in the presence of other regressors.</li>
+</ul>
+</div>
+</section><section id="stepwise-regression-housing-price-example-1" class="level2"><h2 class="anchored" data-anchor-id="stepwise-regression-housing-price-example-1">Stepwise Regression: Housing Price Example</h2>
+<p>Suppose <span class="math inline">\(F_{IN}=4\)</span> and <span class="math inline">\(F_{OUT}=3\)</span>.</p>
+<style>
+.housing-flow {
+  width: 99%;
+  margin: auto;
+  font-size: 0.69em;
+}
+.housing-flow .flow-row {
+  display: grid;
+  grid-template-columns: 0.65fr repeat(3, 1fr) 1.65fr;
+  gap: 10px;
+  align-items: center;
+}
+.housing-flow .variable {
+  padding: 8px 4px;
+  border-radius: 6px;
+  text-align: center;
+  line-height: 1.2;
+}
+.housing-flow .included {
+  background-color: #2563eb;
+  color: white;
+}
+.housing-flow .excluded {
+  background-color: #e5e7eb;
+  color: #64748b;
+}
+.housing-flow .removed {
+  background-color: #fee2e2;
+  color: #dc2626;
+  text-decoration: line-through;
+}
+.housing-flow .arrow {
+  text-align: center;
+  font-size: 1.2em;
+  line-height: 1;
+  padding: 3px;
+  color: #64748b;
+}
+.housing-flow .action {
+  text-align: left;
+  font-size: 0.9em;
+}
+</style>
+<div class="housing-flow">
+
+  <div class="flow-row">
+    <strong>Start</strong>
+    <div class="variable excluded">x<sub>1</sub><br>Bedrooms</div>
+    <div class="variable excluded">x<sub>2</sub><br>House size</div>
+    <div class="variable excluded">x<sub>3</sub><br>House age</div>
+    <div class="action">Intercept only</div>
+  </div>
+
+  <div class="arrow">↓</div>
+
+  <div class="flow-row">
+    <strong>Step 1</strong>
+    <div class="variable included">x<sub>1</sub><br>Bedrooms</div>
+    <div class="variable excluded">x<sub>2</sub><br>House size</div>
+    <div class="variable excluded">x<sub>3</sub><br>House age</div>
+    <div class="action">Add x<sub>1</sub><br>F = 32.5 &gt; 4</div>
+  </div>
+
+  <div class="arrow">↓</div>
+
+  <div class="flow-row">
+    <strong>Step 2</strong>
+    <div class="variable included">x<sub>1</sub><br>Bedrooms</div>
+    <div class="variable excluded">x<sub>2</sub><br>House size</div>
+    <div class="variable included">x<sub>3</sub><br>House age</div>
+    <div class="action">Add x<sub>3</sub><br>F = 15.2 &gt; 4</div>
+  </div>
+
+  <div class="arrow">↓</div>
+
+  <div class="flow-row">
+    <strong>Step 3</strong>
+    <div class="variable included">x<sub>1</sub><br>Bedrooms</div>
+    <div class="variable included">x<sub>2</sub><br>House size</div>
+    <div class="variable included">x<sub>3</sub><br>House age</div>
+    <div class="action">Add x<sub>2</sub><br>F = 8.6 &gt; 4</div>
+  </div>
+
+  <div class="arrow">↓</div>
+
+  <div class="flow-row">
+    <strong>Step 4</strong>
+    <div class="variable removed">x<sub>1</sub><br>Bedrooms</div>
+    <div class="variable included">x<sub>2</sub><br>House size</div>
+    <div class="variable included">x<sub>3</sub><br>House age</div>
+    <div class="action" style="color:#dc2626;">
+      Remove x<sub>1</sub><br>F = 1.5 &lt; 3
+    </div>
+  </div>
+
+  <div class="arrow">↓</div>
+
+  <div class="flow-row">
+    <strong>Stop</strong>
+    <div class="variable excluded">x<sub>1</sub><br>Bedrooms</div>
+    <div class="variable included">x<sub>2</sub><br>House size</div>
+    <div class="variable included">x<sub>3</sub><br>House age</div>
+    <div class="action">Final model</div>
+  </div>
+
+</div>
+<p><span class="math display">\[E(Y\mid x_2,x_3)=\beta_0+\beta_2x_2+\beta_3x_3\]</span></p>
+</section><section id="stepwise-regression-ols_step_both_p" class="level2"><h2 class="anchored" data-anchor-id="stepwise-regression-ols_step_both_p">Stepwise Regression <code>ols_step_both_p()</code>
+</h2>
+<ul>
+<li>If <span class="math inline">\(p\)</span>-value &lt; pent = 0.1, the regressor is entered.</li>
+<li>After refitting, the regressor is removed if <span class="math inline">\(p\)</span>-value &gt; prem = 0.3.</li>
+</ul>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb36"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">olsrr_both</span> <span class="op">&lt;-</span> <span class="fu">olsrr</span><span class="fu">::</span><span class="fu"><a href="https://olsrr.rsquaredacademy.com/reference/ols_step_both_p.html">ols_step_both_p</a></span><span class="op">(</span><span class="va">lm_full</span>, pent <span class="op">=</span> <span class="fl">0.1</span>, prem <span class="op">=</span> <span class="fl">0.3</span><span class="op">)</span></span>
+<span><span class="va">olsrr_both</span><span class="op">$</span><span class="va">metrics</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  step variable   method    r2 adj_r2 aic sbc sbic mallows_cp rmse
+1    1       x3 addition 0.972  0.970 286 288  235      20.38  900
+2    2       x2 addition 0.987  0.985 275 278  227       4.94  622
+3    3       x5 addition 0.990  0.988 272 276  227       2.92  538</code></pre>
+</div>
+</div>
+</section><section id="stepwise-regression-step" class="level2" data-visibility="hidden"><h2 data-visibility="hidden" class="anchored" data-anchor-id="stepwise-regression-step">Stepwise Regression <code>step()</code>
+</h2>
+<div class="cell" data-layout-align="center">
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Call:
+lm(formula = y ~ x2 + x3 + x5, data = manpower)
+
+Coefficients:
+(Intercept)           x2           x3           x5  
+   1523.389        0.053        0.978     -320.951  </code></pre>
+</div>
+</div>
+<div class="notes">
+<ul>
+<li>Choose a model by AIC in a Stepwise Algorithm</li>
+</ul>
+</div>
+</section><section id="comments-on-stepwise-type-procedures" class="level2"><h2 class="anchored" data-anchor-id="comments-on-stepwise-type-procedures">Comments on Stepwise-Type Procedures</h2>
+<ul>
+<li>There is also a <strong>backward elimination</strong> procedure.
+<ul>
+<li>Begin with the model containing all <span class="math inline">\(M\)</span> candidate regressors.</li>
+<li>Remove regressors from the model <strong>one at a time</strong>.</li>
+<li><code><a href="https://olsrr.rsquaredacademy.com/reference/ols_step_backward_p.html">olsrr::ols_step_backward_p()</a></code></li>
+<li>Check <a href="https://olsrr.rsquaredacademy.com/articles/variable_selection.html">Variable Selection Methods</a>
+</li>
+</ul>
+</li>
+</ul>
+<p>. . .</p>
+<ul>
+<li>Other selection criteria, such as AIC, can also be used.
+<ul>
+<li><code><a href="https://olsrr.rsquaredacademy.com/reference/ols_step_forward_aic.html">olsrr::ols_step_forward_aic()</a></code></li>
+<li><code><a href="https://olsrr.rsquaredacademy.com/reference/ols_step_both_aic.html">olsrr::ols_step_both_aic()</a></code></li>
+<li><code><a href="https://olsrr.rsquaredacademy.com/reference/ols_step_backward_aic.html">olsrr::ols_step_backward_aic()</a></code></li>
+</ul>
+</li>
+</ul>
+<p>. . .</p>
+<ul>
+<li><p>The order in which regressors enter or leave the model does <em>not</em> imply their relative importance.</p></li>
+<li><p><em>There may be no single “best” model.</em></p></li>
+<li><p>Different stepwise procedures may result in different models.</p></li>
+</ul>
+<div class="notes">
+<ul>
+<li><p>Forward selection tends to agree with all possible subsets selection for small subset sizes.</p></li>
+<li><p>Backward elimination tends to agree with all possible subsets selection for large subset sizes.</p></li>
+<li><p>None of these stepwise procedures generally guarantees identification of the globally optimal subset model.</p></li>
+<li><p>Several models may perform approximately equally well.</p></li>
+<li><p>The entry and removal thresholds are tuning parameters that affect model complexity.</p></li>
+<li><p>PRESS may favor smaller models than Mallows’ <span class="math inline">\(C_p\)</span>, which may favor smaller models than adjusted <span class="math inline">\(R^2\)</span>. However, this ordering is not guaranteed.</p></li>
+</ul>
+</div>
+<!-- ## Comments on Stepwise-Type Procedures -->
+<!-- - There is a **backward elimination** stepwise-type procedure -->
+<!--   + Begin with the model with all $M$ candidate regressors. -->
+<!--   + Remove regressors from the model **one at a time**. -->
+<!--   + `olsrr::ols_step_backward_p()` -->
+<!--   + Check [Variable Selection Methods](https://olsrr.rsquaredacademy.com/articles/variable_selection.html#best-subset-regression) -->
+<!-- . . . -->
+<!-- - One can select models/variables based on other metrics such as AIC -->
+<!--   + `olsrr::ols_step_forward_aic()` -->
+<!--   + `olsrr::ols_step_both_aic()` -->
+<!--   + `olsrr::ols_step_backward_aic()` -->
+<!-- . . . -->
+<!-- - The order in which the regressors enter or leave the model does *not* imply an order of importance to the regressors. -->
+<!-- - *No one model may be the "best".* -->
+<!-- - Different stepwise techniques could result in different models. -->
+<!-- <!-- - Inexperienced analysts may use the final model simply because the procedure spit it out. -->
+<p>–&gt;</p>
+<!-- ::: notes -->
+<!-- - The order in which the regressors enter or leave the model does not imply an order of importance to the regressors. -->
+<!-- - This is in fact a general problem with the forward selection procedure. Once a regressor has been added, it cannot be  removed at a later step. -->
+<!-- - forward selection tends to agree with all possible regressions for small subset sizes but not for large ones -->
+<!-- - backward elimination tends to agree with all possible regressions for large subset sizes but not for small ones. -->
+<!-- - the most common being that none of the procedures generally guarantees that the best subset regression model of any size will be identified. -->
+<!-- - there is one best subset model, but that there are several equally good ones. -->
+<!-- set F IN = F OUT = 4, as this corresponds roughly to the upper 5% point of the F distribution -->
+<!-- Bendel and Afi fi [ 1974 ] recommend α = 0.25 for -->
+<!-- forward selection. F IN of between 1.3 and 2. -->
+<!-- Kennedy and Bancroft [ 1971] suggest α = 0.25 for forward selection and recommend α = 0.10 for backward elimi -->
+<!-- - STRATEGY FOR VARIABLE SELECTION AND MODEL BUILDING -->
+<!-- the PRESS statistic tends to recommend smaller models than Mallow's Cp, which in turn tends to recommend smaller models than the adjusted R2 . -->
+<!-- ::: -->
+</section><section id="comparison-of-selection-methods" class="level2"><h2 class="anchored" data-anchor-id="comparison-of-selection-methods">Comparison of Selection Methods</h2>
+<style>
+.selection-comparison {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  width: 100%;
+  margin: 0 auto;
+  font-size: 0.65em;
+}
+
+.selection-comparison .method-title {
+  text-align: center;
+  font-size: 1.15em;
+  font-weight: bold;
+  margin-bottom: 12px;
+  white-space: nowrap;
+}
+
+.selection-comparison .step {
+  border: 1.5px solid #999999;
+  border-radius: 10px;
+  padding: 10px;
+}
+
+.selection-comparison .step-title {
+  text-align: center;
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.selection-comparison .variables {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.selection-comparison .variable {
+  text-align: center;
+  padding: 6px 2px;
+  border-radius: 7px;
+}
+
+.selection-comparison .included,
+.selection-legend .included {
+  background-color: #2563eb;
+  color: white;
+}
+
+.selection-comparison .excluded,
+.selection-legend .excluded {
+  background-color: #e5e7eb;
+  color: #64748b;
+}
+
+.selection-comparison .removed,
+.selection-legend .removed {
+  background-color: #fee2e2;
+  color: #dc2626;
+  text-decoration: line-through;
+}
+
+.selection-comparison .arrow {
+  text-align: center;
+  font-size: 1.3em;
+  line-height: 1;
+  padding: 5px 0;
+}
+
+.selection-legend {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  margin-top: 15px;
+  font-size: 0.6em;
+}
+
+.selection-legend .legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.selection-legend .swatch {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border-radius: 3px;
+}
+</style>
+<div class="selection-comparison">
+
+  <!-- Forward Selection -->
+  <div>
+    <div class="method-title">Forward Selection</div>
+
+    <div class="step">
+      <div class="step-title">Start</div>
+      <div class="variables">
+        <div class="variable excluded">X₁</div>
+        <div class="variable excluded">X₂</div>
+        <div class="variable excluded">X₃</div>
+        <div class="variable excluded">X₄</div>
+      </div>
+    </div>
+
+    <div class="arrow">↓</div>
+
+    <div class="step">
+      <div class="step-title">Add X₁</div>
+      <div class="variables">
+        <div class="variable included">X₁</div>
+        <div class="variable excluded">X₂</div>
+        <div class="variable excluded">X₃</div>
+        <div class="variable excluded">X₄</div>
+      </div>
+    </div>
+
+    <div class="arrow">↓</div>
+
+    <div class="step">
+      <div class="step-title">Add X₃</div>
+      <div class="variables">
+        <div class="variable included">X₁</div>
+        <div class="variable excluded">X₂</div>
+        <div class="variable included">X₃</div>
+        <div class="variable excluded">X₄</div>
+      </div>
+    </div>
+
+    <div class="arrow">↓</div>
+
+    <div class="step">
+      <div class="step-title">Add X₂</div>
+      <div class="variables">
+        <div class="variable included">X₁</div>
+        <div class="variable included">X₂</div>
+        <div class="variable included">X₃</div>
+        <div class="variable excluded">X₄</div>
+      </div>
+    </div>
+
+    <div class="arrow">↓</div>
+
+    <div class="step">
+      <div class="step-title">Stop</div>
+      <div class="variables">
+        <div class="variable included">X₁</div>
+        <div class="variable included">X₂</div>
+        <div class="variable included">X₃</div>
+        <div class="variable excluded">X₄</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Backward Elimination -->
+  <div>
+    <div class="method-title">Backward Elimination</div>
+
+    <div class="step">
+      <div class="step-title">Start</div>
+      <div class="variables">
+        <div class="variable included">X₁</div>
+        <div class="variable included">X₂</div>
+        <div class="variable included">X₃</div>
+        <div class="variable included">X₄</div>
+      </div>
+    </div>
+
+    <div class="arrow">↓</div>
+
+    <div class="step">
+      <div class="step-title">Remove X₄</div>
+      <div class="variables">
+        <div class="variable included">X₁</div>
+        <div class="variable included">X₂</div>
+        <div class="variable included">X₃</div>
+        <div class="variable removed">X₄</div>
+      </div>
+    </div>
+
+    <div class="arrow">↓</div>
+
+    <div class="step">
+      <div class="step-title">Remove X₁</div>
+      <div class="variables">
+        <div class="variable removed">X₁</div>
+        <div class="variable included">X₂</div>
+        <div class="variable included">X₃</div>
+        <div class="variable excluded">X₄</div>
+      </div>
+    </div>
+
+    <div class="arrow">↓</div>
+
+    <div class="step">
+      <div class="step-title">Stop</div>
+      <div class="variables">
+        <div class="variable excluded">X₁</div>
+        <div class="variable included">X₂</div>
+        <div class="variable included">X₃</div>
+        <div class="variable excluded">X₄</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stepwise Regression -->
+  <div>
+    <div class="method-title">Stepwise Regression</div>
+
+    <div class="step">
+      <div class="step-title">Start</div>
+      <div class="variables">
+        <div class="variable excluded">X₁</div>
+        <div class="variable excluded">X₂</div>
+        <div class="variable excluded">X₃</div>
+        <div class="variable excluded">X₄</div>
+      </div>
+    </div>
+
+    <div class="arrow">↓</div>
+
+    <div class="step">
+      <div class="step-title">Add X₁</div>
+      <div class="variables">
+        <div class="variable included">X₁</div>
+        <div class="variable excluded">X₂</div>
+        <div class="variable excluded">X₃</div>
+        <div class="variable excluded">X₄</div>
+      </div>
+    </div>
+
+    <div class="arrow">↓</div>
+
+    <div class="step">
+      <div class="step-title">Add X₃</div>
+      <div class="variables">
+        <div class="variable included">X₁</div>
+        <div class="variable excluded">X₂</div>
+        <div class="variable included">X₃</div>
+        <div class="variable excluded">X₄</div>
+      </div>
+    </div>
+
+    <div class="arrow">↓</div>
+
+    <div class="step">
+      <div class="step-title">Add X₂</div>
+      <div class="variables">
+        <div class="variable included">X₁</div>
+        <div class="variable included">X₂</div>
+        <div class="variable included">X₃</div>
+        <div class="variable excluded">X₄</div>
+      </div>
+    </div>
+
+    <div class="arrow">↓</div>
+
+    <div class="step">
+      <div class="step-title">Remove X₁</div>
+      <div class="variables">
+        <div class="variable removed">X₁</div>
+        <div class="variable included">X₂</div>
+        <div class="variable included">X₃</div>
+        <div class="variable excluded">X₄</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Legend -->
+<div class="selection-legend">
+  <div class="legend-item">
+    <span class="swatch included"></span> Included
+  </div>
+  <div class="legend-item">
+    <span class="swatch excluded"></span> Excluded
+  </div>
+  <div class="legend-item">
+    <span class="swatch removed"></span> Removed
+  </div>
+</div>
+<div class="notes">
+<ul>
+<li>Forward selection only adds regressors.</li>
+<li>Backward elimination only removes regressors.</li>
+<li>Stepwise regression allows both additions and removals.</li>
+<li>Different search procedures may lead to different models.</li>
+<li>The selection paths are illustrative.</li>
+</ul>
+</div>
+
+
+<script type="ojs-module-contents">
+eyJjb250ZW50cyI6W119
+</script><div id="exercise-loading-indicator" class="exercise-loading-indicator d-none d-flex align-items-center gap-2">
+<div id="exercise-loading-status" class="d-flex gap-2">
+
+</div>
+<div class="spinner-grow spinner-grow-sm">
+
+</div>
+</div>
+<script type="vfs-file">
+W10=
+</script></section></section></main><!-- /main --><script type="ojs-module-contents">
+eyJjb250ZW50cyI6W119
+</script><script type="module">
+if (window.location.protocol === "file:") { alert("The OJS runtime does not work with file:// URLs. Please use a web server to view this document."); }
+window._ojs.paths.runtimeToDoc = "../../slides";
+window._ojs.paths.runtimeToRoot = "../..";
+window._ojs.paths.docToRoot = "..";
+window._ojs.selfContained = false;
+window._ojs.runtime.interpretFromScriptTags();
+</script><script>
+  // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+  // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+  // slide changes (different for each slide format).
+  (function () {
+    // dispatch for htmlwidgets
+    function fireSlideEnter() {
+      const event = window.document.createEvent("Event");
+      event.initEvent("slideenter", true, true);
+      window.document.dispatchEvent(event);
+    }
+
+    function fireSlideChanged(previousSlide, currentSlide) {
+      fireSlideEnter();
+
+      // dispatch for shiny
+      if (window.jQuery) {
+        if (previousSlide) {
+          window.jQuery(previousSlide).trigger("hidden");
+        }
+        if (currentSlide) {
+          window.jQuery(currentSlide).trigger("shown");
+        }
+      }
+    }
+
+    // hookup for slidy
+    if (window.w3c_slidy) {
+      window.w3c_slidy.add_observer(function (slide_num) {
+        // slide_num starts at position 1
+        fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+      });
+    }
+
+  })();
+</script><script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/math4780-f26\.github\.io\/website\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer"><div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© Copyright 2026, Cheng-Han Yu</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions"><ul><li><a href="https://github.com/math4780-f26/website/edit/main/slides/15-var-select.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/math4780-f26/website/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p>This page is built with ❤️ and <a href="https://quarto.org/">Quarto</a>.</p>
+</div>
+  </div>
+</footer>
+
+
+</body></html>
