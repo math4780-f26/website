@@ -6,28 +6,28 @@ title: "Project work"
 
 ## MATH 4780: Oral Presentation
 
--   [The Analysts](): Miranda Dobbs, Lauren Pintar, Riley Ramiro, Maya Forcier
+-   [The Analysts](./documents/Proposal_TheAnalysts.docx): Miranda Dobbs, Lauren Pintar, Riley Ramiro, Maya Forcier
 
--   [XXX](): Wilson von Bohlen, Beth Lasquite, Bobby Giannos, Edwin Garcia
+-   [Ridge Runners](./documents/Proposal_RidgeRunners.pdf): Wilson von Bohlen, Beth Lasquite, Bobby Giannos, Edwin Garcia
 
--   [Coefficient Crew](): Spencer O'Brien, Aaron Walker, Danielle Idzi
+-   [Coefficient Crew](./documents/Proposal_CoefficientCrew.docx): Spencer O'Brien, Aaron Walker, Danielle Idzi
 
--   [Least Squares Legends](): Alex Dezelan, Karlo Jakovcevic, Gavin Cedrone, Keegan Vaculik
+-   [Least Squares Legends](./documents/Proposal_LeastSquareLegend.pdf): Alex Dezelan, Karlo Jakovcevic, Gavin Cedrone, Keegan Vaculik
 
 
 ## MATH 4780 + MSSC 5780: Oral Presentation and Written Report
 
--   [Best Fit](): Emma Schwenker, Filip Kisielewski (5780), Dorien Vazquez, Carmelo Knight
+-   [Best Fit](./documents/Proposal_BestFit.pdf): Emma Schwenker, Filip Kisielewski (5780), Dorien Vazquez, Carmelo Knight
 
 
 ## MSSC 5780: Individual and Written Report
 
--   [Jackie Christianson]()
+-   [Jackie Christianson](./documents/Proposal_Jackie.pdf)
 
--   [Zawwad Bin Saif]()
+-   [Zawwad Bin Saif](./documents/Proposal_Zawwad.pdf)
 
--   [Luis Groff-Hinojosa]()
+-   [Luis Groff-Hinojosa](./documents/Proposal_Luis.pdf)
 
--   [Madeline Pressman]()
+-   [Madeline Pressman](./documents/Proposal_Madeline.docx)
 
--   [Stephanie Yoshida]()
+-   [Stephanie Yoshida](./documents/Proposal_Stephenie.pdf)

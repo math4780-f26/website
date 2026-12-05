@@ -55,7 +55,7 @@ There are lots of discussions and papers out there. You are welcome to use more 
 
 
 
-(@) We use the same data set `mpg.csv` for data analysis. For the following analysis, if any regressor contains a missing value `NA`, remove the corresponding row of the data matrix.
+(@) We use the same data set [`mpg.csv`](./data/mpg.csv) for data analysis. For the following analysis, if any regressor contains a missing value `NA`, remove the corresponding row of the data matrix.
 
     (a) Build a linear regression model relating gasoline mileage $y$ to vehicle weight $x_{10}$ and the type of transmission $x_{11}$ (1 automatic; 0 manual). Does the type of transmission significantly affect the mileage performance?
 
