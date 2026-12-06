@@ -57,7 +57,7 @@ format:
 |  | Thu, Nov 26 | ***NO CLASS: Thanksgiving*** |  |  |  |  |  |  |
 | 14 | Tue, Dec 1 | Variable Selection | 🖥️ [var-select](slides/15-var-select-slides.html) |  |  |  |  |  |
 |  | Thu, Dec 3 | Variable Selection |  |  |  | ✍️ [HW 6 (due 12/11)](hw/hw06.html) |  | **Project proposal due 12/4** |
-| 15 | Tue, Dec 8 | Logistic Regression | 🖥️ logistic-reg |  |  |  |  |  |
+| 15 | Tue, Dec 8 | Logistic Regression | 🖥️ [logistic-reg](slides/16-logistic-reg-slides.html) |  |  |  |  |  |
 |  | Thu, Dec 10 | Logistic Regression |  |  |  |  | worksheet 5 |  |
 | 16 | **Mon, Dec 14** | **Project Presentation (10:30 AM - 12:30 PM)** |  |  |  |  |  | **Project report and materials due 12/14, 11:59 PM** |
 :::

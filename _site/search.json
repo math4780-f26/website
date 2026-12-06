@@ -3644,7 +3644,7 @@
     "href": "index.html",
     "title": "MATH 4780 (MSSC 5780) Regression Analysis Fall 2026",
     "section": "",
-    "text": "This schedule will be updated as the semester progresses, with all changes documented here.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nWeek\nDate\nTopic\nSlides\nApp\nReading\nHomework\nWorksheet\nProject\n\n\n\n1\nTue, Sep 1\nGreetings + Overview of Regression\n🖥️ syllabus 🖥️ overview\n\n\n\nSyllabusGenAI Video\n\n\n\n\n\n\n\nThu, Sep 3\nProbability and Statistics Review\n🖥️ prob-stat\n\n👉 distributions  👉 mean  👉 sd  👉 CLT\n\n\nIS Ch 9-13 IS Ch 14, 16 IS Appendix\n\n✍️ HW 1 (due 9/11)\n\n\n\n\n\n2\nTue, Sep 8\nSimple Linear Regression (SLR)\n🖥️ slr\n\n\nIS Ch 27\n\n\n\n\n\n\nThu, Sep 10\nSimple Linear Regression\n\n\n\n\n\n\n\n\n3\nTue, Sep 15\nSimple Linear Regression\n\n👉 regression CI\n\n\n\n\n\n\n\n\nThu, Sep 17\nSimple Linear Regression\n\n\n\n✍️ HW 2 (due 9/25)\n\n\nworksheet 1 ws1-sol\n\n\n\n\n4\nTue, Sep 22\nMultiple Linear Regression (MLR)\n🖥️ mlr\n\n\n\n\n\n\n\n\n\nThu, Sep 24\nMultiple Linear Regression\n\n\n\n\n\n\n\n\n5\nTue, Sep 29\nMultiple Linear Regression\n\n\n\n\n\n\n\n\n\nThu, Oct 1\nMultiple Linear Regression\n\n\n\n✍️ HW 3 (due 10/9)\n\n\nworksheet 2 ws2-sol\n\n\n\n\n6\nTue, Oct 6\nMatrix Algebra Review\n🖥️ mat\n\n👉3Blue1Blown: matrices\n\n\n\n\n\n\n\n\nThu, Oct 8\nMLR in Matrix Form (MSSC only)\n🖥️ mlr-mat\n\n\n\n\n\n\n\n\n7\nTue, Oct 13\nDiagnostics: Residuals and Unusual Data\n🖥️ diag-unusual\n\n\n\n\n\n\n\n\n\nThu, Oct 15\nDiagnostics: Symmetry and Normality\n🖥️ diag-normality\n\n\n\n\n\n\n\n\n8\nTue, Oct 20\nDiagnostics: Constant Variance\n🖥️ diag-const-var\n\n\n\n\n\n\n\n\n\nThu, Oct 22\nNO CLASS: Midterm break\n\n\n\n✍️ HW 4 (due 10/30)\n\n\n\n\n\n9\nTue, Oct 27\nDiagnostics: Linearity\n🖥️ diag-linearity\n\n\n\n\n\nworksheet 3 ws3-sol\n\n\n\n\n\nThu, Oct 29\nDiagnostics: Lack of Fit\n\n\n\n\n\n\n\n\n10\nTue, Nov 3\nBootstrapping and Simulation-based Inference\n🖥️ bootstrap\n\n\n\n\n\n\n\n\n\nThu, Nov 5\nPolynomial Regression\n🖥️ poly-reg\n\n\n\n\n\n\n\n\n11\nTue, Nov 10\n\nIn-Class Exam ✅\n\n\n\n\n\n\n\n\n\nThu, Nov 12\nNonparametric Regression\n🖥️ nonpara-reg\n\n\n\n✍️ HW 5 (due 11/20)\n\n\n📂Guidelines\n\n\n\n12\nTue, Nov 17\nCategorical Variables\n🖥️ cat-var\n\n\n\n\n\n\n\n\n\nThu, Nov 19\nCategorical Variables\n\n\n\n\n\nProject team up due 11/20\n\n\n13\nTue, Nov 24\nCollinearity\n🖥️ collinearity\n\n\n\n\nworksheet 4\nProject groups\n\n\n\nThu, Nov 26\nNO CLASS: Thanksgiving\n\n\n\n\n\n\n\n\n14\nTue, Dec 1\nVariable Selection\n🖥️ var-select\n\n\n\n\n\n\n\n\n\nThu, Dec 3\nVariable Selection\n\n\n\n✍️ HW 6 (due 12/11)\n\n\nProject proposal due 12/4\n\n\n15\nTue, Dec 8\nLogistic Regression\n🖥️ logistic-reg\n\n\n\n\n\n\n\n\nThu, Dec 10\nLogistic Regression\n\n\n\n\nworksheet 5\n\n\n\n16\nMon, Dec 14\nProject Presentation (10:30 AM - 12:30 PM)\n\n\n\n\n\nProject report and materials due 12/14, 11:59 PM\n\n\n\n\nDr. Yu reserves the right to make changes to the schedule.",
+    "text": "This schedule will be updated as the semester progresses, with all changes documented here.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nWeek\nDate\nTopic\nSlides\nApp\nReading\nHomework\nWorksheet\nProject\n\n\n\n1\nTue, Sep 1\nGreetings + Overview of Regression\n🖥️ syllabus 🖥️ overview\n\n\n\nSyllabusGenAI Video\n\n\n\n\n\n\n\nThu, Sep 3\nProbability and Statistics Review\n🖥️ prob-stat\n\n👉 distributions  👉 mean  👉 sd  👉 CLT\n\n\nIS Ch 9-13 IS Ch 14, 16 IS Appendix\n\n✍️ HW 1 (due 9/11)\n\n\n\n\n\n2\nTue, Sep 8\nSimple Linear Regression (SLR)\n🖥️ slr\n\n\nIS Ch 27\n\n\n\n\n\n\nThu, Sep 10\nSimple Linear Regression\n\n\n\n\n\n\n\n\n3\nTue, Sep 15\nSimple Linear Regression\n\n👉 regression CI\n\n\n\n\n\n\n\n\nThu, Sep 17\nSimple Linear Regression\n\n\n\n✍️ HW 2 (due 9/25)\n\n\nworksheet 1 ws1-sol\n\n\n\n\n4\nTue, Sep 22\nMultiple Linear Regression (MLR)\n🖥️ mlr\n\n\n\n\n\n\n\n\n\nThu, Sep 24\nMultiple Linear Regression\n\n\n\n\n\n\n\n\n5\nTue, Sep 29\nMultiple Linear Regression\n\n\n\n\n\n\n\n\n\nThu, Oct 1\nMultiple Linear Regression\n\n\n\n✍️ HW 3 (due 10/9)\n\n\nworksheet 2 ws2-sol\n\n\n\n\n6\nTue, Oct 6\nMatrix Algebra Review\n🖥️ mat\n\n👉3Blue1Blown: matrices\n\n\n\n\n\n\n\n\nThu, Oct 8\nMLR in Matrix Form (MSSC only)\n🖥️ mlr-mat\n\n\n\n\n\n\n\n\n7\nTue, Oct 13\nDiagnostics: Residuals and Unusual Data\n🖥️ diag-unusual\n\n\n\n\n\n\n\n\n\nThu, Oct 15\nDiagnostics: Symmetry and Normality\n🖥️ diag-normality\n\n\n\n\n\n\n\n\n8\nTue, Oct 20\nDiagnostics: Constant Variance\n🖥️ diag-const-var\n\n\n\n\n\n\n\n\n\nThu, Oct 22\nNO CLASS: Midterm break\n\n\n\n✍️ HW 4 (due 10/30)\n\n\n\n\n\n9\nTue, Oct 27\nDiagnostics: Linearity\n🖥️ diag-linearity\n\n\n\n\n\nworksheet 3 ws3-sol\n\n\n\n\n\nThu, Oct 29\nDiagnostics: Lack of Fit\n\n\n\n\n\n\n\n\n10\nTue, Nov 3\nBootstrapping and Simulation-based Inference\n🖥️ bootstrap\n\n\n\n\n\n\n\n\n\nThu, Nov 5\nPolynomial Regression\n🖥️ poly-reg\n\n\n\n\n\n\n\n\n11\nTue, Nov 10\n\nIn-Class Exam ✅\n\n\n\n\n\n\n\n\n\nThu, Nov 12\nNonparametric Regression\n🖥️ nonpara-reg\n\n\n\n✍️ HW 5 (due 11/20)\n\n\n📂Guidelines\n\n\n\n12\nTue, Nov 17\nCategorical Variables\n🖥️ cat-var\n\n\n\n\n\n\n\n\n\nThu, Nov 19\nCategorical Variables\n\n\n\n\n\nProject team up due 11/20\n\n\n13\nTue, Nov 24\nCollinearity\n🖥️ collinearity\n\n\n\n\nworksheet 4\nProject groups\n\n\n\nThu, Nov 26\nNO CLASS: Thanksgiving\n\n\n\n\n\n\n\n\n14\nTue, Dec 1\nVariable Selection\n🖥️ var-select\n\n\n\n\n\n\n\n\n\nThu, Dec 3\nVariable Selection\n\n\n\n✍️ HW 6 (due 12/11)\n\n\nProject proposal due 12/4\n\n\n15\nTue, Dec 8\nLogistic Regression\n🖥️ logistic-reg\n\n\n\n\n\n\n\n\n\nThu, Dec 10\nLogistic Regression\n\n\n\n\nworksheet 5\n\n\n\n16\nMon, Dec 14\nProject Presentation (10:30 AM - 12:30 PM)\n\n\n\n\n\nProject report and materials due 12/14, 11:59 PM\n\n\n\n\nDr. Yu reserves the right to make changes to the schedule.",
     "crumbs": [
       "Course Information",
       "Schedule"
@@ -7748,5 +7748,572 @@
     "title": "Worksheet-02 — Solutions",
     "section": "Two students, one model",
     "text": "Two students, one model\nConsider two students:\n\n\n\nStudent\nStudy Hours\nPrior GPA\n\n\n\n\nA\n6\n3.5\n\n\nB\n8\nmissing\n\n\n\nPredict their exam score. Who has a higher predicted score? What if later we learn that Student B’s prior GPA is 2.5?\n\n\n\n\n\n\nTipSolution\n\n\n\nStep 1: Predict Student A using Model 2.\n\\[\n\\begin{aligned}\n\\widehat Y_A\n&=42.7+2.90(6)+7.60(3.5)\\\\\n&=42.7+17.4+26.6\\\\\n&=\\boxed{86.7}.\n\\end{aligned}\n\\]\nStep 2: Evaluate Student B while GPA is missing.\nWe cannot calculate a numerical Model 2 prediction for Student B without a GPA value or a defensible procedure for handling that missing predictor. Therefore, we cannot determine which student has the higher Model 2 prediction yet. We should not silently set the missing GPA to zero.\nStep 3: Predict Student B when GPA = 2.5.\n\\[\n\\begin{aligned}\n\\widehat Y_B\n&=42.7+2.90(8)+7.60(2.5)\\\\\n&=42.7+23.2+19.0\\\\\n&=\\boxed{84.9}.\n\\end{aligned}\n\\]\nConsequently, Student A has the higher predicted score by\n\\[\n86.7-84.9=\\boxed{1.8\\text{ points}}.\n\\]\nWe can verify the comparison directly:\n\\[\n\\widehat Y_B-\\widehat Y_A\n=2.90(8-6)+7.60(2.5-3.5)\n=5.8-7.6=-1.8.\n\\]\nAlthough B studies two more hours, B’s GPA is one point lower. In this model, those two differences produce a slightly lower predicted score for B.\nImportant: Model 1 could produce predictions using study hours alone, but these are predictions from a different model. They do not resolve the missing-GPA issue when the question asks for Model 2 predictions.\nOptional comparison before B’s GPA is known: If B’s GPA is denoted by \\(g\\), then\n\\[\n\\widehat Y_B-\\widehat Y_A\n=2.90(8-6)+7.60(g-3.5)\n=7.60g-20.8.\n\\]\nThus B would have a higher Model 2 prediction than A only if\n\\[\ng&gt;\\frac{20.8}{7.60}\\approx 2.737.\n\\]\nWithout B’s GPA, the direction of the comparison remains unknown."
+  },
+  {
+    "objectID": "slides/16-logistic-reg-slides.html#regression-vs.-classification",
+    "href": "slides/16-logistic-reg-slides.html#regression-vs.-classification",
+    "title": "Logistic Regression",
+    "section": "Regression vs. Classification",
+    "text": "Regression vs. Classification\n\nLinear regression assumes that the response \\(Y\\) is quantitative.\nIn many situations, \\(Y\\) is categorical.\n\n\n\nNormal vs. COVID vs. Smoking\n\n\n\n\n\n\n\n\n\nfake news vs. true news\n\n\n\n\n\n\n\n\n\n\nThe task of predicting categorical response is known as classification."
+  },
+  {
+    "objectID": "slides/16-logistic-reg-slides.html#regression-vs.-classification-1",
+    "href": "slides/16-logistic-reg-slides.html#regression-vs.-classification-1",
+    "title": "Logistic Regression",
+    "section": "Regression vs. Classification",
+    "text": "Regression vs. Classification\n\n\n\n\n\n\n\n\nRegression\nClassification\n\n\n\nResponse \\(Y\\)\n\nNumerical\nCategorical\n\n\nResearch question\nHow much?\nWhich category?\n\n\nHousing prediction\nHouse price\nSold or Not Sold\n\n\nStudent performance\nExam score\nPass or Fail\n\n\nMedical prediction\nBlood glucose level\nDisease or No Disease\n\n\nCommon method\nLinear regression\nLogistic regression"
+  },
+  {
+    "objectID": "slides/16-logistic-reg-slides.html#regression-function-fx-vs.-classifier-cx",
+    "href": "slides/16-logistic-reg-slides.html#regression-function-fx-vs.-classifier-cx",
+    "title": "Logistic Regression",
+    "section": "Regression Function \\(f(x)\\) vs. Classifier \\(C(x)\\)\n",
+    "text": "Regression Function \\(f(x)\\) vs. Classifier \\(C(x)\\)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nSource: https://daviddalpiaz.github.io/r4sl/classification-overview.html"
+  },
+  {
+    "objectID": "slides/16-logistic-reg-slides.html#classifiers",
+    "href": "slides/16-logistic-reg-slides.html#classifiers",
+    "title": "Logistic Regression",
+    "section": "Classifiers",
+    "text": "Classifiers\n\nRather than predicting a category directly, we often first model the probability of belonging to that category.\nA soft classifier estimates the probability of belonging to each category of \\(Y\\).\nA hard classifier assigns an observation to a category.\n\n\n\n\n\nRegression-based classifiers\n\nlogistic\nprobit\ncomplementary log-log\n\n\nOther classifier methods (MSSC 6250)\n\nK-nearest neighbors\nClassification tree, random forests, boosting\nsupport vector machines\nconvolutional neural networks, etc.\n\n\n\n\n\\[Y=\n\\begin{cases}\n1 & \\text{Pass}\\\\\n0 & \\text{Fail}\n\\end{cases}\\]\n\n\nStudy hours\nSoft prediction\nHard prediction\n\n\n\n2\n0.10\nFail\n\n\n4\n0.35\nFail\n\n\n6\n0.60\nPass\n\n\n8\n0.85\nPass\n\n\n10\n0.95\nPass"
+  },
+  {
+    "objectID": "slides/16-logistic-reg-slides.html#classification-example",
+    "href": "slides/16-logistic-reg-slides.html#classification-example",
+    "title": "Logistic Regression",
+    "section": "Classification Example",
+    "text": "Classification Example\n\nPredict whether people will default on their credit card payment \\((Y)\\) yes or no, based on monthly credit card balance \\((X)\\).\nWe use the (training) sample data \\(\\{(x_1, y_1), \\dots, (x_n, y_n)\\}\\) to build a classifier."
+  },
+  {
+    "objectID": "slides/16-logistic-reg-slides.html#why-not-linear-regression",
+    "href": "slides/16-logistic-reg-slides.html#why-not-linear-regression",
+    "title": "Logistic Regression",
+    "section": "Why Not Linear Regression?",
+    "text": "Why Not Linear Regression?\n\\[Y =\\begin{cases}\n    0  & \\quad \\text{if not default}\\\\\n    1  & \\quad \\text{if default}\n     \\end{cases}\\]\n\n\n\\(Y = \\beta_0 + \\beta_1X + \\epsilon\\), \\(\\, X =\\) credit card balance\n\n\nWhat problems arise when we apply ordinary linear regression to a binary response?\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\\(Y\\) is categorical but coded as dummy variable or indicator variable\nFit linear regression and treat it as a numerical variable.\nThe categorical response is coded as an indicator variable.\nTreat the binary response as numerical and fit a linear regression model.\nWhat does the conditional mean represent?\nAre the usual linear regression assumptions appropriate?"
+  },
+  {
+    "objectID": "slides/16-logistic-reg-slides.html#why-not-linear-regression-1",
+    "href": "slides/16-logistic-reg-slides.html#why-not-linear-regression-1",
+    "title": "Logistic Regression",
+    "section": "Why Not Linear Regression?",
+    "text": "Why Not Linear Regression?\n\n\n\nSome estimates are outside \\([0, 1]\\).\n\n\n\n\n\n\n\n\n\n\n\n\nCredit card balance\nPredicted probability\nValid?\n\n\n\n$200\n-0.10\nNo\n\n\n$1,000\n0.30\nYes\n\n\n$1,600\n0.60\nYes\n\n\n$2,800\n1.20\nNo\n\n\n\n\n\nThe dummy variable approach \\((Y = 0, 1)\\) cannot be easily extended to \\(Y\\) with more than two categories."
+  },
+  {
+    "objectID": "slides/16-logistic-reg-slides.html#why-not-linear-regression-2",
+    "href": "slides/16-logistic-reg-slides.html#why-not-linear-regression-2",
+    "title": "Logistic Regression",
+    "section": "Why Not Linear Regression?",
+    "text": "Why Not Linear Regression?"
+  },
+  {
+    "objectID": "slides/16-logistic-reg-slides.html#why-not-linear-regression-3",
+    "href": "slides/16-logistic-reg-slides.html#why-not-linear-regression-3",
+    "title": "Logistic Regression",
+    "section": "Why Not Linear Regression?",
+    "text": "Why Not Linear Regression?\n\nFirst predict the probability of each category of \\(Y\\).\nPredict probability of default using a S-shaped curve.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\\[\n\\begin{aligned}\n\\text{Linear:}\\quad\n&E(Y\\mid X=x)=\\beta_0+\\beta_1x\\\\[8pt]\n\\text{Logistic:}\\quad\n&E(Y\\mid X=x)= Logistic(x)\n\\end{aligned}\n\\]\n\n\nOften, we first predict the probability of each of the categories of \\(Y\\), as a basis for making the classification. - The predicted probability should be like a S-shaped curve that first is in [0, 1] interval. - Second, the predicted probability of being defualted is increasing in the credit card balance."
+  },
+  {
+    "objectID": "slides/16-logistic-reg-slides.html#framing-the-problem-binary-responses",
+    "href": "slides/16-logistic-reg-slides.html#framing-the-problem-binary-responses",
+    "title": "Logistic Regression",
+    "section": "Framing the Problem: Binary Responses",
+    "text": "Framing the Problem: Binary Responses\n\nTreat each outcome (default, \\(Y_i = 1\\), and no default, \\(Y_i = 0\\)) as a success or failure arising from a Bernoulli trial.\n\n\nWhat is a Bernoulli trial?\n\n\n\n\nA Bernoulli trial is a random experiment with:\n\n\nExactly two possible outcomes: success and failure.\nA probability of success \\(\\pi\\).\n\n\nThe Bernoulli distribution is a special case of the binomial distribution with \\(m = 1\\): \\(\\text{Bernoulli}(\\pi) = \\text{Binomial}(m=1,\\pi).\\)\nA binomial experiment consists of independent Bernoulli trials with the same \\(\\pi\\).\n\n\n\n\nIn the credit card example,\n\nDo we have exactly two outcomes?\nIs it reasonable to assume the same probability of default for all individuals? \\(P(Y_1 = 1) = P(Y_2 = 1) = \\cdots = P(Y_n = 1) = \\pi?\\)\n\n\n\nThe idea is that we can treat \\(Y\\) as a categorical variable and each of its outcome is success or failure arising from separate Bernoulli trials\nAnd what is a Bernoulli trial? We talked about this when we talked about Binomial distribution, right?\nA Bernoulli trial is a random experiment with exactly two possible outcomes, “success” and “failure”, in which the probability of success is the same every time the experiment is conducted"
+  },
+  {
+    "objectID": "slides/16-logistic-reg-slides.html#binary-responses-with-nonconstant-probability",
+    "href": "slides/16-logistic-reg-slides.html#binary-responses-with-nonconstant-probability",
+    "title": "Logistic Regression",
+    "section": "Binary Responses with Nonconstant Probability",
+    "text": "Binary Responses with Nonconstant Probability\n\n\n\nTwo possible outcomes: default (\\(Y_i = 1\\)) and no default (\\(Y_i = 0\\)).\nThe probability of success \\(\\pi\\) depends on the value of predictor \\(X\\).\nWith a different value of \\(x_i\\), each Bernoulli trial outcome \\(y_i\\) has a different probability of success \\(\\pi_i = \\pi(x_i)\\): \\[Y_i \\mid X_i=x_i \\stackrel{\\text{indep}}{\\sim}\n\\text{Bernoulli}(\\pi_i)\\]\n\n\n\n\n\n\n\n\n\n\n\n\nHere, Each Bernoulli trial, with different value of \\(x_i\\), the trial outcome \\(y_i\\) can have a separate probability of success $ y_i x_i; p_i ∼ Bern(p_i) $.\nActually this probability \\(\\pi_i\\) is affected by the predictor \\(x_i\\). A different value of \\(x\\) will give you a different value of \\(\\pi\\).\nLike linear regression, different value of \\(x\\) give us different mean of \\(Y\\)\n\n\n\n\n\\(X =\\) balance. \\(x_1 = 2000\\) has a larger \\(\\pi_1 = \\pi(2000)\\) than \\(\\pi_2 = \\pi(500)\\) with \\(x_2 = 500\\) because individuals with higher credit card balances tend to have a higher probability of default."
+  },
+  {
+    "objectID": "slides/16-logistic-reg-slides.html#logistic-regression-1",
+    "href": "slides/16-logistic-reg-slides.html#logistic-regression-1",
+    "title": "Logistic Regression",
+    "section": "Logistic Regression",
+    "text": "Logistic Regression\n\n\nLogistic regression models a binary response \\((Y)\\) using predictors \\(X_1, \\dots, X_k\\).\n\n\n\\(k = 1\\): simple logistic regression\n\n\\(k &gt; 1\\): multiple logistic regression\n\n\n\n\nLogistic regression models a binary categorical outcome \\((Y)\\) using numerical and categorical predictors \\(X_1, \\dots, X_k\\).\n\n\nInstead of predicting \\(y_i\\) directly, we use the predictors to model its probability of success, \\(\\pi_i\\).\n\n\nBut how?\n\n\nBut remember, we are not predicting \\(Y\\) directly. Instead, our goal is to use predictors \\(X_1, \\dots, X_k\\) to estimate the probability of success \\(\\pi\\) of the Bernoulli variable \\(Y\\). And if \\(\\pi &gt; threshold\\), say 0.5, \\(\\hat{Y} = 1\\), if \\(\\pi &lt; threshold\\), \\(\\hat{Y} = 0\\).\n\n\n\n\n\n\n\n\n\nTransform \\(\\pi \\in (0, 1)\\) into an unrestricted quantity \\(\\eta \\in (-\\infty, \\infty)\\), and model it as a linear function of the predictors: \\[\\eta_i = \\beta_0 + \\beta_1x_i\\] \n\n\n\nAnd the idea is that we transform \\(p \\in (0, 1)\\) into another variable \\(\\eta \\in (-\\infty, \\infty)\\). So that we can reasonably fit a linear regression on \\(\\eta\\). \n\n\n\n\n\n\nLogit function: For \\(0 &lt; \\pi &lt; 1\\)\n\\[\\eta = \\text{logit}(\\pi)\n= \\ln\\left(\\frac{\\pi}{1-\\pi}\\right).\\]\n\n\nWe transform the conditional mean of the response, rather than the observed response itself, and model it as a linear function of the predictors.\n\nAnd the function that transforms \\(p\\) into \\(\\eta\\) is the so called logit function defined as\n\n\\(\\eta = logit(p) = \\ln\\left(\\frac{p}{1-p}\\right)\\) \n\nYou see when \\(p\\) is approaching 0, p/1-p is also approaching 0, and so log of it is approaching -\\(\\infty\\).\nWhen p is close to 1, p/1-p is close to \\(\\infty\\), so is log because log is an increasing function."
+  },
+  {
+    "objectID": "slides/16-logistic-reg-slides.html#logit-function",
+    "href": "slides/16-logistic-reg-slides.html#logit-function",
+    "title": "Logistic Regression",
+    "section": "Logit Function",
+    "text": "Logit Function\n\\[\\eta = \\text{logit}(\\pi) = \\ln\\left(\\frac{\\pi}{1-\\pi}\\right)\\]\n\n\nThe logit function transforms a probability in \\((0,1)\\) into a real number in \\((-\\infty,\\infty)\\).\nIt is a strictly increasing, one-to-one function.\nA probability of 0.5 corresponds to a logit of zero.\nProbabilities below 0.5 correspond to negative logits, while probabilities above 0.5 correspond to positive logits.\nBecause the transformation is invertible, estimates and confidence intervals on the logit scale can be transformed back to the probability scale."
+  },
+  {
+    "objectID": "slides/16-logistic-reg-slides.html#logistic-function",
+    "href": "slides/16-logistic-reg-slides.html#logistic-function",
+    "title": "Logistic Regression",
+    "section": "Logistic Function",
+    "text": "Logistic Function\n\nThe logit function \\(\\eta = \\text{logit}(\\pi) = \\ln\\left(\\frac{\\pi}{1-\\pi}\\right)\\) maps a probability \\(\\pi \\in (0,1)\\) to a real number \\(\\eta \\in (-\\infty,\\infty)\\).\n\nLogistic function (inverse logit function):\n\\[\\pi = \\text{logistic}(\\eta) = \\frac{\\exp(\\eta)}{1+\\exp(\\eta)} = \\frac{1}{1+\\exp(-\\eta)}\\]\n\nThe logistic function maps a real number \\(\\eta \\in (-\\infty,\\infty)\\) to a probability \\(\\pi \\in (0,1)\\).\n\n\n\nOnce the linear predictor \\(\\eta_i\\) is estimated, we use the logistic function to obtain the estimated probability of success: \\[\\hat{\\pi}_i = \\frac{1}{1+\\exp(-\\hat{\\eta}_i)}.\\]\n\n\n\nThe logit and logistic functions are inverses of each other.\nThe logit function transforms a probability into an unrestricted real number.\nThe logistic function transforms a real number back into a probability.\nRegardless of the value of the linear predictor, the resulting probability is always between 0 and 1.\nWe model the log-odds as a linear function of the predictors, rather than modeling the probability directly as a linear function."
+  },
+  {
+    "objectID": "slides/16-logistic-reg-slides.html#logistic-function-pi-textlogisticeta-fracexpeta1expeta",
+    "href": "slides/16-logistic-reg-slides.html#logistic-function-pi-textlogisticeta-fracexpeta1expeta",
+    "title": "Logistic Regression",
+    "section": "Logistic Function \\(\\pi = \\text{logistic}(\\eta) = \\frac{\\exp(\\eta)}{1+\\exp(\\eta)}\\)\n",
+    "text": "Logistic Function \\(\\pi = \\text{logistic}(\\eta) = \\frac{\\exp(\\eta)}{1+\\exp(\\eta)}\\)\n\n\n\nThe logistic function is a strictly increasing, S-shaped function.\nIt maps any real-valued linear predictor \\(\\eta\\) to a probability between 0 and 1.\nWhen \\(\\eta = 0\\), the probability is 0.5.\nAs \\(\\eta\\) approaches negative infinity, the probability approaches 0.\nAs \\(\\eta\\) approaches positive infinity, the probability approaches 1.\nGiven the values of the predictors, we first calculate the linear predictor \\(\\eta\\) and then apply the logistic function to obtain the probability that \\(Y = 1\\)."
+  },
+  {
+    "objectID": "slides/16-logistic-reg-slides.html#simple-logistic-regression-model",
+    "href": "slides/16-logistic-reg-slides.html#simple-logistic-regression-model",
+    "title": "Logistic Regression",
+    "section": "Simple Logistic Regression Model",
+    "text": "Simple Logistic Regression Model\nFor \\(i = 1, \\dots, n\\) and with one predictor \\(X\\):\n\\[Y_i \\mid X_i = x_i \\stackrel{\\text{indep}}{\\sim} \\text{Bernoulli}(\\pi_i), \\quad \\pi_i = \\pi(x_i)\\]\n\\[\\text{logit}(\\pi_i) = \\ln\\left(\\frac{\\pi_i}{1-\\pi_i}\\right) = \\eta_i = \\beta_0+\\beta_1x_i\\]\n\nThe Bernoulli distribution describes how the binary response is generated.\nThe linear predictor is \\(\\eta_i = \\beta_0+\\beta_1x_i\\).\nThe logit function is a link function that links the conditional mean of the response to the linear predictor.\nHere, the conditional mean is \\(E(Y_i \\mid X_i=x_i)=\\pi_i\\).\n\nOnce we obtain the estimates \\(\\hat{\\beta}_0\\) and \\(\\hat{\\beta}_1\\), the estimated probability of success is\n\\[\\hat{\\pi}_i = \\frac{\\exp(\\hat{\\beta}_0+\\hat{\\beta}_1x_i)}\n{1+\\exp(\\hat{\\beta}_0+\\hat{\\beta}_1x_i)} = \\frac{1}{1+\\exp(-\\hat{\\beta}_0-\\hat{\\beta}_1x_i)}.\\]\n\nIn general, let \\(\\mu_i=E(Y_i\\mid X_i=x_i)\\).\nA link function \\(g(\\cdot)\\) relates the conditional mean to the linear predictor: \\[g(\\mu_i)=\\eta_i=\\beta_0+\\beta_1x_i.\\]\nThe conditional mean can be obtained using the inverse link function: \\[\\mu_i=g^{-1}(\\eta_i) =g^{-1}(\\beta_0+\\beta_1x_i).\\]\nIn logistic regression, \\(\\mu_i=\\pi_i\\), \\(g(\\cdot)=\\text{logit}(\\cdot)\\), and \\(g^{-1}(\\cdot)=\\text{logistic}(\\cdot)\\).\nWe obtain the estimated probability by replacing the unknown regression coefficients with their estimates."
+  },
+  {
+    "objectID": "slides/16-logistic-reg-slides.html#normal-linear-regression-v.s.-bernoulli-logistic-regression",
+    "href": "slides/16-logistic-reg-slides.html#normal-linear-regression-v.s.-bernoulli-logistic-regression",
+    "title": "Logistic Regression",
+    "section": "Normal Linear Regression v.s. Bernoulli Logistic Regression",
+    "text": "Normal Linear Regression v.s. Bernoulli Logistic Regression\n\n\n\n\n\n\n\nComponent\nNormal Linear Regression\nBernoulli Logistic Regression\n\n\n\nRandom component\nNormal\nBernoulli\n\n\nConditional mean\n\\(\\mu_i\\)\n\\(\\pi_i\\)\n\n\nConditional variance\n\\(\\sigma^2\\)\n\\(\\pi_i(1-\\pi_i)\\)\n\n\nSystematic component\n\\(\\eta_i=\\beta_0+\\beta_1x_i\\)\n\\(\\eta_i=\\beta_0+\\beta_1x_i\\)\n\n\nLink function\nIdentity\nLogit\n\n\nMean response function\n\\(\\mu_i=\\eta_i\\)\n\\(\\pi_i=\\operatorname{logistic}(\\eta_i)\\)"
+  },
+  {
+    "objectID": "slides/16-logistic-reg-slides.html#credit-card-default-example",
+    "href": "slides/16-logistic-reg-slides.html#credit-card-default-example",
+    "title": "Logistic Regression",
+    "section": "Credit Card Default Example",
+    "text": "Credit Card Default Example\n\n\n\n\nlibrary(ISLR2)\nhead(Default, 10)\n\n   default student balance income\n1       No      No     730  44362\n2       No     Yes     817  12106\n3       No      No    1074  31767\n4       No      No     529  35704\n5       No      No     786  38463\n6       No     Yes     920   7492\n7       No      No     826  24905\n8       No     Yes     809  17600\n9       No      No    1161  37469\n10      No      No       0  29275\n\nstr(Default)\n\n'data.frame':   10000 obs. of  4 variables:\n $ default: Factor w/ 2 levels \"No\",\"Yes\": 1 1 1 1 1 1 1 1 1 1 ...\n $ student: Factor w/ 2 levels \"No\",\"Yes\": 1 2 1 1 1 2 1 2 1 1 ...\n $ balance: num  730 817 1074 529 786 ...\n $ income : num  44362 12106 31767 35704 38463 ...\n\n\n\n\ntable(Default$default)\n\n\n  No  Yes \n9667  333 \n\ntable(Default$student)\n\n\n  No  Yes \n7056 2944 \n\nsummary(Default$balance)\n\n   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. \n      0     482     824     835    1166    2654 \n\nsummary(Default$income)\n\n   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. \n    772   21340   34553   33517   43808   73554"
+  },
+  {
+    "objectID": "slides/16-logistic-reg-slides.html#simple-logistic-regression",
+    "href": "slides/16-logistic-reg-slides.html#simple-logistic-regression",
+    "title": "Logistic Regression",
+    "section": "Simple Logistic Regression",
+    "text": "Simple Logistic Regression\n\nlibrary(tidyverse)\nDefault |&gt;  \n    group_by(default) |&gt;\n    summarise(avg_balance = mean(balance))\n\n# A tibble: 2 × 2\n  default avg_balance\n  &lt;fct&gt;         &lt;dbl&gt;\n1 No             804.\n2 Yes           1748.\n\n\n\n\nlogit_fit &lt;- glm(default ~ balance, data = Default, family = binomial)\nsumm_logit_fit &lt;- summary(logit_fit)\nsumm_logit_fit$coefficients\n\n            Estimate Std. Error z value  Pr(&gt;|z|)\n(Intercept) -10.6513    0.36116   -29.5 3.62e-191\nbalance       0.0055    0.00022    25.0 1.98e-137\n\n\n\n\\(\\hat{\\eta} = \\text{logit}(\\hat{\\pi}) = \\ln \\left( \\frac{\\hat{\\pi}}{1 - \\hat{\\pi}}\\right) = -10.651 + 0.0055 \\times \\text{balance}\\)"
+  },
+  {
+    "objectID": "slides/16-logistic-reg-slides.html#eta-vs.-x",
+    "href": "slides/16-logistic-reg-slides.html#eta-vs.-x",
+    "title": "Logistic Regression",
+    "section": "\n\\(\\eta\\) vs. \\(x\\)\n",
+    "text": "\\(\\eta\\) vs. \\(x\\)\n\n\n\\(\\hat{\\eta} = \\text{logit}(\\hat{\\pi}) = \\ln \\left( \\frac{\\hat{\\pi}}{1 - \\hat{\\pi}}\\right) = -10.651 + 0.0055 \\times \\text{balance}\\)"
+  },
+  {
+    "objectID": "slides/16-logistic-reg-slides.html#interpretation-of-coefficients",
+    "href": "slides/16-logistic-reg-slides.html#interpretation-of-coefficients",
+    "title": "Logistic Regression",
+    "section": "Interpretation of Coefficients",
+    "text": "Interpretation of Coefficients\nThe ratio \\(\\frac{\\pi}{1-\\pi} \\in (0,\\infty)\\) is called the odds of an event.\n\nExample: If 1 in 5 people defaults, the odds of default is \\(1/4\\), since \\(\\pi=0.2\\) implies \\(\\text{Odds}=\\frac{0.2}{1-0.2}=\\frac{1}{4}.\\)\n\n\n\\[\\ln\\left(\\frac{\\pi(x)}{1-\\pi(x)}\\right) = \\beta_0+\\beta_1x\\]\n\nA one-unit increase in \\(x\\):\n\nChanges the log-odds by \\(\\beta_1\\).\nMultiplies the odds by \\(e^{\\beta_1}\\).\n\n\nThe quantity \\(e^{\\beta_1}\\) is called the odds ratio (OR).\n\n\n\n\\(\\beta_1\\) represents the change in log-odds, not the change in probability.\n\\(e^{\\beta_1}\\) is a multiplier of the odds, not the probability.\n\n\n\nThe intercept \\(\\beta_0\\) is the log-odds of success when \\(x=0\\).\nIf \\(\\beta_1&gt;0\\), the odds and probability increase as \\(x\\) increases.\nIf \\(\\beta_1&lt;0\\), the odds and probability decrease as \\(x\\) increases.\nIf \\(\\beta_1=0\\), neither the odds nor the probability changes with \\(x\\).\nThe change in probability associated with a one-unit increase in \\(x\\) generally depends on the starting value of \\(x\\)."
+  },
+  {
+    "objectID": "slides/16-logistic-reg-slides.html#interpretation-of-coefficients-1",
+    "href": "slides/16-logistic-reg-slides.html#interpretation-of-coefficients-1",
+    "title": "Logistic Regression",
+    "section": "Interpretation of Coefficients",
+    "text": "Interpretation of Coefficients\n\n\n            Estimate Std. Error z value  Pr(&gt;|z|)\n(Intercept) -10.6513    0.36116   -29.5 3.62e-191\nbalance       0.0055    0.00022    25.0 1.98e-137\n\n\n\n\\(\\hat{\\eta} = \\text{logit}(\\hat{\\pi}) = \\ln\\left(\\frac{\\hat{\\pi}}{1-\\hat{\\pi}}\\right) = -10.651 + 0.0055 \\times \\text{balance}\\)\n\n\n\n\\(\\hat{\\eta}(x) = \\hat{\\beta}_0 + \\hat{\\beta}_1x\\)\n\\(\\hat{\\eta}(x+1) = \\hat{\\beta}_0 + \\hat{\\beta}_1(x+1)\\)\n\\(\\hat{\\eta}(x+1) - \\hat{\\eta}(x) = \\hat{\\beta}_1 = \\ln(\\widehat{\\text{odds}}_{x+1}) - \\ln(\\widehat{\\text{odds}}_x)\\)\nA one-dollar increase in balance is associated with an increase of 0.0055 in the estimated log-odds of default.\n\n\n\n\nThe estimated odds ratio is \\(\\widehat{OR} = \\frac{\\widehat{\\text{odds}}_{x+1}} {\\widehat{\\text{odds}}_x} = e^{\\hat{\\beta}_1} = e^{0.0055} \\approx 1.005515.\\)\nFor each additional dollar in credit card balance, the estimated odds of default increase by approximately 0.55%.\n\n\nFor a $100 increase in balance, the estimated odds ratio is \\(e^{100(0.0055)} \\approx 1.7333\\).\nThe estimated odds of default increase by approximately 73.33%.\nAn increase in odds does not imply the same percentage increase in probability.\nUse the full estimated coefficient for numerical calculations rather than its rounded value."
+  },
+  {
+    "objectID": "slides/16-logistic-reg-slides.html#probability-curve",
+    "href": "slides/16-logistic-reg-slides.html#probability-curve",
+    "title": "Logistic Regression",
+    "section": "Probability Curve",
+    "text": "Probability Curve\n\n\n\nThe relationship between \\(\\pi(x)\\) and \\(x\\) is not linear! \\[\\pi(x) = \\frac{\\exp(\\beta_0+\\beta_1 x)}{1+\\exp(\\beta_0+\\beta_1 x)}\\]\nThe amount that \\(\\pi(x)\\) changes for a one-unit increase in \\(x\\) depends on the current value of \\(x\\).\nIf \\(\\beta_1&gt;0\\), then \\(\\pi(x)\\) increases as \\(x\\) increases.\nIf \\(\\beta_1&lt;0\\), then \\(\\pi(x)\\) decreases as \\(x\\) increases."
+  },
+  {
+    "objectID": "slides/16-logistic-reg-slides.html#prdefault-when-balance-is-2000",
+    "href": "slides/16-logistic-reg-slides.html#prdefault-when-balance-is-2000",
+    "title": "Logistic Regression",
+    "section": "Pr(default) When Balance is 2000",
+    "text": "Pr(default) When Balance is 2000\n\\[\\log\\left(\\frac{\\hat{\\pi}}{1-\\hat{\\pi}}\\right) = -10.651+0.0055\\times 2000\\]   \n\\[ \\hat{\\pi} = \\frac{1}{1+\\exp(-(-10.651+0.0055 \\times 2000)} = 0.586\\]\n\n\npi_hat &lt;- predict(logit_fit, type = \"response\")\neta_hat &lt;- predict(logit_fit, type = \"link\")  ## default gives us b0 + b1*x\npredict(logit_fit, newdata = data.frame(balance = 2000), type = \"response\")\n\n    1 \n0.586"
+  },
+  {
+    "objectID": "slides/16-logistic-reg-slides.html#probability-curve-1",
+    "href": "slides/16-logistic-reg-slides.html#probability-curve-1",
+    "title": "Logistic Regression",
+    "section": "Probability Curve",
+    "text": "Probability Curve\n\nWhat is the probability of default when the balance is 500? What about balance 2500?\n\n\n\n\n\n\n\n\n\n\n\n\n\n500 balance: Pr(default) = 0\n2000 balance, Pr(default) = 0.59\n2500 balance, Pr(default) = 0.96"
+  },
+  {
+    "objectID": "slides/16-logistic-reg-slides.html#multiple-logistic-regression-model",
+    "href": "slides/16-logistic-reg-slides.html#multiple-logistic-regression-model",
+    "title": "Logistic Regression",
+    "section": "Multiple Logistic Regression Model",
+    "text": "Multiple Logistic Regression Model\nFor \\(i = 1, \\dots, n\\) and with \\(k\\) predictors:\n\n\\[Y_i \\mid {\\bf x}_i \\stackrel{\\text{indep}}{\\sim} \\text{Bernoulli}(\\pi_i), \\quad \\pi_i = \\pi({\\bf x}_i)\\]\n\\[\\text{logit}(\\pi_i) = \\ln\\left(\\frac{\\pi_i}{1-\\pi_i}\\right) = \\eta_i = \\beta_0+\\beta_1x_{i1}+\\cdots+\\beta_kx_{ik} = {\\bf x}_i'\\boldsymbol \\beta\\]\n\nwhere \\({\\bf x}_i'=(1,x_{i1},\\dots,x_{ik})\\) and \\(\\boldsymbol \\beta'=(\\beta_0,\\beta_1,\\dots,\\beta_k)\\).\n\nThe logit function is a link function that links the conditional mean of \\(Y_i\\) to the linear predictor.\n\n\nConditional mean:\n\n\\[E(Y_i \\mid {\\bf x}_i) = \\pi_i = \\frac{\\exp(\\eta_i)}{1+\\exp(\\eta_i)} = \\frac{\\exp({\\bf x}_i'\\boldsymbol \\beta)} {1+\\exp({\\bf x}_i'\\boldsymbol \\beta)}\\]\n\nEstimated probability:\n\n\\[\\hat{\\pi}_i = \\frac{\\exp({\\bf x}_i'\\hat{\\boldsymbol \\beta})} {1+\\exp({\\bf x}_i'\\hat{\\boldsymbol \\beta})}\\]\n\n\nThe Bernoulli distribution describes the conditional distribution of the binary response.\nThe linear predictor incorporates multiple predictors.\nThe logit function links the conditional mean to the linear predictor.\nThe logistic function transforms the linear predictor back to the probability scale.\nWe obtain the estimated probability by replacing the unknown regression coefficients with their estimates.\nIn general, let \\(\\mu_i=E(Y_i\\mid{\\bf x}_i)\\). A link function \\(g(\\cdot)\\) satisfies \\[g(\\mu_i)=\\eta_i={\\bf x}_i'\\boldsymbol \\beta.\\]\nThe conditional mean is obtained using the inverse link function \\[\\mu_i=g^{-1}(\\eta_i)=g^{-1}({\\bf x}_i'\\boldsymbol \\beta).\\]\nIn logistic regression, \\(\\mu_i=\\pi_i\\), \\(g(\\cdot)=\\text{logit}(\\cdot)\\), and \\(g^{-1}(\\cdot)=\\text{logistic}(\\cdot)\\)."
+  },
+  {
+    "objectID": "slides/16-logistic-reg-slides.html#multiple-logistic-regression-example",
+    "href": "slides/16-logistic-reg-slides.html#multiple-logistic-regression-example",
+    "title": "Logistic Regression",
+    "section": "Multiple Logistic Regression Example",
+    "text": "Multiple Logistic Regression Example\n\nmulti_logit_fit &lt;- glm(default ~ balance + I(income/1000), data = Default,\n    family = binomial)\nmulti_logit_fit$coef\n\n   (Intercept)        balance I(income/1000) \n     -11.54047        0.00565        0.02081 \n\n\n\n\n\nThe fitted model is \\(\\hat{\\eta} = \\text{logit}(\\hat{\\pi}) = -11.54 + 0.0056 \\times \\text{balance} + 0.021 \\times \\frac{\\text{income}}{1000}\\)\nAn individual with a credit card balance of $1,500 and an annual income of $40,000 has an estimated probability of default of \\[\\hat{\\pi} = \\frac{1}\n{1+\\exp[-(-11.54+0.0056(1500)+0.021(40))]}\n\\approx 0.091\\]\n\n\n\nWhy do we multiply the income coefficient by 40 rather than 40,000?\nDoes dividing income by 1,000 change the fitted probabilities?\n\n\n\npredict(multi_logit_fit, newdata = data.frame(balance = 1500, income = 40000),\n        type = \"response\")\n\n     1 \n0.0964 \n\n\n\nIncome is measured in thousands of dollars in the fitted model.\nIn the manual calculation, we use 40 instead of 40,000.\nWhen using predict(), we provide the original income value because R automatically applies the transformation specified in the model formula.\nThe manual calculation uses rounded coefficients, whereas R uses the full estimated coefficients."
+  },
+  {
+    "objectID": "slides/16-logistic-reg-slides.html#interaction-on-different-scales",
+    "href": "slides/16-logistic-reg-slides.html#interaction-on-different-scales",
+    "title": "Logistic Regression",
+    "section": "Interaction on Different Scales",
+    "text": "Interaction on Different Scales\n\n\nLog-odds scale: Parallel lines. The effect of balance on the log-odds of default does not depend on income.\nProbability scale: Nonparallel curves. The effect of balance on the probability of default depends on income.\nThe absence of an interaction term does not necessarily imply the absence of interaction on the probability scale. Interaction is scale-dependent."
+  },
+  {
+    "objectID": "slides/16-logistic-reg-slides.html#section-2",
+    "href": "slides/16-logistic-reg-slides.html#section-2",
+    "title": "Logistic Regression",
+    "section": "",
+    "text": "Property\nLinear regression without interaction\nLogistic regression without interaction\n\n\n\nParallel straight contours\nYes\nYes\n\n\nConstant partial slope on the linear predictor scale\nYes\nYes\n\n\nConstant partial slope on the response mean scale\nYes\nNo\n\n\nEffect of \\(X_1\\) on conditional mean depends on \\(X_2\\)?\nNo\nGenerally, yes\n\n\nEffect of \\(X_1\\) on log-odds depends on \\(X_2\\)?\nN/A\nNo"
+  },
+  {
+    "objectID": "slides/16-logistic-reg-slides.html#sensitivity-and-specificity",
+    "href": "slides/16-logistic-reg-slides.html#sensitivity-and-specificity",
+    "title": "Logistic Regression",
+    "section": "Sensitivity and Specificity",
+    "text": "Sensitivity and Specificity\n\n\nPredicted / Actual\nActual 0 (Negative)\nActual 1 (Positive)\n\n\n\nPredicted 0\nTrue Negative (TN)\nFalse Negative (FN)\n\n\nPredicted 1\nFalse Positive (FP)\nTrue Positive (TP)\n\n\n\n\n\n\nSensitivity (True Positive Rate) \\(P(\\hat{Y}=1 \\mid Y=1) \\approx \\frac{TP}{TP+FN}\\)\nProportion of actual positives that are correctly classified.\n\n\nSpecificity (True Negative Rate) \\(P(\\hat{Y}=0 \\mid Y=0) \\approx \\frac{TN}{TN+FP}\\)\nProportion of actual negatives that are correctly classified.\n\n\nAccuracy \\(P(\\hat{Y}=Y) \\approx \\frac{TP+TN}{TP+FN+FP+TN}\\)\nProportion of all observations that are correctly classified.\n\n\n\n\nA classifier achieves 97% accuracy but has a sensitivity of 0%. Is this a good classifier?\n\nHigh accuracy does not necessarily imply good classification performance, particularly when the classes are highly imbalanced.\n\nSensitivity measures how well a classifier identifies positive cases.\nSpecificity measures how well a classifier identifies negative cases.\nAccuracy measures the overall classification performance.\nSensitivity and specificity focus on different subsets of observations, while accuracy considers all observations.\nFor the credit card default example, a positive case represents a customer who defaults.\nThe ratios calculated from the confusion matrix are empirical estimates of the corresponding probabilities."
+  },
+  {
+    "objectID": "slides/16-logistic-reg-slides.html#confusion-matrix",
+    "href": "slides/16-logistic-reg-slides.html#confusion-matrix",
+    "title": "Logistic Regression",
+    "section": "Confusion Matrix",
+    "text": "Confusion Matrix\n\npred_prob &lt;- predict(logit_fit, type = \"response\")\ntable(pred_prob &gt; 0.5, Default$default)\n\n       \n          No  Yes\n  FALSE 9625  233\n  TRUE    42  100\n\n\n\n\n\n\n\n\n\n\n\n\n\n\ncaret package (Classification And REgression Training) provides tools for predictive modeling.\n\n\n## Classification And REgression Training\nlibrary(caret) \ncaret::confusionMatrix(data = a factor of predicted classes, \n                       reference = a factor of classes to be used as the true results)\n\n\n\nyardstick is a package of tidymodels for estimating how well models are working.\n\n\nyardstick::conf_mat(data = a data frame, \n                    truth = true class column that is a factor,\n                    estimate = predicted class column that is a factor)"
+  },
+  {
+    "objectID": "slides/16-logistic-reg-slides.html#receiver-operating-characteristic-roc-curve",
+    "href": "slides/16-logistic-reg-slides.html#receiver-operating-characteristic-roc-curve",
+    "title": "Logistic Regression",
+    "section": "Receiver Operating Characteristic (ROC) Curve",
+    "text": "Receiver Operating Characteristic (ROC) Curve\n\nA Receiver Operating Characteristic (ROC) curve plots True Positive Rate (Sensitivity) against False Positive Rate (1 - Specificity) across classification thresholds.\nEach classification threshold produces a pair of \\((\\text{FPR}, \\text{TPR})\\) values.\nA curve closer to the upper-left corner indicates better discrimination between the two classes.\n\n\n\n\nlibrary(ROCR)\n\n# Create a prediction object\npred &lt;- ROCR::prediction(\n  predictions = pred_prob,\n  labels = Default$default,\n  label.ordering = c(\"No\", \"Yes\")\n)\n\n# Calculate the ROC curve\nroc &lt;- ROCR::performance(\n  prediction.obj = pred,\n  measure = \"tpr\",\n  x.measure = \"fpr\"\n)\n\n\n\n\n\n\n\n\n\n\n\n\nEach classification threshold produces a confusion matrix.\nFrom the confusion matrix, we calculate TPR and FPR.\nAs the threshold decreases, both TPR and FPR are nondecreasing.\nThe upper-left corner represents perfect classification: sensitivity = 1 and specificity = 1.\nThe diagonal reference line represents random guessing.\nThe colors along the ROC curve represent different classification thresholds.\nAn ROC curve evaluates discrimination across thresholds, rather than classification performance at a single threshold.\nROC analysis was originally developed in the context of radar signal detection."
+  },
+  {
+    "objectID": "slides/16-logistic-reg-slides.html#area-under-curve-auc",
+    "href": "slides/16-logistic-reg-slides.html#area-under-curve-auc",
+    "title": "Logistic Regression",
+    "section": "Area Under Curve (AUC)",
+    "text": "Area Under Curve (AUC)\nFind the area under the curve:\n\n\n\n## object of class 'performance'\n\nauc &lt;- ROCR::performance(\n    prediction.obj = pred, \n    measure = \"auc\")\nauc@y.values\n\n[[1]]\n[1] 0.948"
+  },
+  {
+    "objectID": "slides/16-logistic-reg-slides.html#roc-curve-comparison",
+    "href": "slides/16-logistic-reg-slides.html#roc-curve-comparison",
+    "title": "Logistic Regression",
+    "section": "ROC Curve Comparison",
+    "text": "ROC Curve Comparison\n\nWhich model performs better?\n\n\nCompare the candidates using the test data."
+  },
+  {
+    "objectID": "slides/16-logistic-reg-slides.html#multiple-binary-outcomes",
+    "href": "slides/16-logistic-reg-slides.html#multiple-binary-outcomes",
+    "title": "Logistic Regression",
+    "section": "Multiple Binary Outcomes",
+    "text": "Multiple Binary Outcomes\n\nSo far, we have considered individual binary outcomes.\nOften, we have repeated observations or trials at the same combination of predictor values.\nPreviously, each observation was a single binary outcome \\(y_i = 0\\) or \\(1\\) at \\(X = x_i\\).\nNow, at \\(X = x_i\\), we have \\(m_i\\) trials, of which \\(y_i\\) are successes.\nLet \\(Y_{ij}\\) be a Bernoulli random variable taking the value 0 or 1 for the \\(j\\)-th trial at \\(x_i\\).\nAssume that the trials at \\(x_i\\) are independent and have the same probability of success \\(\\pi_i\\).\n\nThe total number of successes is\n\\[Y_i = Y_{i1}+Y_{i2}+\\cdots+Y_{im_i}\n= \\sum_{j=1}^{m_i}Y_{ij}.\\]"
+  },
+  {
+    "objectID": "slides/16-logistic-reg-slides.html#real-world-example-drug-dosage-and-recovery",
+    "href": "slides/16-logistic-reg-slides.html#real-world-example-drug-dosage-and-recovery",
+    "title": "Logistic Regression",
+    "section": "Real-World Example: Drug Dosage and Recovery",
+    "text": "Real-World Example: Drug Dosage and Recovery\n\nInvestigate how drug dosage affects the probability of recovery.\nAt each dosage level \\(x_i\\), observe \\(m_i\\) patients and record the number of patients who recover, \\(y_i\\).\n\n\\(i = 1, \\dots, 4\\), with \\(n = 4\\) dosage levels.\n\n\\(m_i\\) may vary across dosage levels.\n\n\\(y_i = \\sum_{j=1}^{m_i} y_{ij}\\), where \\(y_{ij}=1\\) if the \\(j\\)-th patient at dosage \\(x_i\\) recovers, and \\(0\\) otherwise.\n\n\n\n\n\nDosage (mg)\nPatients\nRecovered\nProportion\n\n\n\n\\(x_i\\)\n\\(m_i\\)\n\\(y_i\\)\n\\(y_i/m_i\\)\n\n\n10\n20\n3\n0.15\n\n\n20\n25\n7\n0.28\n\n\n30\n30\n15\n0.50\n\n\n40\n25\n18\n0.72\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nWhat is the response variable? What probability distribution can we use to model it?\n\n\nThese are illustrative data, not actual clinical trial data.\nEach individual patient’s outcome is binary: recovery or no recovery.\nAt each dosage level, we observe multiple patients.\nThe number of patients may differ across dosage levels.\nThe response \\(Y_i\\) is the total number of patients who recover at dosage level \\(x_i\\).\nThe observed proportion \\(y_i/m_i\\) provides an estimate of the probability of recovery at dosage \\(x_i\\).\nThe size of each point represents the number of patients at that dosage level.\nAssuming independent Bernoulli trials with a common probability of recovery within each dosage level, \\(Y_i\\) follows a binomial distribution: \\(Y_i \\mid X_i=x_i \\sim \\text{Binomial}(m_i,\\pi_i).\\)\n\nThe probability of recovery \\(\\pi_i\\) may vary with dosage."
+  },
+  {
+    "objectID": "slides/16-logistic-reg-slides.html#from-bernoulli-to-binomial-distribution",
+    "href": "slides/16-logistic-reg-slides.html#from-bernoulli-to-binomial-distribution",
+    "title": "Logistic Regression",
+    "section": "From Bernoulli to Binomial Distribution",
+    "text": "From Bernoulli to Binomial Distribution\n\n\n\nAt each predictor setting \\(x_i\\), assume that the \\(m_i\\) Bernoulli trials are independent and have the same probability of success \\(\\pi_i\\): \\[Y_{ij}\\mid x_i \\stackrel{\\text{indep}}{\\sim}\n\\text{Bernoulli}(\\pi_i), \\quad j=1,\\dots,m_i.\\]\nThe total number of successes is \\[Y_i=\\sum_{j=1}^{m_i}Y_{ij}.\\]\nTherefore, \\[Y_i\\mid x_i \\sim \\text{Binomial}(m_i,\\pi_i).\\]\nAssume that \\(Y_1,\\dots,Y_n\\) are conditionally independent.\n\n\n\nWithin a group: Same probability of success.\nAcross groups: Potentially different probabilities of success.\n\n\n\n\n\n\n\n\n\n\n\nEach individual trial follows a Bernoulli distribution.\nWithin each group, all trials have the same probability of success and are assumed to be independent.\nThe sum of independent Bernoulli random variables with the same success probability follows a binomial distribution.\nThe number of trials \\(m_i\\) and the probability of success \\(\\pi_i\\) may vary across groups.\nThe probabilities in the figure are illustrative.\nProbability mass function: \\[P(Y_i=y_i\\mid x_i) ={m_i\\choose y_i}\\pi_i^{y_i}(1-\\pi_i)^{m_i-y_i}.\\]\nConditional mean: \\[E(Y_i\\mid x_i)=m_i\\pi_i.\\]\nConditional variance: \\[\\mathrm{Var}(Y_i\\mid x_i)=m_i\\pi_i(1-\\pi_i).\\]"
+  },
+  {
+    "objectID": "slides/16-logistic-reg-slides.html#single-vs.-grouped-binary-response-models",
+    "href": "slides/16-logistic-reg-slides.html#single-vs.-grouped-binary-response-models",
+    "title": "Logistic Regression",
+    "section": "Single vs. Grouped Binary Response Models",
+    "text": "Single vs. Grouped Binary Response Models\n\n\n\n\n\n\n\nProperty\nSingle binary outcome\nGrouped binary outcomes\n\n\n\nNumber of trials\n\\(1\\)\n\\(m_i\\)\n\n\nResponse \\(Y_i\\)\n\nSuccess or failure\nNumber of successes\n\n\nPossible values\n\\(0,1\\)\n\\(0,1,\\dots,m_i\\)\n\n\nConditional distribution\n\\(\\text{Bernoulli}(\\pi_i)\\)\n\\(\\text{Binomial}(m_i,\\pi_i)\\)\n\n\nConditional mean\n\\(\\pi_i\\)\n\\(m_i\\pi_i\\)\n\n\nConditional variance\n\\(\\pi_i(1-\\pi_i)\\)\n\\(m_i\\pi_i(1-\\pi_i)\\)\n\n\nObserved proportion\n\\(y_i\\)\n\\(y_i/m_i\\)\n\n\nLink for success probability\nLogit\nLogit\n\n\n\n\n\nFor grouped binary outcomes, \\(E(Y_i\\mid x_i)=m_i\\pi_i.\\)\nHowever, the expected proportion of successes is \\(E\\left(\\frac{Y_i}{m_i}\\mid x_i\\right)=\\pi_i.\\)\n\n\nThe response distribution changes from Bernoulli to Binomial, but we can still use the same logistic regression function to model the probability of success \\(\\pi_i\\).\n\n\nA Bernoulli distribution is a special case of a binomial distribution with \\(m_i=1\\).\nFor a single binary outcome, the conditional mean equals the probability of success.\nFor grouped binary outcomes, the conditional mean equals the expected number of successes.\nHowever, the expected proportion of successes still equals the probability of success.\nTherefore, we can use the same logistic regression function to model \\(\\pi_i\\) in both cases: \\[\\text{logit}(\\pi_i)=\\beta_0+\\beta_1x_i.\\]"
+  },
+  {
+    "objectID": "slides/16-logistic-reg-slides.html#example-strength-of-fastener-lra-13.3",
+    "href": "slides/16-logistic-reg-slides.html#example-strength-of-fastener-lra-13.3",
+    "title": "Logistic Regression",
+    "section": "Example Strength of Fastener (LRA 13.3)",
+    "text": "Example Strength of Fastener (LRA 13.3)\n\nThe compressive strength of an alloy fastener used in aircraft construction is being studied.\nTen loads were selected over the range 2500 – 4300 psi and a number of fasteners were tested at those loads.\nThe numbers of fasteners failing at each load were recorded.\n\n\nfastener &lt;- read.csv(\"./data/data-prob-13-3.csv\")\ncolnames(fastener) &lt;- c(\"load\", \"m\", \"y\")\nfastener\n\n   load   m  y\n1  2500  50 10\n2  2700  70 17\n3  2900 100 30\n4  3100  60 21\n5  3300  40 18\n6  3500  85 43\n7  3700  90 54\n8  3900  50 33\n9  4100  80 60\n10 4300  65 51"
+  },
+  {
+    "objectID": "slides/16-logistic-reg-slides.html#example-binomial-response-logistic-regression",
+    "href": "slides/16-logistic-reg-slides.html#example-binomial-response-logistic-regression",
+    "title": "Logistic Regression",
+    "section": "Example: Binomial Response Logistic Regression",
+    "text": "Example: Binomial Response Logistic Regression\n\nbinom_fit &lt;- glm(cbind(y, m - y) ~ load,  #&lt;&lt;\n                 data = fastener, family = binomial)\nbinom_summ &lt;- summary(binom_fit)\nbinom_summ$coef\n\n            Estimate Std. Error z value Pr(&gt;|z|)\n(Intercept) -5.33971   0.545693   -9.79 1.30e-22\nload         0.00155   0.000158    9.83 8.45e-23\n\n\n\\[\\hat{\\pi} = \\frac{e^{-5.34 + 0.0015x}}{1 + e^{-5.34 + 0.0015x}}\\]\nThe complete test data are shown below."
+  },
+  {
+    "objectID": "slides/16-logistic-reg.html#regression-vs.-classification",
+    "href": "slides/16-logistic-reg.html#regression-vs.-classification",
+    "title": "Logistic Regression",
+    "section": "Regression vs. Classification",
+    "text": "Regression vs. Classification\n\nLinear regression assumes that the response \\(Y\\) is quantitative.\nIn many situations, \\(Y\\) is categorical.\n\n\n\nNormal vs. COVID vs. Smoking\n\n\n\n\n\n\n\n\n\nfake news vs. true news\n\n\n\n\n\n\n\n\n\n\n\nThe task of predicting categorical response is known as classification."
+  },
+  {
+    "objectID": "slides/16-logistic-reg.html#regression-vs.-classification-1",
+    "href": "slides/16-logistic-reg.html#regression-vs.-classification-1",
+    "title": "Logistic Regression",
+    "section": "Regression vs. Classification",
+    "text": "Regression vs. Classification\n\n\n\n\n\n\n\n\nRegression\nClassification\n\n\n\nResponse \\(Y\\)\n\nNumerical\nCategorical\n\n\nResearch question\nHow much?\nWhich category?\n\n\nHousing prediction\nHouse price\nSold or Not Sold\n\n\nStudent performance\nExam score\nPass or Fail\n\n\nMedical prediction\nBlood glucose level\nDisease or No Disease\n\n\nCommon method\nLinear regression\nLogistic regression"
+  },
+  {
+    "objectID": "slides/16-logistic-reg.html#regression-function-fx-vs.-classifier-cx",
+    "href": "slides/16-logistic-reg.html#regression-function-fx-vs.-classifier-cx",
+    "title": "Logistic Regression",
+    "section": "Regression Function \\(f(x)\\) vs. Classifier \\(C(x)\\)\n",
+    "text": "Regression Function \\(f(x)\\) vs. Classifier \\(C(x)\\)\n\n\n\n\n\n\n\n\n\n. . .\n\n\n\n\n\nSource: https://daviddalpiaz.github.io/r4sl/classification-overview.html"
+  },
+  {
+    "objectID": "slides/16-logistic-reg.html#classifiers",
+    "href": "slides/16-logistic-reg.html#classifiers",
+    "title": "Logistic Regression",
+    "section": "Classifiers",
+    "text": "Classifiers\n\nRather than predicting a category directly, we often first model the probability of belonging to that category.\nA soft classifier estimates the probability of belonging to each category of \\(Y\\).\nA hard classifier assigns an observation to a category.\n\n. . .\n\n\n\nRegression-based classifiers\n\nlogistic\nprobit\ncomplementary log-log\n\n\nOther classifier methods (MSSC 6250)\n\nK-nearest neighbors\nClassification tree, random forests, boosting\nsupport vector machines\nconvolutional neural networks, etc.\n\n\n\n\n\\[Y=\n\\begin{cases}\n1 & \\text{Pass}\\\\\n0 & \\text{Fail}\n\\end{cases}\\]\n\n\nStudy hours\nSoft prediction\nHard prediction\n\n\n\n2\n0.10\nFail\n\n\n4\n0.35\nFail\n\n\n6\n0.60\nPass\n\n\n8\n0.85\nPass\n\n\n10\n0.95\nPass"
+  },
+  {
+    "objectID": "slides/16-logistic-reg.html#classification-example",
+    "href": "slides/16-logistic-reg.html#classification-example",
+    "title": "Logistic Regression",
+    "section": "Classification Example",
+    "text": "Classification Example\n\nPredict whether people will default on their credit card payment \\((Y)\\) yes or no, based on monthly credit card balance \\((X)\\).\nWe use the (training) sample data \\(\\{(x_1, y_1), \\dots, (x_n, y_n)\\}\\) to build a classifier."
+  },
+  {
+    "objectID": "slides/16-logistic-reg.html#why-not-linear-regression",
+    "href": "slides/16-logistic-reg.html#why-not-linear-regression",
+    "title": "Logistic Regression",
+    "section": "Why Not Linear Regression?",
+    "text": "Why Not Linear Regression?\n\\[Y =\\begin{cases}\n    0  & \\quad \\text{if not default}\\\\\n    1  & \\quad \\text{if default}\n     \\end{cases}\\]\n\n\n\\(Y = \\beta_0 + \\beta_1X + \\epsilon\\), \\(\\, X =\\) credit card balance\n\n\nWhat problems arise when we apply ordinary linear regression to a binary response?\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\\(Y\\) is categorical but coded as dummy variable or indicator variable\nFit linear regression and treat it as a numerical variable.\nThe categorical response is coded as an indicator variable.\nTreat the binary response as numerical and fit a linear regression model.\nWhat does the conditional mean represent?\nAre the usual linear regression assumptions appropriate?"
+  },
+  {
+    "objectID": "slides/16-logistic-reg.html#why-not-linear-regression-1",
+    "href": "slides/16-logistic-reg.html#why-not-linear-regression-1",
+    "title": "Logistic Regression",
+    "section": "Why Not Linear Regression?",
+    "text": "Why Not Linear Regression?\n\n\n\nSome estimates are outside \\([0, 1]\\).\n\n\n\n\n\n\n\n\n\n\n\n\nCredit card balance\nPredicted probability\nValid?\n\n\n\n$200\n-0.10\nNo\n\n\n$1,000\n0.30\nYes\n\n\n$1,600\n0.60\nYes\n\n\n$2,800\n1.20\nNo\n\n\n\n\n\n\n\nThe dummy variable approach \\((Y = 0, 1)\\) cannot be easily extended to \\(Y\\) with more than two categories."
+  },
+  {
+    "objectID": "slides/16-logistic-reg.html#why-not-linear-regression-2",
+    "href": "slides/16-logistic-reg.html#why-not-linear-regression-2",
+    "title": "Logistic Regression",
+    "section": "Why Not Linear Regression?",
+    "text": "Why Not Linear Regression?"
+  },
+  {
+    "objectID": "slides/16-logistic-reg.html#why-not-linear-regression-3",
+    "href": "slides/16-logistic-reg.html#why-not-linear-regression-3",
+    "title": "Logistic Regression",
+    "section": "Why Not Linear Regression?",
+    "text": "Why Not Linear Regression?\n\nFirst predict the probability of each category of \\(Y\\).\nPredict probability of default using a S-shaped curve.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\\[\n\\begin{aligned}\n\\text{Linear:}\\quad\n&E(Y\\mid X=x)=\\beta_0+\\beta_1x\\\\[8pt]\n\\text{Logistic:}\\quad\n&E(Y\\mid X=x)= Logistic(x)\n\\end{aligned}\n\\]\n\n\n\n\nOften, we first predict the probability of each of the categories of \\(Y\\), as a basis for making the classification. - The predicted probability should be like a S-shaped curve that first is in [0, 1] interval. - Second, the predicted probability of being defualted is increasing in the credit card balance."
+  },
+  {
+    "objectID": "slides/16-logistic-reg.html#framing-the-problem-binary-responses",
+    "href": "slides/16-logistic-reg.html#framing-the-problem-binary-responses",
+    "title": "Logistic Regression",
+    "section": "Framing the Problem: Binary Responses",
+    "text": "Framing the Problem: Binary Responses\n\nTreat each outcome (default, \\(Y_i = 1\\), and no default, \\(Y_i = 0\\)) as a success or failure arising from a Bernoulli trial.\n\n\nWhat is a Bernoulli trial?\n\n. . .\n\n\nA Bernoulli trial is a random experiment with:\n\n\nExactly two possible outcomes: success and failure.\nA probability of success \\(\\pi\\).\n\n\nThe Bernoulli distribution is a special case of the binomial distribution with \\(m = 1\\): \\(\\text{Bernoulli}(\\pi) = \\text{Binomial}(m=1,\\pi).\\)\nA binomial experiment consists of independent Bernoulli trials with the same \\(\\pi\\).\n\n. . .\n\nIn the credit card example,\n\nDo we have exactly two outcomes?\nIs it reasonable to assume the same probability of default for all individuals? \\(P(Y_1 = 1) = P(Y_2 = 1) = \\cdots = P(Y_n = 1) = \\pi?\\)\n\n\n\n\nThe idea is that we can treat \\(Y\\) as a categorical variable and each of its outcome is success or failure arising from separate Bernoulli trials\nAnd what is a Bernoulli trial? We talked about this when we talked about Binomial distribution, right?\nA Bernoulli trial is a random experiment with exactly two possible outcomes, “success” and “failure”, in which the probability of success is the same every time the experiment is conducted"
+  },
+  {
+    "objectID": "slides/16-logistic-reg.html#binary-responses-with-nonconstant-probability",
+    "href": "slides/16-logistic-reg.html#binary-responses-with-nonconstant-probability",
+    "title": "Logistic Regression",
+    "section": "Binary Responses with Nonconstant Probability",
+    "text": "Binary Responses with Nonconstant Probability\n\n\n\nTwo possible outcomes: default (\\(Y_i = 1\\)) and no default (\\(Y_i = 0\\)).\nThe probability of success \\(\\pi\\) depends on the value of predictor \\(X\\).\nWith a different value of \\(x_i\\), each Bernoulli trial outcome \\(y_i\\) has a different probability of success \\(\\pi_i = \\pi(x_i)\\): \\[Y_i \\mid X_i=x_i \\stackrel{\\text{indep}}{\\sim}\n\\text{Bernoulli}(\\pi_i)\\]\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nHere, Each Bernoulli trial, with different value of \\(x_i\\), the trial outcome \\(y_i\\) can have a separate probability of success $ y_i x_i; p_i ∼ Bern(p_i) $.\nActually this probability \\(\\pi_i\\) is affected by the predictor \\(x_i\\). A different value of \\(x\\) will give you a different value of \\(\\pi\\).\nLike linear regression, different value of \\(x\\) give us different mean of \\(Y\\)\n\n\n\n. . .\n\n\n\\(X =\\) balance. \\(x_1 = 2000\\) has a larger \\(\\pi_1 = \\pi(2000)\\) than \\(\\pi_2 = \\pi(500)\\) with \\(x_2 = 500\\) because individuals with higher credit card balances tend to have a higher probability of default."
+  },
+  {
+    "objectID": "slides/16-logistic-reg.html#bernoulli-variables",
+    "href": "slides/16-logistic-reg.html#bernoulli-variables",
+    "title": "Logistic Regression",
+    "section": "Bernoulli Variables",
+    "text": "Bernoulli Variables\n\n\\(Y_i \\sim Bern(\\pi_i)\\)\n\\(P(Y_i = 1) = \\pi_i\\)\n\\(P(Y_i = 0) = 1 - \\pi_i\\)\n\\(E[Y_i] = 1(\\pi_i) + 0(1-\\pi_i) = \\pi_i\\)\n\\(\\mathrm{Var}(Y_i) = E[(Y_i - E(Y_i))^2] = (1 - \\pi_i)^2\\pi_i + (0 - \\pi_i)^2(1 - \\pi_i) = \\pi_i(1-\\pi_i)\\)\nStill, the linear regression model \\(y_i = \\beta_0 + \\beta_1x_{i1}+ \\cdots + \\beta_kx_{ik} + \\epsilon_i\\) does not make sense.\n\n.alert[ - \\(\\epsilon_i\\) only take two values, so they are not Gaussian - The variance of \\(Y_i\\) is a function of the mean \\(\\pi_i\\) (not constant) - \\(\\hat{y}_i = \\hat{\\beta}_0 + \\hat{\\beta}_1x_1+ \\cdots + \\hat{\\beta}_kx_k\\) could fall outside the \\((0, 1)\\) range.]\n\\(E(y_i) = {\\bf x}_i'\\boldsymbol \\beta= \\pi_i\\), and so"
+  },
+  {
+    "objectID": "slides/16-logistic-reg.html#logistic-regression-1",
+    "href": "slides/16-logistic-reg.html#logistic-regression-1",
+    "title": "Logistic Regression",
+    "section": "Logistic Regression",
+    "text": "Logistic Regression\n\n\nLogistic regression models a binary response \\((Y)\\) using predictors \\(X_1, \\dots, X_k\\).\n\n\n\\(k = 1\\): simple logistic regression\n\n\\(k &gt; 1\\): multiple logistic regression\n\n\n\n\n\nLogistic regression models a binary categorical outcome \\((Y)\\) using numerical and categorical predictors \\(X_1, \\dots, X_k\\).\n\n\n. . .\n\nInstead of predicting \\(y_i\\) directly, we use the predictors to model its probability of success, \\(\\pi_i\\).\n\n\nBut how?\n\n\n\nBut remember, we are not predicting \\(Y\\) directly. Instead, our goal is to use predictors \\(X_1, \\dots, X_k\\) to estimate the probability of success \\(\\pi\\) of the Bernoulli variable \\(Y\\). And if \\(\\pi &gt; threshold\\), say 0.5, \\(\\hat{Y} = 1\\), if \\(\\pi &lt; threshold\\), \\(\\hat{Y} = 0\\).\n\n\n. . .\n\n\n\n\n\n\nTransform \\(\\pi \\in (0, 1)\\) into an unrestricted quantity \\(\\eta \\in (-\\infty, \\infty)\\), and model it as a linear function of the predictors: \\[\\eta_i = \\beta_0 + \\beta_1x_i\\] \n\n\n\n\nAnd the idea is that we transform \\(p \\in (0, 1)\\) into another variable \\(\\eta \\in (-\\infty, \\infty)\\). So that we can reasonably fit a linear regression on \\(\\eta\\). \n\n\n\n. . .\n\n\nLogit function: For \\(0 &lt; \\pi &lt; 1\\)\n\\[\\eta = \\text{logit}(\\pi)\n= \\ln\\left(\\frac{\\pi}{1-\\pi}\\right).\\]\n\n\n\nWe transform the conditional mean of the response, rather than the observed response itself, and model it as a linear function of the predictors.\n\nAnd the function that transforms \\(p\\) into \\(\\eta\\) is the so called logit function defined as\n\n\\(\\eta = logit(p) = \\ln\\left(\\frac{p}{1-p}\\right)\\) \n\nYou see when \\(p\\) is approaching 0, p/1-p is also approaching 0, and so log of it is approaching -\\(\\infty\\).\nWhen p is close to 1, p/1-p is close to \\(\\infty\\), so is log because log is an increasing function."
+  },
+  {
+    "objectID": "slides/16-logistic-reg.html#logit-function",
+    "href": "slides/16-logistic-reg.html#logit-function",
+    "title": "Logistic Regression",
+    "section": "Logit Function",
+    "text": "Logit Function\n\\[\\eta = \\text{logit}(\\pi) = \\ln\\left(\\frac{\\pi}{1-\\pi}\\right)\\]\n\n\n\n\n\n\n\n\n\n\nThe logit function transforms a probability in \\((0,1)\\) into a real number in \\((-\\infty,\\infty)\\).\nIt is a strictly increasing, one-to-one function.\nA probability of 0.5 corresponds to a logit of zero.\nProbabilities below 0.5 correspond to negative logits, while probabilities above 0.5 correspond to positive logits.\nBecause the transformation is invertible, estimates and confidence intervals on the logit scale can be transformed back to the probability scale."
+  },
+  {
+    "objectID": "slides/16-logistic-reg.html#logistic-function",
+    "href": "slides/16-logistic-reg.html#logistic-function",
+    "title": "Logistic Regression",
+    "section": "Logistic Function",
+    "text": "Logistic Function\n\nThe logit function \\(\\eta = \\text{logit}(\\pi) = \\ln\\left(\\frac{\\pi}{1-\\pi}\\right)\\) maps a probability \\(\\pi \\in (0,1)\\) to a real number \\(\\eta \\in (-\\infty,\\infty)\\).\n\nLogistic function (inverse logit function):\n\\[\\pi = \\text{logistic}(\\eta) = \\frac{\\exp(\\eta)}{1+\\exp(\\eta)} = \\frac{1}{1+\\exp(-\\eta)}\\]\n\nThe logistic function maps a real number \\(\\eta \\in (-\\infty,\\infty)\\) to a probability \\(\\pi \\in (0,1)\\).\n\n. . .\n\nOnce the linear predictor \\(\\eta_i\\) is estimated, we use the logistic function to obtain the estimated probability of success: \\[\\hat{\\pi}_i = \\frac{1}{1+\\exp(-\\hat{\\eta}_i)}.\\]\n\n\n\n\nThe logit and logistic functions are inverses of each other.\nThe logit function transforms a probability into an unrestricted real number.\nThe logistic function transforms a real number back into a probability.\nRegardless of the value of the linear predictor, the resulting probability is always between 0 and 1.\nWe model the log-odds as a linear function of the predictors, rather than modeling the probability directly as a linear function."
+  },
+  {
+    "objectID": "slides/16-logistic-reg.html#logistic-function-pi-textlogisticeta-fracexpeta1expeta",
+    "href": "slides/16-logistic-reg.html#logistic-function-pi-textlogisticeta-fracexpeta1expeta",
+    "title": "Logistic Regression",
+    "section": "Logistic Function \\(\\pi = \\text{logistic}(\\eta) = \\frac{\\exp(\\eta)}{1+\\exp(\\eta)}\\)\n",
+    "text": "Logistic Function \\(\\pi = \\text{logistic}(\\eta) = \\frac{\\exp(\\eta)}{1+\\exp(\\eta)}\\)\n\n\n\n\n\n\n\n\n\n\n\nThe logistic function is a strictly increasing, S-shaped function.\nIt maps any real-valued linear predictor \\(\\eta\\) to a probability between 0 and 1.\nWhen \\(\\eta = 0\\), the probability is 0.5.\nAs \\(\\eta\\) approaches negative infinity, the probability approaches 0.\nAs \\(\\eta\\) approaches positive infinity, the probability approaches 1.\nGiven the values of the predictors, we first calculate the linear predictor \\(\\eta\\) and then apply the logistic function to obtain the probability that \\(Y = 1\\)."
+  },
+  {
+    "objectID": "slides/16-logistic-reg.html#simple-logistic-regression-model",
+    "href": "slides/16-logistic-reg.html#simple-logistic-regression-model",
+    "title": "Logistic Regression",
+    "section": "Simple Logistic Regression Model",
+    "text": "Simple Logistic Regression Model\nFor \\(i = 1, \\dots, n\\) and with one predictor \\(X\\):\n\\[Y_i \\mid X_i = x_i \\stackrel{\\text{indep}}{\\sim} \\text{Bernoulli}(\\pi_i), \\quad \\pi_i = \\pi(x_i)\\]\n\\[\\text{logit}(\\pi_i) = \\ln\\left(\\frac{\\pi_i}{1-\\pi_i}\\right) = \\eta_i = \\beta_0+\\beta_1x_i\\]\n\n\nThe Bernoulli distribution describes how the binary response is generated.\nThe linear predictor is \\(\\eta_i = \\beta_0+\\beta_1x_i\\).\nThe logit function is a link function that links the conditional mean of the response to the linear predictor.\nHere, the conditional mean is \\(E(Y_i \\mid X_i=x_i)=\\pi_i\\).\n\n\n. . .\nOnce we obtain the estimates \\(\\hat{\\beta}_0\\) and \\(\\hat{\\beta}_1\\), the estimated probability of success is\n\\[\\hat{\\pi}_i = \\frac{\\exp(\\hat{\\beta}_0+\\hat{\\beta}_1x_i)}\n{1+\\exp(\\hat{\\beta}_0+\\hat{\\beta}_1x_i)} = \\frac{1}{1+\\exp(-\\hat{\\beta}_0-\\hat{\\beta}_1x_i)}.\\]\n\n\nIn general, let \\(\\mu_i=E(Y_i\\mid X_i=x_i)\\).\nA link function \\(g(\\cdot)\\) relates the conditional mean to the linear predictor: \\[g(\\mu_i)=\\eta_i=\\beta_0+\\beta_1x_i.\\]\nThe conditional mean can be obtained using the inverse link function: \\[\\mu_i=g^{-1}(\\eta_i) =g^{-1}(\\beta_0+\\beta_1x_i).\\]\nIn logistic regression, \\(\\mu_i=\\pi_i\\), \\(g(\\cdot)=\\text{logit}(\\cdot)\\), and \\(g^{-1}(\\cdot)=\\text{logistic}(\\cdot)\\).\nWe obtain the estimated probability by replacing the unknown regression coefficients with their estimates."
+  },
+  {
+    "objectID": "slides/16-logistic-reg.html#normal-linear-regression-v.s.-bernoulli-logistic-regression",
+    "href": "slides/16-logistic-reg.html#normal-linear-regression-v.s.-bernoulli-logistic-regression",
+    "title": "Logistic Regression",
+    "section": "Normal Linear Regression v.s. Bernoulli Logistic Regression",
+    "text": "Normal Linear Regression v.s. Bernoulli Logistic Regression\n\n\n\n\n\n\n\nComponent\nNormal Linear Regression\nBernoulli Logistic Regression\n\n\n\nRandom component\nNormal\nBernoulli\n\n\nConditional mean\n\\(\\mu_i\\)\n\\(\\pi_i\\)\n\n\nConditional variance\n\\(\\sigma^2\\)\n\\(\\pi_i(1-\\pi_i)\\)\n\n\nSystematic component\n\\(\\eta_i=\\beta_0+\\beta_1x_i\\)\n\\(\\eta_i=\\beta_0+\\beta_1x_i\\)\n\n\nLink function\nIdentity\nLogit\n\n\nMean response function\n\\(\\mu_i=\\eta_i\\)\n\\(\\pi_i=\\operatorname{logistic}(\\eta_i)\\)"
+  },
+  {
+    "objectID": "slides/16-logistic-reg.html#credit-card-default-example",
+    "href": "slides/16-logistic-reg.html#credit-card-default-example",
+    "title": "Logistic Regression",
+    "section": "Credit Card Default Example",
+    "text": "Credit Card Default Example\n\n\n\n\nlibrary(ISLR2)\nhead(Default, 10)\n\n   default student balance income\n1       No      No     730  44362\n2       No     Yes     817  12106\n3       No      No    1074  31767\n4       No      No     529  35704\n5       No      No     786  38463\n6       No     Yes     920   7492\n7       No      No     826  24905\n8       No     Yes     809  17600\n9       No      No    1161  37469\n10      No      No       0  29275\n\nstr(Default)\n\n'data.frame':   10000 obs. of  4 variables:\n $ default: Factor w/ 2 levels \"No\",\"Yes\": 1 1 1 1 1 1 1 1 1 1 ...\n $ student: Factor w/ 2 levels \"No\",\"Yes\": 1 2 1 1 1 2 1 2 1 1 ...\n $ balance: num  730 817 1074 529 786 ...\n $ income : num  44362 12106 31767 35704 38463 ...\n\n\n\n\ntable(Default$default)\n\n\n  No  Yes \n9667  333 \n\ntable(Default$student)\n\n\n  No  Yes \n7056 2944 \n\nsummary(Default$balance)\n\n   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. \n      0     482     824     835    1166    2654 \n\nsummary(Default$income)\n\n   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. \n    772   21340   34553   33517   43808   73554"
+  },
+  {
+    "objectID": "slides/16-logistic-reg.html#simple-logistic-regression",
+    "href": "slides/16-logistic-reg.html#simple-logistic-regression",
+    "title": "Logistic Regression",
+    "section": "Simple Logistic Regression",
+    "text": "Simple Logistic Regression\n\nlibrary(tidyverse)\nDefault |&gt;  \n    group_by(default) |&gt;\n    summarise(avg_balance = mean(balance))\n\n# A tibble: 2 × 2\n  default avg_balance\n  &lt;fct&gt;         &lt;dbl&gt;\n1 No             804.\n2 Yes           1748.\n\n\n. . .\n\nlogit_fit &lt;- glm(default ~ balance, data = Default, family = binomial)\nsumm_logit_fit &lt;- summary(logit_fit)\nsumm_logit_fit$coefficients\n\n            Estimate Std. Error z value  Pr(&gt;|z|)\n(Intercept) -10.6513    0.36116   -29.5 3.62e-191\nbalance       0.0055    0.00022    25.0 1.98e-137\n\n\n\n\\(\\hat{\\eta} = \\text{logit}(\\hat{\\pi}) = \\ln \\left( \\frac{\\hat{\\pi}}{1 - \\hat{\\pi}}\\right) = -10.651 + 0.0055 \\times \\text{balance}\\)"
+  },
+  {
+    "objectID": "slides/16-logistic-reg.html#eta-vs.-x",
+    "href": "slides/16-logistic-reg.html#eta-vs.-x",
+    "title": "Logistic Regression",
+    "section": "\n\\(\\eta\\) vs. \\(x\\)\n",
+    "text": "\\(\\eta\\) vs. \\(x\\)\n\n\n\\(\\hat{\\eta} = \\text{logit}(\\hat{\\pi}) = \\ln \\left( \\frac{\\hat{\\pi}}{1 - \\hat{\\pi}}\\right) = -10.651 + 0.0055 \\times \\text{balance}\\)"
+  },
+  {
+    "objectID": "slides/16-logistic-reg.html#interpretation-of-coefficients",
+    "href": "slides/16-logistic-reg.html#interpretation-of-coefficients",
+    "title": "Logistic Regression",
+    "section": "Interpretation of Coefficients",
+    "text": "Interpretation of Coefficients\nThe ratio \\(\\frac{\\pi}{1-\\pi} \\in (0,\\infty)\\) is called the odds of an event.\n\nExample: If 1 in 5 people defaults, the odds of default is \\(1/4\\), since \\(\\pi=0.2\\) implies \\(\\text{Odds}=\\frac{0.2}{1-0.2}=\\frac{1}{4}.\\)\n\n\n\\[\\ln\\left(\\frac{\\pi(x)}{1-\\pi(x)}\\right) = \\beta_0+\\beta_1x\\]\n\nA one-unit increase in \\(x\\):\n\nChanges the log-odds by \\(\\beta_1\\).\nMultiplies the odds by \\(e^{\\beta_1}\\).\n\n\nThe quantity \\(e^{\\beta_1}\\) is called the odds ratio (OR).\n\n\n\n\\(\\beta_1\\) represents the change in log-odds, not the change in probability.\n\\(e^{\\beta_1}\\) is a multiplier of the odds, not the probability.\n\n\n\n\nThe intercept \\(\\beta_0\\) is the log-odds of success when \\(x=0\\).\nIf \\(\\beta_1&gt;0\\), the odds and probability increase as \\(x\\) increases.\nIf \\(\\beta_1&lt;0\\), the odds and probability decrease as \\(x\\) increases.\nIf \\(\\beta_1=0\\), neither the odds nor the probability changes with \\(x\\).\nThe change in probability associated with a one-unit increase in \\(x\\) generally depends on the starting value of \\(x\\)."
+  },
+  {
+    "objectID": "slides/16-logistic-reg.html#interpretation-of-coefficients-1",
+    "href": "slides/16-logistic-reg.html#interpretation-of-coefficients-1",
+    "title": "Logistic Regression",
+    "section": "Interpretation of Coefficients",
+    "text": "Interpretation of Coefficients\n\n\n            Estimate Std. Error z value  Pr(&gt;|z|)\n(Intercept) -10.6513    0.36116   -29.5 3.62e-191\nbalance       0.0055    0.00022    25.0 1.98e-137\n\n\n\n\\(\\hat{\\eta} = \\text{logit}(\\hat{\\pi}) = \\ln\\left(\\frac{\\hat{\\pi}}{1-\\hat{\\pi}}\\right) = -10.651 + 0.0055 \\times \\text{balance}\\)\n\n. . .\n\n\\(\\hat{\\eta}(x) = \\hat{\\beta}_0 + \\hat{\\beta}_1x\\)\n\\(\\hat{\\eta}(x+1) = \\hat{\\beta}_0 + \\hat{\\beta}_1(x+1)\\)\n\\(\\hat{\\eta}(x+1) - \\hat{\\eta}(x) = \\hat{\\beta}_1 = \\ln(\\widehat{\\text{odds}}_{x+1}) - \\ln(\\widehat{\\text{odds}}_x)\\)\nA one-dollar increase in balance is associated with an increase of 0.0055 in the estimated log-odds of default.\n\n. . .\n\nThe estimated odds ratio is \\(\\widehat{OR} = \\frac{\\widehat{\\text{odds}}_{x+1}} {\\widehat{\\text{odds}}_x} = e^{\\hat{\\beta}_1} = e^{0.0055} \\approx 1.005515.\\)\nFor each additional dollar in credit card balance, the estimated odds of default increase by approximately 0.55%.\n\n\n\nFor a $100 increase in balance, the estimated odds ratio is \\(e^{100(0.0055)} \\approx 1.7333\\).\nThe estimated odds of default increase by approximately 73.33%.\nAn increase in odds does not imply the same percentage increase in probability.\nUse the full estimated coefficient for numerical calculations rather than its rounded value."
+  },
+  {
+    "objectID": "slides/16-logistic-reg.html#probability-curve",
+    "href": "slides/16-logistic-reg.html#probability-curve",
+    "title": "Logistic Regression",
+    "section": "Probability Curve",
+    "text": "Probability Curve\n\n\n\nThe relationship between \\(\\pi(x)\\) and \\(x\\) is not linear! \\[\\pi(x) = \\frac{\\exp(\\beta_0+\\beta_1 x)}{1+\\exp(\\beta_0+\\beta_1 x)}\\]\nThe amount that \\(\\pi(x)\\) changes for a one-unit increase in \\(x\\) depends on the current value of \\(x\\).\nIf \\(\\beta_1&gt;0\\), then \\(\\pi(x)\\) increases as \\(x\\) increases.\nIf \\(\\beta_1&lt;0\\), then \\(\\pi(x)\\) decreases as \\(x\\) increases."
+  },
+  {
+    "objectID": "slides/16-logistic-reg.html#prdefault-when-balance-is-2000",
+    "href": "slides/16-logistic-reg.html#prdefault-when-balance-is-2000",
+    "title": "Logistic Regression",
+    "section": "Pr(default) When Balance is 2000",
+    "text": "Pr(default) When Balance is 2000\n\\[\\log\\left(\\frac{\\hat{\\pi}}{1-\\hat{\\pi}}\\right) = -10.651+0.0055\\times 2000\\]   \n\\[ \\hat{\\pi} = \\frac{1}{1+\\exp(-(-10.651+0.0055 \\times 2000)} = 0.586\\]\n. . .\n\npi_hat &lt;- predict(logit_fit, type = \"response\")\neta_hat &lt;- predict(logit_fit, type = \"link\")  ## default gives us b0 + b1*x\npredict(logit_fit, newdata = data.frame(balance = 2000), type = \"response\")\n\n    1 \n0.586"
+  },
+  {
+    "objectID": "slides/16-logistic-reg.html#probability-curve-1",
+    "href": "slides/16-logistic-reg.html#probability-curve-1",
+    "title": "Logistic Regression",
+    "section": "Probability Curve",
+    "text": "Probability Curve\n\nWhat is the probability of default when the balance is 500? What about balance 2500?\n\n\n\n\n\n\n\n\n\n\n\n\n\n500 balance: Pr(default) = 0\n2000 balance, Pr(default) = 0.59\n2500 balance, Pr(default) = 0.96"
+  },
+  {
+    "objectID": "slides/16-logistic-reg.html#multiple-logistic-regression-model",
+    "href": "slides/16-logistic-reg.html#multiple-logistic-regression-model",
+    "title": "Logistic Regression",
+    "section": "Multiple Logistic Regression Model",
+    "text": "Multiple Logistic Regression Model\nFor \\(i = 1, \\dots, n\\) and with \\(k\\) predictors:\n\n\\[Y_i \\mid {\\bf x}_i \\stackrel{\\text{indep}}{\\sim} \\text{Bernoulli}(\\pi_i), \\quad \\pi_i = \\pi({\\bf x}_i)\\]\n\\[\\text{logit}(\\pi_i) = \\ln\\left(\\frac{\\pi_i}{1-\\pi_i}\\right) = \\eta_i = \\beta_0+\\beta_1x_{i1}+\\cdots+\\beta_kx_{ik} = {\\bf x}_i'\\boldsymbol \\beta\\]\n\nwhere \\({\\bf x}_i'=(1,x_{i1},\\dots,x_{ik})\\) and \\(\\boldsymbol \\beta'=(\\beta_0,\\beta_1,\\dots,\\beta_k)\\).\n\nThe logit function is a link function that links the conditional mean of \\(Y_i\\) to the linear predictor.\n\n. . .\nConditional mean:\n\n\\[E(Y_i \\mid {\\bf x}_i) = \\pi_i = \\frac{\\exp(\\eta_i)}{1+\\exp(\\eta_i)} = \\frac{\\exp({\\bf x}_i'\\boldsymbol \\beta)} {1+\\exp({\\bf x}_i'\\boldsymbol \\beta)}\\]\n\nEstimated probability:\n\n\\[\\hat{\\pi}_i = \\frac{\\exp({\\bf x}_i'\\hat{\\boldsymbol \\beta})} {1+\\exp({\\bf x}_i'\\hat{\\boldsymbol \\beta})}\\]\n\n\n\nThe Bernoulli distribution describes the conditional distribution of the binary response.\nThe linear predictor incorporates multiple predictors.\nThe logit function links the conditional mean to the linear predictor.\nThe logistic function transforms the linear predictor back to the probability scale.\nWe obtain the estimated probability by replacing the unknown regression coefficients with their estimates.\nIn general, let \\(\\mu_i=E(Y_i\\mid{\\bf x}_i)\\). A link function \\(g(\\cdot)\\) satisfies \\[g(\\mu_i)=\\eta_i={\\bf x}_i'\\boldsymbol \\beta.\\]\nThe conditional mean is obtained using the inverse link function \\[\\mu_i=g^{-1}(\\eta_i)=g^{-1}({\\bf x}_i'\\boldsymbol \\beta).\\]\nIn logistic regression, \\(\\mu_i=\\pi_i\\), \\(g(\\cdot)=\\text{logit}(\\cdot)\\), and \\(g^{-1}(\\cdot)=\\text{logistic}(\\cdot)\\)."
+  },
+  {
+    "objectID": "slides/16-logistic-reg.html#multiple-logistic-regression-example",
+    "href": "slides/16-logistic-reg.html#multiple-logistic-regression-example",
+    "title": "Logistic Regression",
+    "section": "Multiple Logistic Regression Example",
+    "text": "Multiple Logistic Regression Example\n\nmulti_logit_fit &lt;- glm(default ~ balance + I(income/1000), data = Default,\n    family = binomial)\nmulti_logit_fit$coef\n\n   (Intercept)        balance I(income/1000) \n     -11.54047        0.00565        0.02081 \n\n\n\n\n\nThe fitted model is \\(\\hat{\\eta} = \\text{logit}(\\hat{\\pi}) = -11.54 + 0.0056 \\times \\text{balance} + 0.021 \\times \\frac{\\text{income}}{1000}\\)\nAn individual with a credit card balance of $1,500 and an annual income of $40,000 has an estimated probability of default of \\[\\hat{\\pi} = \\frac{1}\n{1+\\exp[-(-11.54+0.0056(1500)+0.021(40))]}\n\\approx 0.091\\]\n\n\n\nWhy do we multiply the income coefficient by 40 rather than 40,000?\nDoes dividing income by 1,000 change the fitted probabilities?\n\n\n\n\npredict(multi_logit_fit, newdata = data.frame(balance = 1500, income = 40000),\n        type = \"response\")\n\n     1 \n0.0964 \n\n\n\nIncome is measured in thousands of dollars in the fitted model.\nIn the manual calculation, we use 40 instead of 40,000.\nWhen using predict(), we provide the original income value because R automatically applies the transformation specified in the model formula.\nThe manual calculation uses rounded coefficients, whereas R uses the full estimated coefficients."
+  },
+  {
+    "objectID": "slides/16-logistic-reg.html#interaction-on-different-scales",
+    "href": "slides/16-logistic-reg.html#interaction-on-different-scales",
+    "title": "Logistic Regression",
+    "section": "Interaction on Different Scales",
+    "text": "Interaction on Different Scales\n\n\n\n\n\n\n\n\n\n\nLog-odds scale: Parallel lines. The effect of balance on the log-odds of default does not depend on income.\nProbability scale: Nonparallel curves. The effect of balance on the probability of default depends on income.\nThe absence of an interaction term does not necessarily imply the absence of interaction on the probability scale. Interaction is scale-dependent."
+  },
+  {
+    "objectID": "slides/16-logistic-reg.html#section-2",
+    "href": "slides/16-logistic-reg.html#section-2",
+    "title": "Logistic Regression",
+    "section": "",
+    "text": "Property\nLinear regression without interaction\nLogistic regression without interaction\n\n\n\nParallel straight contours\nYes\nYes\n\n\nConstant partial slope on the linear predictor scale\nYes\nYes\n\n\nConstant partial slope on the response mean scale\nYes\nNo\n\n\nEffect of \\(X_1\\) on conditional mean depends on \\(X_2\\)?\nNo\nGenerally, yes\n\n\nEffect of \\(X_1\\) on log-odds depends on \\(X_2\\)?\nN/A\nNo"
+  },
+  {
+    "objectID": "slides/16-logistic-reg.html#sensitivity-and-specificity",
+    "href": "slides/16-logistic-reg.html#sensitivity-and-specificity",
+    "title": "Logistic Regression",
+    "section": "Sensitivity and Specificity",
+    "text": "Sensitivity and Specificity\n\n\nPredicted / Actual\nActual 0 (Negative)\nActual 1 (Positive)\n\n\n\nPredicted 0\nTrue Negative (TN)\nFalse Negative (FN)\n\n\nPredicted 1\nFalse Positive (FP)\nTrue Positive (TP)\n\n\n\n\n\n\nSensitivity (True Positive Rate) \\(P(\\hat{Y}=1 \\mid Y=1) \\approx \\frac{TP}{TP+FN}\\)\nProportion of actual positives that are correctly classified.\n\n\nSpecificity (True Negative Rate) \\(P(\\hat{Y}=0 \\mid Y=0) \\approx \\frac{TN}{TN+FP}\\)\nProportion of actual negatives that are correctly classified.\n\n\nAccuracy \\(P(\\hat{Y}=Y) \\approx \\frac{TP+TN}{TP+FN+FP+TN}\\)\nProportion of all observations that are correctly classified.\n\n\n. . .\n\nA classifier achieves 97% accuracy but has a sensitivity of 0%. Is this a good classifier?\n\n\nHigh accuracy does not necessarily imply good classification performance, particularly when the classes are highly imbalanced.\n\nSensitivity measures how well a classifier identifies positive cases.\nSpecificity measures how well a classifier identifies negative cases.\nAccuracy measures the overall classification performance.\nSensitivity and specificity focus on different subsets of observations, while accuracy considers all observations.\nFor the credit card default example, a positive case represents a customer who defaults.\nThe ratios calculated from the confusion matrix are empirical estimates of the corresponding probabilities."
+  },
+  {
+    "objectID": "slides/16-logistic-reg.html#confusion-matrix",
+    "href": "slides/16-logistic-reg.html#confusion-matrix",
+    "title": "Logistic Regression",
+    "section": "Confusion Matrix",
+    "text": "Confusion Matrix\n\npred_prob &lt;- predict(logit_fit, type = \"response\")\ntable(pred_prob &gt; 0.5, Default$default)\n\n       \n          No  Yes\n  FALSE 9625  233\n  TRUE    42  100\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\ncaret package (Classification And REgression Training) provides tools for predictive modeling.\n\n\n## Classification And REgression Training\nlibrary(caret) \ncaret::confusionMatrix(data = a factor of predicted classes, \n                       reference = a factor of classes to be used as the true results)\n\n\n\nyardstick is a package of tidymodels for estimating how well models are working.\n\n\nyardstick::conf_mat(data = a data frame, \n                    truth = true class column that is a factor,\n                    estimate = predicted class column that is a factor)"
+  },
+  {
+    "objectID": "slides/16-logistic-reg.html#receiver-operating-characteristic-roc-curve",
+    "href": "slides/16-logistic-reg.html#receiver-operating-characteristic-roc-curve",
+    "title": "Logistic Regression",
+    "section": "Receiver Operating Characteristic (ROC) Curve",
+    "text": "Receiver Operating Characteristic (ROC) Curve\n\nA Receiver Operating Characteristic (ROC) curve plots True Positive Rate (Sensitivity) against False Positive Rate (1 - Specificity) across classification thresholds.\nEach classification threshold produces a pair of \\((\\text{FPR}, \\text{TPR})\\) values.\nA curve closer to the upper-left corner indicates better discrimination between the two classes.\n\n\n\n\nlibrary(ROCR)\n\n# Create a prediction object\npred &lt;- ROCR::prediction(\n  predictions = pred_prob,\n  labels = Default$default,\n  label.ordering = c(\"No\", \"Yes\")\n)\n\n# Calculate the ROC curve\nroc &lt;- ROCR::performance(\n  prediction.obj = pred,\n  measure = \"tpr\",\n  x.measure = \"fpr\"\n)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nEach classification threshold produces a confusion matrix.\nFrom the confusion matrix, we calculate TPR and FPR.\nAs the threshold decreases, both TPR and FPR are nondecreasing.\nThe upper-left corner represents perfect classification: sensitivity = 1 and specificity = 1.\nThe diagonal reference line represents random guessing.\nThe colors along the ROC curve represent different classification thresholds.\nAn ROC curve evaluates discrimination across thresholds, rather than classification performance at a single threshold.\nROC analysis was originally developed in the context of radar signal detection."
+  },
+  {
+    "objectID": "slides/16-logistic-reg.html#area-under-curve-auc",
+    "href": "slides/16-logistic-reg.html#area-under-curve-auc",
+    "title": "Logistic Regression",
+    "section": "Area Under Curve (AUC)",
+    "text": "Area Under Curve (AUC)\nFind the area under the curve:\n\n\n\n## object of class 'performance'\n\nauc &lt;- ROCR::performance(\n    prediction.obj = pred, \n    measure = \"auc\")\nauc@y.values\n\n[[1]]\n[1] 0.948"
+  },
+  {
+    "objectID": "slides/16-logistic-reg.html#roc-curve-comparison",
+    "href": "slides/16-logistic-reg.html#roc-curve-comparison",
+    "title": "Logistic Regression",
+    "section": "ROC Curve Comparison",
+    "text": "ROC Curve Comparison\n\nWhich model performs better?\n\n\nCompare the candidates using the test data."
+  },
+  {
+    "objectID": "slides/16-logistic-reg.html#multiple-binary-outcomes",
+    "href": "slides/16-logistic-reg.html#multiple-binary-outcomes",
+    "title": "Logistic Regression",
+    "section": "Multiple Binary Outcomes",
+    "text": "Multiple Binary Outcomes\n\nSo far, we have considered individual binary outcomes.\nOften, we have repeated observations or trials at the same combination of predictor values.\nPreviously, each observation was a single binary outcome \\(y_i = 0\\) or \\(1\\) at \\(X = x_i\\).\nNow, at \\(X = x_i\\), we have \\(m_i\\) trials, of which \\(y_i\\) are successes.\nLet \\(Y_{ij}\\) be a Bernoulli random variable taking the value 0 or 1 for the \\(j\\)-th trial at \\(x_i\\).\nAssume that the trials at \\(x_i\\) are independent and have the same probability of success \\(\\pi_i\\).\n\nThe total number of successes is\n\\[Y_i = Y_{i1}+Y_{i2}+\\cdots+Y_{im_i}\n= \\sum_{j=1}^{m_i}Y_{ij}.\\]"
+  },
+  {
+    "objectID": "slides/16-logistic-reg.html#real-world-example-drug-dosage-and-recovery",
+    "href": "slides/16-logistic-reg.html#real-world-example-drug-dosage-and-recovery",
+    "title": "Logistic Regression",
+    "section": "Real-World Example: Drug Dosage and Recovery",
+    "text": "Real-World Example: Drug Dosage and Recovery\n\nInvestigate how drug dosage affects the probability of recovery.\nAt each dosage level \\(x_i\\), observe \\(m_i\\) patients and record the number of patients who recover, \\(y_i\\).\n\n\\(i = 1, \\dots, 4\\), with \\(n = 4\\) dosage levels.\n\n\\(m_i\\) may vary across dosage levels.\n\n\\(y_i = \\sum_{j=1}^{m_i} y_{ij}\\), where \\(y_{ij}=1\\) if the \\(j\\)-th patient at dosage \\(x_i\\) recovers, and \\(0\\) otherwise.\n\n\n\n\n\nDosage (mg)\nPatients\nRecovered\nProportion\n\n\n\n\\(x_i\\)\n\\(m_i\\)\n\\(y_i\\)\n\\(y_i/m_i\\)\n\n\n10\n20\n3\n0.15\n\n\n20\n25\n7\n0.28\n\n\n30\n30\n15\n0.50\n\n\n40\n25\n18\n0.72\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nWhat is the response variable? What probability distribution can we use to model it?\n\n\n\nThese are illustrative data, not actual clinical trial data.\nEach individual patient’s outcome is binary: recovery or no recovery.\nAt each dosage level, we observe multiple patients.\nThe number of patients may differ across dosage levels.\nThe response \\(Y_i\\) is the total number of patients who recover at dosage level \\(x_i\\).\nThe observed proportion \\(y_i/m_i\\) provides an estimate of the probability of recovery at dosage \\(x_i\\).\nThe size of each point represents the number of patients at that dosage level.\nAssuming independent Bernoulli trials with a common probability of recovery within each dosage level, \\(Y_i\\) follows a binomial distribution: \\(Y_i \\mid X_i=x_i \\sim \\text{Binomial}(m_i,\\pi_i).\\)\n\nThe probability of recovery \\(\\pi_i\\) may vary with dosage."
+  },
+  {
+    "objectID": "slides/16-logistic-reg.html#from-bernoulli-to-binomial-distribution",
+    "href": "slides/16-logistic-reg.html#from-bernoulli-to-binomial-distribution",
+    "title": "Logistic Regression",
+    "section": "From Bernoulli to Binomial Distribution",
+    "text": "From Bernoulli to Binomial Distribution\n\n\n\nAt each predictor setting \\(x_i\\), assume that the \\(m_i\\) Bernoulli trials are independent and have the same probability of success \\(\\pi_i\\): \\[Y_{ij}\\mid x_i \\stackrel{\\text{indep}}{\\sim}\n\\text{Bernoulli}(\\pi_i), \\quad j=1,\\dots,m_i.\\]\nThe total number of successes is \\[Y_i=\\sum_{j=1}^{m_i}Y_{ij}.\\]\nTherefore, \\[Y_i\\mid x_i \\sim \\text{Binomial}(m_i,\\pi_i).\\]\nAssume that \\(Y_1,\\dots,Y_n\\) are conditionally independent.\n\n\n\nWithin a group: Same probability of success.\nAcross groups: Potentially different probabilities of success.\n\n\n\n\n\n\n\n\n\n\n\n\n\nEach individual trial follows a Bernoulli distribution.\nWithin each group, all trials have the same probability of success and are assumed to be independent.\nThe sum of independent Bernoulli random variables with the same success probability follows a binomial distribution.\nThe number of trials \\(m_i\\) and the probability of success \\(\\pi_i\\) may vary across groups.\nThe probabilities in the figure are illustrative.\nProbability mass function: \\[P(Y_i=y_i\\mid x_i) ={m_i\\choose y_i}\\pi_i^{y_i}(1-\\pi_i)^{m_i-y_i}.\\]\nConditional mean: \\[E(Y_i\\mid x_i)=m_i\\pi_i.\\]\nConditional variance: \\[\\mathrm{Var}(Y_i\\mid x_i)=m_i\\pi_i(1-\\pi_i).\\]"
+  },
+  {
+    "objectID": "slides/16-logistic-reg.html#single-vs.-grouped-binary-response-models",
+    "href": "slides/16-logistic-reg.html#single-vs.-grouped-binary-response-models",
+    "title": "Logistic Regression",
+    "section": "Single vs. Grouped Binary Response Models",
+    "text": "Single vs. Grouped Binary Response Models\n\n\n\n\n\n\n\nProperty\nSingle binary outcome\nGrouped binary outcomes\n\n\n\nNumber of trials\n\\(1\\)\n\\(m_i\\)\n\n\nResponse \\(Y_i\\)\n\nSuccess or failure\nNumber of successes\n\n\nPossible values\n\\(0,1\\)\n\\(0,1,\\dots,m_i\\)\n\n\nConditional distribution\n\\(\\text{Bernoulli}(\\pi_i)\\)\n\\(\\text{Binomial}(m_i,\\pi_i)\\)\n\n\nConditional mean\n\\(\\pi_i\\)\n\\(m_i\\pi_i\\)\n\n\nConditional variance\n\\(\\pi_i(1-\\pi_i)\\)\n\\(m_i\\pi_i(1-\\pi_i)\\)\n\n\nObserved proportion\n\\(y_i\\)\n\\(y_i/m_i\\)\n\n\nLink for success probability\nLogit\nLogit\n\n\n\n. . .\n\nFor grouped binary outcomes, \\(E(Y_i\\mid x_i)=m_i\\pi_i.\\)\nHowever, the expected proportion of successes is \\(E\\left(\\frac{Y_i}{m_i}\\mid x_i\\right)=\\pi_i.\\)\n\n\nThe response distribution changes from Bernoulli to Binomial, but we can still use the same logistic regression function to model the probability of success \\(\\pi_i\\).\n\n\n\nA Bernoulli distribution is a special case of a binomial distribution with \\(m_i=1\\).\nFor a single binary outcome, the conditional mean equals the probability of success.\nFor grouped binary outcomes, the conditional mean equals the expected number of successes.\nHowever, the expected proportion of successes still equals the probability of success.\nTherefore, we can use the same logistic regression function to model \\(\\pi_i\\) in both cases: \\[\\text{logit}(\\pi_i)=\\beta_0+\\beta_1x_i.\\]"
+  },
+  {
+    "objectID": "slides/16-logistic-reg.html#example-strength-of-fastener-lra-13.3",
+    "href": "slides/16-logistic-reg.html#example-strength-of-fastener-lra-13.3",
+    "title": "Logistic Regression",
+    "section": "Example Strength of Fastener (LRA 13.3)",
+    "text": "Example Strength of Fastener (LRA 13.3)\n\nThe compressive strength of an alloy fastener used in aircraft construction is being studied.\nTen loads were selected over the range 2500 – 4300 psi and a number of fasteners were tested at those loads.\nThe numbers of fasteners failing at each load were recorded.\n\n\nfastener &lt;- read.csv(\"./data/data-prob-13-3.csv\")\ncolnames(fastener) &lt;- c(\"load\", \"m\", \"y\")\nfastener\n\n   load   m  y\n1  2500  50 10\n2  2700  70 17\n3  2900 100 30\n4  3100  60 21\n5  3300  40 18\n6  3500  85 43\n7  3700  90 54\n8  3900  50 33\n9  4100  80 60\n10 4300  65 51"
+  },
+  {
+    "objectID": "slides/16-logistic-reg.html#example-binomial-response-logistic-regression",
+    "href": "slides/16-logistic-reg.html#example-binomial-response-logistic-regression",
+    "title": "Logistic Regression",
+    "section": "Example: Binomial Response Logistic Regression",
+    "text": "Example: Binomial Response Logistic Regression\n\nbinom_fit &lt;- glm(cbind(y, m - y) ~ load,  #&lt;&lt;\n                 data = fastener, family = binomial)\nbinom_summ &lt;- summary(binom_fit)\nbinom_summ$coef\n\n            Estimate Std. Error z value Pr(&gt;|z|)\n(Intercept) -5.33971   0.545693   -9.79 1.30e-22\nload         0.00155   0.000158    9.83 8.45e-23\n\n\n\\[\\hat{\\pi} = \\frac{e^{-5.34 + 0.0015x}}{1 + e^{-5.34 + 0.0015x}}\\]\n\nThe complete test data are shown below."
   }
 ]
