@@ -3683,7 +3683,18 @@
     "href": "project-work.html",
     "title": "Project work",
     "section": "",
-    "text": "The Analysts: Miranda Dobbs, Lauren Pintar, Riley Ramiro, Maya Forcier\nRidge Runners: Wilson von Bohlen, Beth Lasquite, Bobby Giannos, Edwin Garcia\nCoefficient Crew: Spencer O’Brien, Aaron Walker, Danielle Idzi\nLeast Squares Legends: Alex Dezelan, Karlo Jakovcevic, Gavin Cedrone, Keegan Vaculik",
+    "text": "team &lt;- c(\"The Analysts\", \"Ridge Runners\", \"Coefficient Crew\", \n          \"Least Squares Legends\", \"Best Fit\")\nset.seed(2026)\n(present_order &lt;- sample(team, size = 5, replace = FALSE))\n\n[1] \"Best Fit\"              \"The Analysts\"          \"Least Squares Legends\"\n[4] \"Ridge Runners\"         \"Coefficient Crew\"",
+    "crumbs": [
+      "Final Project",
+      "Project Group and Proposal"
+    ]
+  },
+  {
+    "objectID": "project-work.html#presentation-order",
+    "href": "project-work.html#presentation-order",
+    "title": "Project work",
+    "section": "",
+    "text": "team &lt;- c(\"The Analysts\", \"Ridge Runners\", \"Coefficient Crew\", \n          \"Least Squares Legends\", \"Best Fit\")\nset.seed(2026)\n(present_order &lt;- sample(team, size = 5, replace = FALSE))\n\n[1] \"Best Fit\"              \"The Analysts\"          \"Least Squares Legends\"\n[4] \"Ridge Runners\"         \"Coefficient Crew\"",
     "crumbs": [
       "Final Project",
       "Project Group and Proposal"
@@ -3693,8 +3704,8 @@
     "objectID": "project-work.html#math-4780-oral-presentation",
     "href": "project-work.html#math-4780-oral-presentation",
     "title": "Project work",
-    "section": "",
-    "text": "The Analysts: Miranda Dobbs, Lauren Pintar, Riley Ramiro, Maya Forcier\nRidge Runners: Wilson von Bohlen, Beth Lasquite, Bobby Giannos, Edwin Garcia\nCoefficient Crew: Spencer O’Brien, Aaron Walker, Danielle Idzi\nLeast Squares Legends: Alex Dezelan, Karlo Jakovcevic, Gavin Cedrone, Keegan Vaculik",
+    "section": "MATH 4780: Oral Presentation",
+    "text": "MATH 4780: Oral Presentation\n\nThe Analysts: Miranda Dobbs, Lauren Pintar, Riley Ramiro, Maya Forcier\nRidge Runners: Wilson von Bohlen, Beth Lasquite, Bobby Giannos, Edwin Garcia\nCoefficient Crew: Spencer O’Brien, Aaron Walker, Danielle Idzi\nLeast Squares Legends: Alex Dezelan, Karlo Jakovcevic, Gavin Cedrone, Keegan Vaculik",
     "crumbs": [
       "Final Project",
       "Project Group and Proposal"
@@ -3705,7 +3716,7 @@
     "href": "project-work.html#math-4780-mssc-5780-oral-presentation-and-written-report",
     "title": "Project work",
     "section": "MATH 4780 + MSSC 5780: Oral Presentation and Written Report",
-    "text": "MATH 4780 + MSSC 5780: Oral Presentation and Written Report\n\nBest Fit: Emma Schwenker, Filip Kisielewski (5780), Dorien Vazquez, Carmelo Knight",
+    "text": "MATH 4780 + MSSC 5780: Oral Presentation and Written Report\n\n\nBest Fit: Emma Schwenker, Filip Kisielewski (5780), Dorien Vazquez, Carmelo Knight",
     "crumbs": [
       "Final Project",
       "Project Group and Proposal"
@@ -8135,7 +8146,7 @@
     "href": "project-description_new.html#questions-and-participation",
     "title": "Final Project Guidelines",
     "section": "Questions and Participation",
-    "text": "Questions and Participation\n\nEvery presenting group must prepare and ask at least one substantive question about another group’s project during the presentation session. \nDr. Yu will coordinate the Q&A order to make sure each group has an opportunity to ask its question.\nMSSC 5780 students, including those completing individual projects, will participate in evaluating group presentations as described below.\nIndividual-project students are not required to give a presentation.",
+    "text": "Questions and Participation\n\nEvery presenting group must prepare and ask at least one substantive question about another group’s project during the presentation session. \nDr. Yu will coordinate the Q&A order to make sure each group has an opportunity to ask its question.\nMSSC 5780 students completing individual projects will participate in evaluating group presentations as described below.\nIndividual-project students are not required to give a presentation.",
     "crumbs": [
       "Final Project",
       "Final Project Guidelines"
