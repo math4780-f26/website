@@ -4,6 +4,20 @@ title: "Project work"
 
 <!-- Here shows group project's proposal. -->
 
+
+## Presentation Order
+
+```{r}
+#| eval: true
+#| echo: true
+team <- c("The Analysts", "Ridge Runners", "Coefficient Crew", 
+          "Least Squares Legends", "Best Fit")
+set.seed(2026)
+(present_order <- sample(team, size = 5, replace = FALSE))
+```
+
+
+
 ## MATH 4780: Oral Presentation
 
 -   [The Analysts](./documents/Proposal_TheAnalysts.docx): Miranda Dobbs, Lauren Pintar, Riley Ramiro, Maya Forcier
@@ -31,3 +45,10 @@ title: "Project work"
 -   [Madeline Pressman](./documents/Proposal_Madeline.docx)
 
 -   [Stephanie Yoshida](./documents/Proposal_Stephenie.pdf)
+
+
+```{r}
+#| echo: false
+knitr::include_graphics("./images/evaluation_sheet.png")
+```
+

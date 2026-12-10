@@ -157,8 +157,10 @@ Focus on **explaining your decisions and results**, not displaying large blocks 
 
 - **Every presenting group must prepare and ask at least one substantive question about another group's project** during the presentation session.
 <!-- - Questions should address the research question, method, assumptions, comparison, interpretation, or limitations. A thoughtful question is more valuable than a difficult question asked just to challenge the presenters. -->
+
 - Dr. Yu will coordinate the Q&A order to make sure each group has an opportunity to ask its question.
-- MSSC 5780 students, including those completing individual projects, will participate in evaluating group presentations as described below.
+
+- MSSC 5780 students completing individual projects will participate in evaluating group presentations as described below.
 
 - Individual-project students are **not** required to give a presentation.
 
